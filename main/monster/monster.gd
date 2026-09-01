@@ -1,0 +1,72 @@
+extends CharacterBody2D
+
+@onready var test_sprite: Sprite2D = $TestSprite
+@onready var player_detector: Area2D = $PlayerDetector
+@onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
+
+@export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 0.8
+
+var _state_machine: CallbackStateMachine
+var _player_reference: Player
+var _next_navigation_position: Vector2 = Vector2.ZERO
+var _navigation_refresh_buffer: float = 0.0
+
+func _ready() -> void:
+	
+	# TODO will almost definitely want to replace this with FiniteStateMachine
+	# as it gets more complex
+	_state_machine = CallbackStateMachine.new()
+	_state_machine.add_state(_idle)
+	_state_machine.add_state(_patrol)
+	_state_machine.add_state(_chase)
+	_state_machine.set_initial_state(_idle)
+	
+	player_detector.body_entered.connect(_on_player_detector_body_entered)
+	player_detector.body_exited.connect(_on_player_detector_body_exited)
+
+func _physics_process(delta: float) -> void:
+	_state_machine.update(delta)
+
+func _idle(_delta: float) -> void:
+	if not is_instance_valid(_player_reference): return
+	if _target_within_range(_player_reference.global_position): return
+	_state_machine.change_state(_chase)
+
+func _patrol(_delta: float) -> void:
+	pass
+
+func _chase(delta: float) -> void:
+
+	if not is_instance_valid(_player_reference): 
+		_state_machine.change_state(_idle)
+		return
+	
+	if _target_within_range(_player_reference.global_position):
+		_state_machine.change_state(_idle)
+		return
+	
+	_next_navigation_position = navigation_agent_2d.get_next_path_position()
+	var direction: Vector2 = (_next_navigation_position - global_position).normalized()
+	set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * move_speed_ratio)
+	move_and_slide()
+	
+	_navigation_refresh_buffer += delta
+	if _navigation_refresh_buffer <= 0.5: return
+	_navigation_refresh_buffer -= 0.5
+	_update_navigation(_player_reference.global_position - Vector2(0.0, 12.0))
+
+# TODO potentially refactor to leverage NavigationAgent2D.path_desired_distance instead?
+func _target_within_range(target_position: Vector2) -> bool:
+	return global_position.distance_to(target_position) <= 30.0
+
+func _update_navigation(target_position: Vector2) -> void:
+	navigation_agent_2d.set_target_position(target_position)
+
+func _on_player_detector_body_entered(body: Node2D) -> void:
+	if not body is Player: return
+	_player_reference = body
+	_update_navigation(_player_reference.global_position - Vector2(0.0, 12.0))
+
+func _on_player_detector_body_exited(body: Node2D) -> void:
+	if not body is Player: return
+	_player_reference = null

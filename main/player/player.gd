@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 
@@ -42,14 +43,14 @@ func apply_move_acceleration(delta: float) -> void:
 # Translate absolute movement values to adjusted velocity values
 func apply_move_friction(delta: float) -> void:
 	var friction_modifier: float = Global.PlayerConstants.MOVE_FRICTION if is_on_floor() else Global.PlayerConstants.AIRBORNE_FRICTION
-	velocity.x = move_toward(
-		velocity.x, 0.0, friction_modifier * delta 
-	)
+	velocity.x = move_toward(velocity.x, 0.0, friction_modifier * delta)
 
+# Apply custom gravity values to velocity
 func apply_gravity(delta: float, accel_modifier: float = 1.0, limit_modifier: float = 1.0) -> void:
 	velocity.y += _get_gravity() * accel_modifier * delta
 	velocity.y = min(velocity.y, Global.PlayerConstants.MAX_FALL_SPEED * limit_modifier)
 
+# Pick the right gravity for the job
 func _get_gravity() -> float:
 	if velocity.y > 0.0: return Global.PlayerConstants.FALL_GRAVITY
 	return Global.PlayerConstants.JUMP_GRAVITY

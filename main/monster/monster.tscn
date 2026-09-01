@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://piysbpwmbs40"]
+
+[ext_resource type="Script" uid="uid://bm72dqrawjcx7" path="res://main/monster/monster.gd" id="1_ow3n4"]
+[ext_resource type="Texture2D" uid="uid://b2tlwp6vd085l" path="res://icon.svg" id="1_prj1s"]
+[ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="3_8qxug"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ow3n4"]
+size = Vector2(18, 18)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ow3n4"]
+radius = 128.0
+
+[node name="Monster" type="CharacterBody2D" unique_id=1909702884]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_ow3n4")
+move_speed_ratio = 0.39999999999999997
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151077962]
+shape = SubResource("RectangleShape2D_ow3n4")
+metadata/_edit_lock_ = true
+
+[node name="TestSprite" type="Sprite2D" parent="." unique_id=1826053384]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_prj1s")
+metadata/_edit_lock_ = true
+
+[node name="PlayerDetector" type="Area2D" parent="." unique_id=1764232489]
+collision_layer = 0
+collision_mask = 2
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1324698044]
+shape = SubResource("CircleShape2D_ow3n4")
+metadata/_edit_lock_ = true
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1011943603]
+path_desired_distance = 4.0
+debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="TestWallTileMap" parent="." unique_id=1891051260 instance=ExtResource("3_8qxug")]
+visible = false
+tile_map_data = PackedByteArray(0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0)
