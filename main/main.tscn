@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://8va0kq0dccio"]
+
+[ext_resource type="Script" uid="uid://ctgrldd65pyua" path="res://main/main.gd" id="1_pjrb6"]
+[ext_resource type="PackedScene" uid="uid://cqdagqp35nsyr" path="res://main/world/world.tscn" id="2_c651c"]
+[ext_resource type="PackedScene" uid="uid://cf2u4q6uej65i" path="res://main/utils/screen_transition_manager/screen_transition_manager.tscn" id="2_xwkvk"]
+
+[node name="Main" type="Node" unique_id=1528052334 node_paths=PackedStringArray("current_scene_container")]
+script = ExtResource("1_pjrb6")
+current_scene_container = NodePath("SubViewportContainer/SubViewport/CurrentSceneContainer")
+_main_scene_packed = ExtResource("2_c651c")
+_skip_intro = true
+_skip_main_menu = true
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=305457751]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=821513722]
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="CurrentSceneContainer" type="Node" parent="SubViewportContainer/SubViewport" unique_id=2138946321]
+
+[node name="World" parent="SubViewportContainer/SubViewport/CurrentSceneContainer" unique_id=387835026 instance=ExtResource("2_c651c")]
+
+[node name="ScreenTransitionManager" parent="." unique_id=256997271 instance=ExtResource("2_xwkvk")]
+
+[node name="ScreenSpacePostProcessLayer" type="CanvasLayer" parent="." unique_id=1416063248]

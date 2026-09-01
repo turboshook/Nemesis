@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bw7a10r803psb"]
+
+[ext_resource type="Script" uid="uid://d06wv25pny0yt" path="res://main/player/player.gd" id="1_vuxkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
+size = Vector2(12, 24)
+
+[node name="Player" type="CharacterBody2D" unique_id=160720079]
+script = ExtResource("1_vuxkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]
+visible = false
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_a8keb")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=530101007]
+polygon = PackedVector2Array(-6, 0, -6, -24, 6, -24, 6, 0)

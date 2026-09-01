@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cqdagqp35nsyr"]
+
+[ext_resource type="PackedScene" uid="uid://kxm7n2ch23a1" path="res://main/room/test_room.tscn" id="1_myska"]
+[ext_resource type="PackedScene" uid="uid://bw7a10r803psb" path="res://main/player/player.tscn" id="2_76wn5"]
+
+[node name="World" type="Node2D" unique_id=387835026]
+
+[node name="CurrentRoomContainer" type="Node2D" parent="." unique_id=1450297901]
+
+[node name="TestRoom" parent="CurrentRoomContainer" unique_id=2009061553 instance=ExtResource("1_myska")]
+
+[node name="Player" parent="." unique_id=160720079 instance=ExtResource("2_76wn5")]
+position = Vector2(48, 56)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1312676381]
+position = Vector2(160, 90)
