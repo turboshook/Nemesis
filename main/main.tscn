@@ -3,6 +3,21 @@
 [ext_resource type="Script" uid="uid://ctgrldd65pyua" path="res://main/main.gd" id="1_pjrb6"]
 [ext_resource type="PackedScene" uid="uid://cqdagqp35nsyr" path="res://main/world/world.tscn" id="2_c651c"]
 [ext_resource type="PackedScene" uid="uid://cf2u4q6uej65i" path="res://main/utils/screen_transition_manager/screen_transition_manager.tscn" id="2_xwkvk"]
+[ext_resource type="Shader" uid="uid://cmo7jx5d8h2xj" path="res://main/shaders/canvas_item/aw_crt.gdshader" id="3_c651c"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_3wy1v"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3wy1v"]
+resource_local_to_scene = true
+shader = ExtResource("3_c651c")
+shader_parameter/crt_enabled = true
+shader_parameter/viewportLinear = SubResource("ViewportTexture_3wy1v")
+shader_parameter/scanLineFac = 0.1
+shader_parameter/scanLineWidth = 0.25
+shader_parameter/nearestFac = 0.0
+shader_parameter/linearFac = 1.3
+shader_parameter/abberation_enabled = true
 
 [node name="Main" type="Node" unique_id=1528052334 node_paths=PackedStringArray("current_scene_container")]
 script = ExtResource("1_pjrb6")
@@ -29,6 +44,15 @@ render_target_update_mode = 4
 
 [node name="World" parent="SubViewportContainer/SubViewport/CurrentSceneContainer" unique_id=387835026 instance=ExtResource("2_c651c")]
 
-[node name="ScreenTransitionManager" parent="." unique_id=256997271 instance=ExtResource("2_xwkvk")]
-
 [node name="ScreenSpacePostProcessLayer" type="CanvasLayer" parent="." unique_id=1416063248]
+visible = false
+
+[node name="CRTShader" type="ColorRect" parent="ScreenSpacePostProcessLayer" unique_id=731075303]
+material = SubResource("ShaderMaterial_3wy1v")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScreenTransitionManager" parent="." unique_id=256997271 instance=ExtResource("2_xwkvk")]

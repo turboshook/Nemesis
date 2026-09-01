@@ -1,12 +1,37 @@
 [gd_scene format=3 uid="uid://bw7a10r803psb"]
 
 [ext_resource type="Script" uid="uid://d06wv25pny0yt" path="res://main/player/player.gd" id="1_vuxkg"]
+[ext_resource type="Script" uid="uid://s621448ounyu" path="res://main/components/finite_state_machine/finite_state_machine.gd" id="2_ssv3l"]
+[ext_resource type="Script" uid="uid://b7ncihhfbqiso" path="res://main/player/states/idle.gd" id="3_l6plr"]
+[ext_resource type="Script" uid="uid://b2uebmr2m4vd0" path="res://main/player/states/move.gd" id="4_4bbr4"]
+[ext_resource type="Script" uid="uid://h3mabafxukqm" path="res://main/player/states/jump.gd" id="5_f8m1i"]
+[ext_resource type="Script" uid="uid://7q3nn7vjctq7" path="res://main/player/states/airborne.gd" id="6_f8m1i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(12, 24)
 
 [node name="Player" type="CharacterBody2D" unique_id=160720079]
 script = ExtResource("1_vuxkg")
+
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=2027962574]
+script = ExtResource("2_ssv3l")
+metadata/_custom_type_script = "uid://s621448ounyu"
+
+[node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=2103926804]
+script = ExtResource("3_l6plr")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Move" type="Node" parent="FiniteStateMachine" unique_id=1419461150]
+script = ExtResource("4_4bbr4")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Jump" type="Node" parent="FiniteStateMachine" unique_id=89249059]
+script = ExtResource("5_f8m1i")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Airborne" type="Node" parent="FiniteStateMachine" unique_id=1796221174]
+script = ExtResource("6_f8m1i")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]
 visible = false

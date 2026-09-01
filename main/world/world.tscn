@@ -10,7 +10,8 @@
 [node name="TestRoom" parent="CurrentRoomContainer" unique_id=2009061553 instance=ExtResource("1_myska")]
 
 [node name="Player" parent="." unique_id=160720079 instance=ExtResource("2_76wn5")]
-position = Vector2(48, 56)
+position = Vector2(32, 96)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1312676381]
 position = Vector2(160, 90)
+process_callback = 0
