@@ -4,6 +4,12 @@ extends CharacterBody2D
 @onready var player_detector: Area2D = $PlayerDetector
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 
+# IK testing
+@onready var hand_target: Marker2D = $IKTargets/HandTarget
+@onready var _hand_target_initial_position: Vector2 = hand_target.position
+@onready var hand_target_bounding_box: CollisionShape2D = $HandTargetBoundingBox
+var _hand_target_boundary_rect: Rect2 
+
 @export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 0.8
 
 var _state_machine: CallbackStateMachine
@@ -21,8 +27,23 @@ func _ready() -> void:
 	_state_machine.add_state(_chase)
 	_state_machine.set_initial_state(_idle)
 	
+	hand_target.set_as_top_level(true)
+	hand_target.global_position = global_position + _hand_target_initial_position
+	
 	player_detector.body_entered.connect(_on_player_detector_body_entered)
 	player_detector.body_exited.connect(_on_player_detector_body_exited)
+
+func _process(_delta: float) -> void:
+	_hand_target_boundary_rect = Rect2(
+		hand_target_bounding_box.global_position - (hand_target_bounding_box.shape.size/2.0),
+		hand_target_bounding_box.shape.size
+	)
+	if not _hand_target_boundary_rect.has_point(hand_target.global_position): 
+		hand_target.global_position = global_position + _hand_target_initial_position
+	#if global_position.distance_to(hand_target.global_position) >= _hand_target_max_distance:
+		#hand_target.global_position = global_position + _hand_target_initial_position
+	#elif global_position.distance_to(hand_target.global_position) <= 24.0:
+		#hand_target.global_position = global_position + _hand_target_initial_position
 
 func _physics_process(delta: float) -> void:
 	_state_machine.update(delta)

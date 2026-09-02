@@ -2,12 +2,44 @@
 
 [ext_resource type="Script" uid="uid://bm72dqrawjcx7" path="res://main/monster/monster.gd" id="1_ow3n4"]
 [ext_resource type="Texture2D" uid="uid://cgphqg66bflaq" path="res://import/prototype/test_block.png" id="2_ow3n4"]
+[ext_resource type="Texture2D" uid="uid://g7qcoc6ekr6s" path="res://import/prototype/test_ik_limb_texture.png" id="4_nc8wu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ow3n4"]
 size = Vector2(18, 18)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ow3n4"]
 radius = 128.0
+
+[sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_hsbjm"]
+target_nodepath = NodePath("../IKTargets/HandTarget")
+tip_nodepath = NodePath("UpperArm/LowerArm/Hand")
+ccdik_data_chain_length = 2
+joint_data/0/bone_index = 1
+joint_data/0/bone2d_node = NodePath("UpperArm/LowerArm")
+joint_data/0/rotate_from_joint = false
+joint_data/0/enable_constraint = true
+joint_data/0/constraint_angle_min = 0.0
+joint_data/0/constraint_angle_max = 180.0
+joint_data/0/constraint_angle_invert = false
+joint_data/0/constraint_in_localspace = true
+joint_data/0/editor_draw_gizmo = true
+joint_data/1/bone_index = 0
+joint_data/1/bone2d_node = NodePath("UpperArm")
+joint_data/1/rotate_from_joint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 0.0
+joint_data/1/constraint_angle_max = 360.0
+joint_data/1/constraint_angle_invert = false
+joint_data/1/constraint_in_localspace = true
+joint_data/1/editor_draw_gizmo = true
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_84cwt"]
+enabled = true
+modification_count = 1
+modifications/0 = SubResource("SkeletonModification2DCCDIK_hsbjm")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(48, 24)
 
 [node name="Monster" type="CharacterBody2D" unique_id=1909702884]
 collision_layer = 0
@@ -36,3 +68,45 @@ metadata/_edit_lock_ = true
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1011943603]
 path_desired_distance = 4.0
 debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="Bones" type="Node2D" parent="." unique_id=1428611344]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=1487176654]
+modification_stack = SubResource("SkeletonModificationStack2D_84cwt")
+
+[node name="UpperArm" type="Bone2D" parent="Skeleton2D" unique_id=983285380]
+rotation = -0.5235988
+rest = Transform2D(0.8660254, -0.5, 0.5, 0.8660254, 0, 0)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="MiddleJoint" type="Sprite2D" parent="Skeleton2D/UpperArm" unique_id=1694952489]
+texture = ExtResource("4_nc8wu")
+offset = Vector2(20, 0)
+
+[node name="LowerArm" type="Bone2D" parent="Skeleton2D/UpperArm" unique_id=345811757]
+position = Vector2(40, 0)
+rotation = 1.0471976
+rest = Transform2D(0.49999997, 0.86602545, -0.86602545, 0.49999997, 40, 0)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="EndJoint" type="Sprite2D" parent="Skeleton2D/UpperArm/LowerArm" unique_id=550384303]
+texture = ExtResource("4_nc8wu")
+offset = Vector2(20, 0)
+
+[node name="Hand" type="Bone2D" parent="Skeleton2D/UpperArm/LowerArm" unique_id=1377444612]
+position = Vector2(40, 0)
+rest = Transform2D(1, 0, 0, 1, 40, 0)
+auto_calculate_length_and_angle = false
+length = 4.0
+bone_angle = 0.0
+
+[node name="IKTargets" type="Node2D" parent="." unique_id=1827344682]
+metadata/_edit_lock_ = true
+
+[node name="HandTarget" type="Marker2D" parent="IKTargets" unique_id=729314085]
+top_level = true
+position = Vector2(48, 4)
+
+[node name="HandTargetBoundingBox" type="CollisionShape2D" parent="." unique_id=174721212]
+position = Vector2(48, 4)
+shape = SubResource("RectangleShape2D_hsbjm")
