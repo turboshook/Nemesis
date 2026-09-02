@@ -16,8 +16,10 @@ metadata/_custom_type_script = "uid://cl7cd73bbbynn"
 [node name="TestRoom1" parent="RoomManager" unique_id=563069866 instance=ExtResource("3_3xpkk")]
 
 [node name="WorldCamera" type="Camera2D" parent="." unique_id=1406264120]
+process_callback = 0
 script = ExtResource("3_276oa")
 metadata/_custom_type_script = "uid://bomnn6bsusg33"
 
-[node name="Player" parent="." unique_id=160720079 instance=ExtResource("2_76wn5")]
+[node name="Player" parent="." unique_id=160720079 node_paths=PackedStringArray("world_camera") instance=ExtResource("2_76wn5")]
 position = Vector2(136, 144)
+world_camera = NodePath("../WorldCamera")

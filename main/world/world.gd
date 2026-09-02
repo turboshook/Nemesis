@@ -20,7 +20,6 @@ func _ready() -> void:
 	#player.callbacks = callbacks
 	
 		# INIT WORLD CAMERA
-	world_camera.set_follow_target(player.sprite)
 	var room_pixel_rect: Rect2i = initial_room.get_visible_pixel_rect() 
 	world_camera.set_limits_from_pixel_rect(room_pixel_rect)
 	

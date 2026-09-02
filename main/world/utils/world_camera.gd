@@ -12,16 +12,17 @@ func _process(_delta: float) -> void:
 	if _freecam:
 		_freecam_update()
 		return
-	if not _follow_target: return
+
+func update_position(target_position: Vector2) -> void:
 	global_position.x = clamp(
 		global_position.x,
-		_follow_target.global_position.x - _follow_deadzone.x,
-		_follow_target.global_position.x + _follow_deadzone.x
+		target_position.x - _follow_deadzone.x,
+		target_position.x + _follow_deadzone.x
 	)
 	global_position.y = clamp(
 		global_position.y,
-		_follow_target.global_position.y - _follow_deadzone.y,
-		_follow_target.global_position.y + _follow_deadzone.y
+		target_position.y - _follow_deadzone.y,
+		target_position.y + _follow_deadzone.y
 	)
 
 func set_follow_target(follow_target: Node2D) -> void:

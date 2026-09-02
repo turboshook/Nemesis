@@ -46,7 +46,6 @@ render_target_update_mode = 4
 [node name="World" parent="SubViewportContainer/SubViewport/CurrentSceneContainer" unique_id=387835026 instance=ExtResource("2_c651c")]
 
 [node name="ScreenSpacePostProcessLayer" type="CanvasLayer" parent="." unique_id=1416063248]
-visible = false
 
 [node name="CRTShader" type="ColorRect" parent="ScreenSpacePostProcessLayer" unique_id=731075303]
 material = SubResource("ShaderMaterial_3wy1v")

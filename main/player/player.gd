@@ -1,6 +1,8 @@
 extends CharacterBody2D
 class_name Player
 
+@export var world_camera: WorldCamera
+
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 @onready var sprite: Polygon2D = $Polygon2D
 
@@ -16,6 +18,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	finite_state_machine.physics_process(delta)
+	if is_instance_valid(world_camera):
+		world_camera.update_position(global_position)
 
 func _input(event: InputEvent) -> void:
 	finite_state_machine.input(event)
