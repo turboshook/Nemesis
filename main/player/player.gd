@@ -2,6 +2,7 @@ extends CharacterBody2D
 class_name Player
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
+@onready var sprite: Polygon2D = $Polygon2D
 
 var _horizontal_input: float = 0.0
 #var _vertical_input: float = 0.0

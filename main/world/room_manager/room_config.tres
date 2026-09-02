@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RoomConfig" format=3 uid="uid://cyu8t05w6xkfr"]
+
+[ext_resource type="Script" uid="uid://b8sm2xulvcynn" path="res://main/world/room_manager/utils/room_config.gd" id="1_02ljh"]
+[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/environment/screen_guide_background_tile.png" id="1_3fyoi"]
+[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/environment/screen_guide.png" id="2_7hn03"]
+
+[resource]
+script = ExtResource("1_02ljh")
+player_collision_layer = 2
+screen_guide_texture = ExtResource("2_7hn03")
+background_grid_texture = ExtResource("1_3fyoi")
+metadata/_custom_type_script = "uid://b8sm2xulvcynn"

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dgfavuoxpekrs"]
+
+[ext_resource type="Script" uid="uid://vufvr2c3v6ak" path="res://main/world/room_manager/utils/room_data_builder.gd" id="1_34pbr"]
+[ext_resource type="PackedScene" uid="uid://7wxmd8cqfba5" path="res://main/room/test/test_room_0.tscn" id="2_hyvy6"]
+[ext_resource type="PackedScene" uid="uid://jmm5tfkockd" path="res://main/room/test/test_room_1.tscn" id="3_t4se1"]
+[ext_resource type="PackedScene" uid="uid://ddfkrysskiun5" path="res://main/room/test/test_room_2.tscn" id="4_43232"]
+
+[node name="RoomDataBuilder" type="Node" unique_id=331587680]
+script = ExtResource("1_34pbr")
+metadata/_custom_type_script = "uid://vufvr2c3v6ak"
+
+[node name="TestRoom0" parent="." unique_id=907306703 instance=ExtResource("2_hyvy6")]
+position = Vector2(320, 360)
+
+[node name="TestRoom1" parent="." unique_id=563069866 instance=ExtResource("3_t4se1")]
+position = Vector2(640, 360)
+
+[node name="TestRoom2" parent="." unique_id=541376395 instance=ExtResource("4_43232")]
+position = Vector2(640, 544)

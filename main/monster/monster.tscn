@@ -110,3 +110,4 @@ position = Vector2(48, 4)
 [node name="HandTargetBoundingBox" type="CollisionShape2D" parent="." unique_id=174721212]
 position = Vector2(48, 4)
 shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
