@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://daejssgtqhj78"]
+
+[ext_resource type="Script" uid="uid://o0dtvubixsng" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.gd" id="1_qgdwj"]
+[ext_resource type="Script" uid="uid://dyu7r6bym27r8" path="res://main/components/interact/interactable_area_2d.gd" id="2_x4ffd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b87tm"]
+size = Vector2(8, 8)
+
+[node name="ToggleSwitch" type="Node2D" unique_id=873700791]
+script = ExtResource("1_qgdwj")
+
+[node name="TestSprite" type="Polygon2D" parent="." unique_id=55803537]
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(0, 0, 0, -8, 8, -8, 8, 0)
+
+[node name="InteractableArea2D" type="Area2D" parent="." unique_id=2060487181]
+script = ExtResource("2_x4ffd")
+metadata/_custom_type_script = "uid://dyu7r6bym27r8"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea2D" unique_id=914809701]
+position = Vector2(4, -4)
+shape = SubResource("RectangleShape2D_b87tm")

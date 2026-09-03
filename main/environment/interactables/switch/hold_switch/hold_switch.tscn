@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://400xc4mc0cwp"]
+
+[ext_resource type="Script" uid="uid://da4uedckhkwa5" path="res://main/environment/interactables/switch/hold_switch/hold_switch.gd" id="1_vkslr"]
+[ext_resource type="Script" uid="uid://dyu7r6bym27r8" path="res://main/components/interact/interactable_area_2d.gd" id="2_vkslr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vkslr"]
+size = Vector2(8, 12)
+
+[node name="HoldSwitch" type="Node2D" unique_id=1183254928]
+script = ExtResource("1_vkslr")
+metadata/_custom_type_script = "uid://bee4wa4h16h6k"
+
+[node name="InteractableArea2D" type="Area2D" parent="." unique_id=861442422]
+visible = false
+script = ExtResource("2_vkslr")
+_hold = true
+metadata/_custom_type_script = "uid://dyu7r6bym27r8"
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea2D" unique_id=1238960409]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_vkslr")
+metadata/_edit_lock_ = true
+
+[node name="TestSprite" type="Polygon2D" parent="." unique_id=236020398]
+position = Vector2(0, -8)
+rotation = 6.2831855
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-3.0000005, -2.9999995, -2.9999995, 3.0000005, 3.0000005, 2.9999995, 2.9999995, -3.0000005)
+metadata/_edit_lock_ = true

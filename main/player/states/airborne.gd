@@ -5,6 +5,7 @@ func enter() -> void:
 
 func physics_process(delta: float) -> String:
 	state_parent.get_move_input()
+	state_parent.update_body_face()
 	if state_parent.has_move_input():
 		state_parent.apply_move_acceleration(delta)
 	else: state_parent.apply_move_friction(delta)

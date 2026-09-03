@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b04sy0fw34nn5"]
+
+[ext_resource type="Script" uid="uid://bxqfjjql7ouj" path="res://main/environment/gate/gate.gd" id="1_ggmvg"]
+[ext_resource type="Texture2D" uid="uid://g7qcoc6ekr6s" path="res://import/prototype/test_ik_limb_texture.png" id="2_ggmvg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(8, 32)
+
+[node name="Gate" type="Node2D" unique_id=1805668096]
+script = ExtResource("1_ggmvg")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=411551627]
+collision_mask = 0
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=827293361]
+position = Vector2(4, -16)
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
+
+[node name="GateMask" type="Polygon2D" parent="." unique_id=1878469566]
+clip_children = 1
+polygon = PackedVector2Array(0, 0, 0, -32, 8, -32, 8, 0)
+metadata/_edit_lock_ = true
+
+[node name="GateSprite" type="Sprite2D" parent="GateMask" unique_id=1148661673]
+rotation = -1.5707964
+texture = ExtResource("2_ggmvg")
+offset = Vector2(16, 4)

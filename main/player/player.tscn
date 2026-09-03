@@ -6,9 +6,13 @@
 [ext_resource type="Script" uid="uid://b2uebmr2m4vd0" path="res://main/player/states/move.gd" id="4_4bbr4"]
 [ext_resource type="Script" uid="uid://h3mabafxukqm" path="res://main/player/states/jump.gd" id="5_f8m1i"]
 [ext_resource type="Script" uid="uid://7q3nn7vjctq7" path="res://main/player/states/airborne.gd" id="6_f8m1i"]
+[ext_resource type="Script" uid="uid://c6j1ay38agdgg" path="res://main/player/states/hold_interaction.gd" id="7_boii2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(12, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8m1i"]
+size = Vector2(16, 16)
 
 [node name="Player" type="CharacterBody2D" unique_id=160720079]
 collision_layer = 2
@@ -34,10 +38,29 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("6_f8m1i")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
+[node name="HoldInteraction" type="Node" parent="FiniteStateMachine" unique_id=472295687]
+script = ExtResource("7_boii2")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]
 visible = false
 position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_a8keb")
+metadata/_edit_lock_ = true
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=530101007]
+[node name="BodyPivot" type="Node2D" parent="." unique_id=527928413]
+metadata/_edit_lock_ = true
+
+[node name="TestSprite" type="Polygon2D" parent="BodyPivot" unique_id=530101007]
 polygon = PackedVector2Array(-6, 0, -6, -24, 6, -24, 6, 0)
+metadata/_edit_lock_ = true
+
+[node name="InteractableAreaDetection" type="Area2D" parent="BodyPivot" unique_id=573786481]
+collision_layer = 0
+collision_mask = 1073741824
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyPivot/InteractableAreaDetection" unique_id=1365067866]
+position = Vector2(8, -8)
+shape = SubResource("RectangleShape2D_f8m1i")
+metadata/_edit_lock_ = true

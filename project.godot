@@ -122,7 +122,8 @@ escape={
 2d_physics/layer_1="World"
 3d_physics/layer_1="World"
 2d_physics/layer_2="Player"
-2d_physics/layer_31="Grabbable"
+2d_physics/layer_30="Grabbable"
+2d_physics/layer_31="Interactable"
 2d_physics/layer_32="Hit"
 3d_physics/layer_32="Hit"
 
@@ -134,3 +135,4 @@ common/physics_interpolation=true
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"

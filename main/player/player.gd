@@ -4,17 +4,23 @@ class_name Player
 @export var world_camera: WorldCamera
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
-@onready var sprite: Polygon2D = $Polygon2D
+@onready var body_pivot: Node2D = $BodyPivot
+@onready var sprite: Polygon2D = $BodyPivot/TestSprite
+@onready var interactable_area_detection: Area2D = $BodyPivot/InteractableAreaDetection
 
 var _horizontal_input: float = 0.0
-#var _vertical_input: float = 0.0
+
+var current_interactable: InteractableArea2D
 
 func _ready() -> void:
 	
+	finite_state_machine.initialize(self)
+	
+	interactable_area_detection.area_entered.connect(_on_interactable_area_entered)
+	interactable_area_detection.area_exited.connect(_on_interactable_area_exited)
+	
 	DevUtils.init_metric("player_state", func(): return finite_state_machine.current_state.name)
 	DevUtils.init_metric("player_velocity", func(): return velocity)
-	
-	finite_state_machine.initialize(self)
 
 func _physics_process(delta: float) -> void:
 	finite_state_machine.physics_process(delta)
@@ -32,6 +38,10 @@ func get_move_input() -> void:
 # Returns a boolean value concerning the existance of Player inputs only, not velocity.
 func has_move_input() -> bool:
 	return (_horizontal_input != 0.0)
+
+func update_body_face() -> void:
+	if _horizontal_input == 0.0: return
+	body_pivot.scale.x = sign(_horizontal_input)
 
 # Translate absolute movement values to adjusted velocity values
 func apply_move_acceleration(delta: float) -> void:
@@ -59,3 +69,40 @@ func apply_gravity(delta: float, accel_modifier: float = 1.0, limit_modifier: fl
 func _get_gravity() -> float:
 	if velocity.y > 0.0: return Global.PlayerConstants.FALL_GRAVITY
 	return Global.PlayerConstants.JUMP_GRAVITY
+
+func _on_interactable_area_entered(_area: Area2D) -> void:
+	current_interactable = interactable_area_detection.get_overlapping_areas()[0]
+
+func _on_interactable_area_exited(_area: Area2D) -> void:
+	if interactable_area_detection.get_overlapping_areas().size() == 0:
+		# TODO potentially force stop holdable InteractionArea2Ds here?
+		current_interactable = null
+	else: current_interactable = interactable_area_detection.get_overlapping_areas()[0]
+
+func attempt_interact() -> void:
+	if not is_instance_valid(current_interactable): return
+	current_interactable.interact()
+
+func is_holding_interaction() -> bool:
+	if not is_instance_valid(current_interactable): return false
+	return current_interactable.is_interaction_held()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

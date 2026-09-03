@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c3uyde5vonw7s"]
+
+[ext_resource type="Script" uid="uid://b74itf0i7t3f4" path="res://main/environment/interactables/switch/pressure_switch/pressure_switch.gd" id="1_lg6yq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khktk"]
+size = Vector2(12, 2)
+
+[node name="PressureSwitch" type="Node2D" unique_id=1638829770]
+script = ExtResource("1_lg6yq")
+
+[node name="CollisionDetection" type="Area2D" parent="." unique_id=659942240]
+collision_layer = 0
+collision_mask = 536870914
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionDetection" unique_id=1486326946]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_khktk")
+metadata/_edit_lock_ = true
+
+[node name="TestSprite" type="Polygon2D" parent="." unique_id=1420293568]
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-6, 0, -6, -2, 6, -2, 6, 0)
+metadata/_edit_lock_ = true

@@ -31,7 +31,7 @@ func _ready() -> void:
 	# TODO warnings if this room cannot find the room config file
 	_config = load("res://main/world/room_manager/room_config.tres")
 	
-	if Engine.is_editor_hint() and get_tree().edited_scene_root == self and get_child_count() > 0:
+	if Engine.is_editor_hint() and get_tree().edited_scene_root == self and get_child_count() == 0:
 		
 		print("New room! Creating child util scenes.")
 		
