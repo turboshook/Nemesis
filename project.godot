@@ -22,6 +22,7 @@ config/turboshook_template_version="1.1.1"
 Global="*res://main/autoload/global.gd"
 DevUtils="*uid://ckbfm4fm7sftb"
 AudioManager="*res://main/autoload/audio_manager/audio_manager.tscn"
+SignalBus="*uid://d3wqmigx1f2v"
 
 [display]
 

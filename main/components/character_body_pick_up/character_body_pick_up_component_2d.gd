@@ -3,7 +3,7 @@ class_name CharacterBodyPickUpComponent2D
 
 @export_category("CharacterBody2D Physics Behavior")
 @export_range(0.1, 32.0, 0.1) var _bounce_threshold: float = 4.0
-@export_range(0.05, 1.0, 0.05) var _bounce_modifier: float = 0.5
+@export_range(0.05, 1.0, 0.01) var _bounce_modifier: float = 0.5
 
 var _character_body: CharacterBody2D 
 var _simulate_physics: bool = true

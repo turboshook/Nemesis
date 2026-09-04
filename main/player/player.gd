@@ -10,6 +10,7 @@ class_name Player
 @onready var interactable_area_detection: Area2D = $BodyPivot/InteractableAreaDetection
 
 var _horizontal_input: float = 0.0
+var _throw_charge: float = 0.0
 
 var current_interactable: InteractableArea2D
 
@@ -88,9 +89,11 @@ func is_holding_interaction() -> bool:
 	if not is_instance_valid(current_interactable): return false
 	return current_interactable.is_interaction_held()
 
+func increment_throw_charge(delta: float) -> void:
+	_throw_charge = clamp(_throw_charge + delta, 0.0, 1.0)
 
-
-
+func reset_throw_charge() -> void:
+	_throw_charge = 0.0
 
 
 

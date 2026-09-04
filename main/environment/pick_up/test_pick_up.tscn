@@ -24,6 +24,7 @@ metadata/_edit_lock_ = true
 [node name="CharacterBodyPickUpComponent2D" type="Area2D" parent="." unique_id=94891163]
 visible = false
 script = ExtResource("2_dhiqt")
+_bounce_modifier = 0.25
 metadata/_custom_type_script = "uid://b3j766gmhcusg"
 metadata/_edit_lock_ = true
 
