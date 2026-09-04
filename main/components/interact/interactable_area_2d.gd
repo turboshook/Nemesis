@@ -9,7 +9,7 @@ signal interaction_ended
 
 func _ready() -> void:
 	set_collision_layer_value(1, false)
-	set_collision_layer_value(31, true)
+	set_collision_layer_value(30, true)
 	set_collision_mask_value(1, false)
 
 func interact() -> void:

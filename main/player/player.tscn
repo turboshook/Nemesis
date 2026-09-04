@@ -7,9 +7,13 @@
 [ext_resource type="Script" uid="uid://h3mabafxukqm" path="res://main/player/states/jump.gd" id="5_f8m1i"]
 [ext_resource type="Script" uid="uid://7q3nn7vjctq7" path="res://main/player/states/airborne.gd" id="6_f8m1i"]
 [ext_resource type="Script" uid="uid://c6j1ay38agdgg" path="res://main/player/states/hold_interaction.gd" id="7_boii2"]
+[ext_resource type="Script" uid="uid://bcdq5g3ns3vsb" path="res://main/components/character_body_pick_up/character_body_pick_up_manager_2d.gd" id="8_iy4cy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(12, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f8m1i"]
 size = Vector2(16, 16)
@@ -55,9 +59,29 @@ metadata/_edit_lock_ = true
 polygon = PackedVector2Array(-6, 0, -6, -24, 6, -24, 6, 0)
 metadata/_edit_lock_ = true
 
+[node name="CharacterBodyPickUpManager2D" type="Node2D" parent="BodyPivot" unique_id=2135995580 node_paths=PackedStringArray("pick_up_detection_area", "held_body_anchor")]
+script = ExtResource("8_iy4cy")
+pick_up_detection_area = NodePath("PickUpDetectionArea")
+held_body_anchor = NodePath("HeldBodyAnchor")
+metadata/_custom_type_script = "uid://bcdq5g3ns3vsb"
+metadata/_edit_lock_ = true
+
+[node name="PickUpDetectionArea" type="Area2D" parent="BodyPivot/CharacterBodyPickUpManager2D" unique_id=1267562757]
+position = Vector2(8, -8)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyPivot/CharacterBodyPickUpManager2D/PickUpDetectionArea" unique_id=491770999]
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
+
+[node name="HeldBodyAnchor" type="Marker2D" parent="BodyPivot/CharacterBodyPickUpManager2D" unique_id=1732492694]
+position = Vector2(8, -8)
+metadata/_edit_lock_ = true
+
 [node name="InteractableAreaDetection" type="Area2D" parent="BodyPivot" unique_id=573786481]
+visible = false
 collision_layer = 0
-collision_mask = 1073741824
+collision_mask = 536870912
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BodyPivot/InteractableAreaDetection" unique_id=1365067866]

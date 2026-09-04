@@ -6,6 +6,7 @@ class_name Player
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 @onready var body_pivot: Node2D = $BodyPivot
 @onready var sprite: Polygon2D = $BodyPivot/TestSprite
+@onready var character_body_pick_up_manager_2d: CharacterBodyPickUpManager2D = $BodyPivot/CharacterBodyPickUpManager2D
 @onready var interactable_area_detection: Area2D = $BodyPivot/InteractableAreaDetection
 
 var _horizontal_input: float = 0.0

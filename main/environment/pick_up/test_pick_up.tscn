@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b3u81c2xqunh7"]
+
+[ext_resource type="Texture2D" uid="uid://hqhu8rjql1tt" path="res://import/prototype/test_block_8x8.png" id="1_jtuhd"]
+[ext_resource type="Script" uid="uid://b3j766gmhcusg" path="res://main/components/character_body_pick_up/character_body_pick_up_component_2d.gd" id="2_dhiqt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7uaq7"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(8, 8)
+
+[node name="TestPickUp" type="CharacterBody2D" unique_id=274712782]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=380913554]
+visible = false
+shape = SubResource("RectangleShape2D_7uaq7")
+metadata/_edit_lock_ = true
+
+[node name="TestBlock8x8" type="Sprite2D" parent="." unique_id=1109944898]
+texture = ExtResource("1_jtuhd")
+metadata/_edit_lock_ = true
+
+[node name="CharacterBodyPickUpComponent2D" type="Area2D" parent="." unique_id=94891163]
+visible = false
+script = ExtResource("2_dhiqt")
+metadata/_custom_type_script = "uid://b3j766gmhcusg"
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBodyPickUpComponent2D" unique_id=1795283919]
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true

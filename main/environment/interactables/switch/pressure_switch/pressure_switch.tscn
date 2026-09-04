@@ -10,7 +10,7 @@ script = ExtResource("1_lg6yq")
 
 [node name="CollisionDetection" type="Area2D" parent="." unique_id=659942240]
 collision_layer = 0
-collision_mask = 536870914
+collision_mask = 1073741826
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionDetection" unique_id=1486326946]
 position = Vector2(0, -1)
