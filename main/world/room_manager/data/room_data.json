@@ -17,6 +17,7 @@
 			"global_position": "Vector2(640, 360)",
 			"rect": "Rect2i(2, 1, 1, 1)",
 			"adjacent_rooms": [
+				"TestRoom3",
 				"TestRoom0",
 				"TestRoom2"
 			]
@@ -25,6 +26,14 @@
 			"scene_file_path": "res://main/room/test/test_room_2.tscn",
 			"global_position": "Vector2(640, 544)",
 			"rect": "Rect2i(2, 2, 1, 2)",
+			"adjacent_rooms": [
+				"TestRoom1"
+			]
+		},
+		"TestRoom3": {
+			"scene_file_path": "res://main/room/test/test_room_3.tscn",
+			"global_position": "Vector2(960, 360)",
+			"rect": "Rect2i(3, 1, 1, 1)",
 			"adjacent_rooms": [
 				"TestRoom1"
 			]

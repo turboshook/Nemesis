@@ -393,3 +393,4 @@ sources/0 = SubResource("TileSetAtlasSource_ehybm")
 
 [node name="TestWallTileMap" type="TileMapLayer" unique_id=1891051260]
 tile_set = SubResource("TileSet_mocfb")
+metadata/_edit_lock_ = true
