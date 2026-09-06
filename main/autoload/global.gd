@@ -14,3 +14,4 @@ class PlayerConstants:
 	const FALL_GRAVITY: float = -((-2.0 * JUMP_HEIGHT) / (JUMP_DESCENT_TIME * JUMP_DESCENT_TIME))
 	const MAX_FALL_SPEED: float = -(JUMP_VELOCITY * 2.0)
 	const SHORT_HOP_VELOCITY: float = JUMP_VELOCITY * 0.4
+	const MAX_THROW_FORCE: float = 250.0

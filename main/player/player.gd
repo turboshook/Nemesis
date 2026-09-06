@@ -4,10 +4,10 @@ class_name Player
 @export var world_camera: WorldCamera
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
-@onready var body_pivot: Node2D = $BodyPivot
-@onready var sprite: Polygon2D = $BodyPivot/TestSprite
-@onready var character_body_pick_up_manager_2d: CharacterBodyPickUpManager2D = $BodyPivot/CharacterBodyPickUpManager2D
-@onready var interactable_area_detection: Area2D = $BodyPivot/InteractableAreaDetection
+@onready var body: Node2D = $Body
+@onready var sprite: Polygon2D = $Body/TestSprite
+@onready var character_body_pick_up_manager_2d: CharacterBodyPickUpManager2D = $Body/CharacterBodyPickUpManager2D
+@onready var interactable_area_detection: Area2D = $Body/InteractableAreaDetection
 
 var _horizontal_input: float = 0.0
 var _throw_charge: float = 0.0
@@ -43,7 +43,7 @@ func has_move_input() -> bool:
 
 func update_body_face() -> void:
 	if _horizontal_input == 0.0: return
-	body_pivot.scale.x = sign(_horizontal_input)
+	body.scale.x = sign(_horizontal_input)
 
 # Translate absolute movement values to adjusted velocity values
 func apply_move_acceleration(delta: float) -> void:
@@ -95,18 +95,13 @@ func increment_throw_charge(delta: float) -> void:
 func reset_throw_charge() -> void:
 	_throw_charge = 0.0
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+func get_aim_direction() -> Vector2:
+	var directional_input: Vector2 = Vector2(
+		Input.get_axis("input_left", "input_right"),
+		Input.get_axis("input_up", "input_down")
+	).normalized()
+	if directional_input.y < 0.0:
+		return Vector2.UP
+	elif directional_input.y > 0.0:
+		return Vector2.DOWN
+	else: return (Vector2(2.0, -1.0) * body.scale.x).normalized()

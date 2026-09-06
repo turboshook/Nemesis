@@ -3,7 +3,7 @@ class_name VectorAdjustManager
 
 const ALLOWED_DIRECTIONS: int = 8
 
-func get_snapped_vector(input_vector: Vector2) -> Vector2:
+static func get_snapped_vector(input_vector: Vector2, allowed_directions: int = 8) -> Vector2:
 	
 	if input_vector == Vector2.ZERO:
 		return Vector2.ZERO
@@ -15,7 +15,7 @@ func get_snapped_vector(input_vector: Vector2) -> Vector2:
 	
 	@warning_ignore("integer_division")
 	var snapped_vector: Vector2 = Vector2.RIGHT.rotated(
-		snapped(input_direction, PI / (ALLOWED_DIRECTIONS / 2))
+		snapped(input_direction, PI / (allowed_directions / 2))
 	)
 	
 	return snapped_vector

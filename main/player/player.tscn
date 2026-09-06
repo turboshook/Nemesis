@@ -52,39 +52,39 @@ position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_a8keb")
 metadata/_edit_lock_ = true
 
-[node name="BodyPivot" type="Node2D" parent="." unique_id=527928413]
+[node name="Body" type="Node2D" parent="." unique_id=527928413]
 metadata/_edit_lock_ = true
 
-[node name="TestSprite" type="Polygon2D" parent="BodyPivot" unique_id=530101007]
+[node name="TestSprite" type="Polygon2D" parent="Body" unique_id=530101007]
 polygon = PackedVector2Array(-6, 0, -6, -24, 6, -24, 6, 0)
 metadata/_edit_lock_ = true
 
-[node name="CharacterBodyPickUpManager2D" type="Node2D" parent="BodyPivot" unique_id=2135995580 node_paths=PackedStringArray("pick_up_detection_area", "held_body_anchor")]
+[node name="CharacterBodyPickUpManager2D" type="Node2D" parent="Body" unique_id=2135995580 node_paths=PackedStringArray("pick_up_detection_area", "held_body_anchor")]
 script = ExtResource("8_iy4cy")
 pick_up_detection_area = NodePath("PickUpDetectionArea")
 held_body_anchor = NodePath("HeldBodyAnchor")
 metadata/_custom_type_script = "uid://bcdq5g3ns3vsb"
 metadata/_edit_lock_ = true
 
-[node name="PickUpDetectionArea" type="Area2D" parent="BodyPivot/CharacterBodyPickUpManager2D" unique_id=1267562757]
+[node name="PickUpDetectionArea" type="Area2D" parent="Body/CharacterBodyPickUpManager2D" unique_id=1267562757]
 position = Vector2(8, -8)
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyPivot/CharacterBodyPickUpManager2D/PickUpDetectionArea" unique_id=491770999]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/CharacterBodyPickUpManager2D/PickUpDetectionArea" unique_id=491770999]
 shape = SubResource("RectangleShape2D_hsbjm")
 metadata/_edit_lock_ = true
 
-[node name="HeldBodyAnchor" type="Marker2D" parent="BodyPivot/CharacterBodyPickUpManager2D" unique_id=1732492694]
+[node name="HeldBodyAnchor" type="Marker2D" parent="Body/CharacterBodyPickUpManager2D" unique_id=1732492694]
 position = Vector2(8, -8)
 metadata/_edit_lock_ = true
 
-[node name="InteractableAreaDetection" type="Area2D" parent="BodyPivot" unique_id=573786481]
+[node name="InteractableAreaDetection" type="Area2D" parent="Body" unique_id=573786481]
 visible = false
 collision_layer = 0
 collision_mask = 536870912
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyPivot/InteractableAreaDetection" unique_id=1365067866]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/InteractableAreaDetection" unique_id=1365067866]
 position = Vector2(8, -8)
 shape = SubResource("RectangleShape2D_f8m1i")
 metadata/_edit_lock_ = true

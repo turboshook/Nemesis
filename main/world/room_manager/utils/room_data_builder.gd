@@ -18,7 +18,9 @@ func _build_room_data() -> void:
 	print("RoomDataBuilder @ _build_room_data: Configuration loaded.")
 	
 	# initialization pass
-	for room: Room in get_children():
+	for node: Node in get_children():
+		if node.name == "Utils": continue
+		var room: Room = node
 		@warning_ignore("integer_division")
 		var room_dictionary: Dictionary = {
 			"scene_file_path": room.get_scene_file_path(),
