@@ -11,7 +11,7 @@ size = Vector2(18, 18)
 radius = 128.0
 
 [sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_hsbjm"]
-target_nodepath = NodePath("../IKTargets/HandTarget")
+target_nodepath = NodePath("../IKTargets/HandTarget0")
 tip_nodepath = NodePath("UpperArm/LowerArm/Hand")
 ccdik_data_chain_length = 2
 joint_data/0/bone_index = 1
@@ -69,8 +69,6 @@ metadata/_edit_lock_ = true
 path_desired_distance = 4.0
 debug_path_custom_color = Color(1, 0, 0, 1)
 
-[node name="Bones" type="Node2D" parent="." unique_id=1428611344]
-
 [node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=1487176654]
 modification_stack = SubResource("SkeletonModificationStack2D_84cwt")
 
@@ -103,11 +101,12 @@ bone_angle = 0.0
 [node name="IKTargets" type="Node2D" parent="." unique_id=1827344682]
 metadata/_edit_lock_ = true
 
-[node name="HandTarget" type="Marker2D" parent="IKTargets" unique_id=729314085]
-top_level = true
+[node name="HandTarget0" type="Marker2D" parent="IKTargets" unique_id=729314085]
 position = Vector2(48, 4)
 
-[node name="HandTargetBoundingBox" type="CollisionShape2D" parent="." unique_id=174721212]
+[node name="HandTargetBoundingBoxContainer" type="Node2D" parent="." unique_id=24978017]
+
+[node name="HandTargetBoundingBox" type="CollisionShape2D" parent="HandTargetBoundingBoxContainer" unique_id=174721212]
 position = Vector2(48, 4)
 shape = SubResource("RectangleShape2D_hsbjm")
 metadata/_edit_lock_ = true

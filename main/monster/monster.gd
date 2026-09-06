@@ -5,10 +5,12 @@ extends CharacterBody2D
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 
 # IK testing
-@onready var hand_target: Marker2D = $IKTargets/HandTarget
-@onready var _hand_target_initial_position: Vector2 = hand_target.position
-@onready var hand_target_bounding_box: CollisionShape2D = $HandTargetBoundingBox
-var _hand_target_boundary_rect: Rect2 
+@onready var ik_targets: Array[Node] = $IKTargets.get_children()
+#@onready var hand_target_0: Marker2D = $IKTargets/HandTarget0
+#@onready var _hand_target_initial_position: Vector2 = hand_target_0.position
+@onready var hand_target_bounding_box_container: Node2D = $HandTargetBoundingBoxContainer
+#@onready var hand_target_bounding_box: CollisionShape2D = $HandTargetBoundingBoxContainer/HandTargetBoundingBox
+#var _hand_target_boundary_rect: Rect2 
 
 @export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 0.8
 
@@ -16,6 +18,7 @@ var _state_machine: CallbackStateMachine
 var _player_reference: Player
 var _next_navigation_position: Vector2 = Vector2.ZERO
 var _navigation_refresh_buffer: float = 0.0
+var _ik_data: Dictionary = {}
 
 func _ready() -> void:
 	
@@ -27,26 +30,43 @@ func _ready() -> void:
 	_state_machine.add_state(_chase)
 	_state_machine.set_initial_state(_idle)
 	
-	hand_target.set_as_top_level(true)
-	hand_target.global_position = global_position + _hand_target_initial_position
+	# build IK data
+	var bounding_boxes: Array[Node] = hand_target_bounding_box_container.get_children()
+	for i: int in range(ik_targets.size()):
+		var ik_instance_dictionary: Dictionary = {}
+		var marker: Marker2D = ik_targets[i]
+		marker.set_as_top_level(true)
+		ik_instance_dictionary["marker"] = marker
+		ik_instance_dictionary["marker_initial_position"] = marker.position
+		ik_instance_dictionary["bounding_box"] = bounding_boxes[i]
+		_ik_data[i] = ik_instance_dictionary
 	
 	player_detector.body_entered.connect(_on_player_detector_body_entered)
 	player_detector.body_exited.connect(_on_player_detector_body_exited)
 
-func _process(_delta: float) -> void:
-	_hand_target_boundary_rect = Rect2(
-		hand_target_bounding_box.global_position - (hand_target_bounding_box.shape.size/2.0),
-		hand_target_bounding_box.shape.size
-	)
-	if not _hand_target_boundary_rect.has_point(hand_target.global_position): 
-		hand_target.global_position = global_position + _hand_target_initial_position
-	#if global_position.distance_to(hand_target.global_position) >= _hand_target_max_distance:
-		#hand_target.global_position = global_position + _hand_target_initial_position
-	#elif global_position.distance_to(hand_target.global_position) <= 24.0:
-		#hand_target.global_position = global_position + _hand_target_initial_position
+func _process(delta: float) -> void:
+	_update_ik_targets(delta)
+	#_hand_target_boundary_rect = Rect2(
+		#hand_target_bounding_box.global_position - (hand_target_bounding_box.shape.size/2.0),
+		#hand_target_bounding_box.shape.size
+	#)
+	#if not _hand_target_boundary_rect.has_point(hand_target_0.global_position): 
+		#hand_target_0.global_position = global_position + _hand_target_initial_position
+	
 
 func _physics_process(delta: float) -> void:
 	_state_machine.update(delta)
+
+@warning_ignore("unused_parameter")
+func _update_ik_targets(delta: float) -> void:
+	for i: int in _ik_data.keys():
+		var ik_instance: Dictionary = _ik_data[i]
+		var global_boundary_rect: Rect2 = Rect2(
+			ik_instance.bounding_box.global_position - (ik_instance.bounding_box.shape.size/2.0),
+			ik_instance.bounding_box.shape.size
+		)
+		if not global_boundary_rect.has_point(ik_instance.marker.global_position): 
+			ik_instance.marker.global_position = global_position + ik_instance.marker_initial_position
 
 func _idle(_delta: float) -> void:
 	if not is_instance_valid(_player_reference): return
