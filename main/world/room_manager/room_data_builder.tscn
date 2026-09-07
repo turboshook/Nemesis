@@ -15,6 +15,7 @@ metadata/_custom_type_script = "uid://vufvr2c3v6ak"
 [node name="Utils" type="Node" parent="." unique_id=1960289895]
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="Utils" unique_id=2041324229]
+visible = false
 navigation_polygon = ExtResource("6_la17g")
 metadata/_edit_lock_ = true
 

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://yejrv1lwe7cg" path="res://main/world/world.gd" id="1_3xpkk"]
 [ext_resource type="PackedScene" uid="uid://bw7a10r803psb" path="res://main/player/player.tscn" id="2_76wn5"]
 [ext_resource type="Script" uid="uid://cl7cd73bbbynn" path="res://main/world/room_manager/utils/room_manager.gd" id="2_276oa"]
-[ext_resource type="PackedScene" uid="uid://cajkj68hxybov" path="res://main/room/test/test_room_4.tscn" id="3_54tnd"]
+[ext_resource type="PackedScene" uid="uid://ddfkrysskiun5" path="res://main/room/test/test_room_2.tscn" id="3_54tnd"]
 [ext_resource type="Script" uid="uid://bomnn6bsusg33" path="res://main/world/utils/world_camera.gd" id="3_276oa"]
 [ext_resource type="NavigationPolygon" uid="uid://twra2oaci5t7" path="res://main/world/resources/monster_navigation_polygon.tres" id="6_54tnd"]
 
@@ -14,7 +14,7 @@ script = ExtResource("1_3xpkk")
 script = ExtResource("2_276oa")
 metadata/_custom_type_script = "uid://cl7cd73bbbynn"
 
-[node name="TestRoom4" parent="RoomManager" unique_id=183934543 instance=ExtResource("3_54tnd")]
+[node name="TestRoom2" parent="RoomManager" unique_id=541376395 instance=ExtResource("3_54tnd")]
 
 [node name="WorldCamera" type="Camera2D" parent="." unique_id=1406264120]
 process_callback = 0
@@ -22,7 +22,7 @@ script = ExtResource("3_276oa")
 metadata/_custom_type_script = "uid://bomnn6bsusg33"
 
 [node name="Player" parent="." unique_id=160720079 node_paths=PackedStringArray("world_camera") instance=ExtResource("2_76wn5")]
-position = Vector2(48, 128)
+position = Vector2(128, 168)
 world_camera = NodePath("../WorldCamera")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1257596354]

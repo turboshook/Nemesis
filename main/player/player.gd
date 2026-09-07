@@ -4,30 +4,38 @@ class_name Player
 @export var world_camera: WorldCamera
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
+@onready var default_collision: CollisionShape2D = $DefaultCollision
+@onready var sneak_collision: CollisionShape2D = $SneakCollision
 @onready var body: Node2D = $Body
 @onready var sprite: Polygon2D = $Body/TestSprite
 @onready var front_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/FrontLedgeRayCast
 @onready var top_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/TopLedgeRayCast
+@onready var internal_ledge_collision_detector: RayCast2D = $Body/LedgeDetection/InternalLedgeCollisionDetector
 @onready var character_body_pick_up_manager_2d: CharacterBodyPickUpManager2D = $Body/CharacterBodyPickUpManager2D
 @onready var interactable_area_detection: Area2D = $Body/InteractableAreaDetection
+@onready var sneak_ray_cast_left: RayCast2D = $SneakCollisionDetection/SneakRayCastLeft
+@onready var sneak_ray_cast_right: RayCast2D = $SneakCollisionDetection/SneakRayCastRight
 @onready var platform_ray_cast_left: RayCast2D = $PlatformDetection/PlatformRayCastLeft
 @onready var platform_ray_cast_right: RayCast2D = $PlatformDetection/PlatformRayCastRight
+@onready var climb_surface_detection: Area2D = $ClimbSurfaceDetection
 
 var horizontal_input: float = 0.0
 var _throw_charge: float = 0.0
 
+var current_climb_surface: Area2D
 var current_interactable: InteractableArea2D
 
 func _ready() -> void:
 	
 	finite_state_machine.initialize(self)
 	
+	climb_surface_detection.area_entered.connect(_on_climb_surface_detection_area_entered)
+	climb_surface_detection.area_exited.connect(_on_climb_surface_detection_area_exited)
 	interactable_area_detection.area_entered.connect(_on_interactable_area_entered)
 	interactable_area_detection.area_exited.connect(_on_interactable_area_exited)
 	
 	DevUtils.init_metric("player_state", func(): return finite_state_machine.current_state.name)
 	DevUtils.init_metric("player_velocity", func(): return velocity)
-	DevUtils.init_metric("player_ledge_detected", ledge_detected)
 
 func _physics_process(delta: float) -> void:
 	finite_state_machine.physics_process(delta)
@@ -70,8 +78,16 @@ func _get_gravity() -> float:
 	if velocity.y > 0.0: return Global.PlayerConstants.FALL_GRAVITY
 	return Global.PlayerConstants.JUMP_GRAVITY
 
+func enable_sneak_collision(set_value: bool) -> void:
+	default_collision.disabled = set_value
+	sneak_collision.disabled = !set_value
+
+func can_stand() -> bool:
+	return not sneak_ray_cast_left.is_colliding() and not sneak_ray_cast_right.is_colliding()
+
 func ledge_detected() -> bool:
-	if not front_ledge_ray_cast.is_colliding() or not top_ledge_ray_cast.is_colliding(): 
+	if not front_ledge_ray_cast.is_colliding(): return false
+	if not (not internal_ledge_collision_detector.is_colliding() and top_ledge_ray_cast.is_colliding()): 
 		return false
 	return top_ledge_ray_cast.get_collision_normal() == Vector2.UP
 
@@ -83,6 +99,7 @@ func attempt_ignore_platforms() -> void:
 		if not raycast.is_colliding(): continue
 		var collider: Object = raycast.get_collider()
 		if not collider is StaticBody2D: continue
+		# TODO replace with get_meta("platform") call ?
 		if not "Platform" in collider.name: continue #              :P
 		platforms.append(collider)
 		add_collision_exception_with(collider)
@@ -90,6 +107,20 @@ func attempt_ignore_platforms() -> void:
 	await get_tree().create_timer(0.1).timeout
 	for platform: StaticBody2D in platforms:
 		remove_collision_exception_with(platform)
+
+func can_climb() -> bool:
+	return is_instance_valid(current_climb_surface)
+
+func _on_climb_surface_detection_area_entered(area: Area2D) -> void:
+	if not area.has_meta("climb_surface"): return
+	current_climb_surface = area
+
+func _on_climb_surface_detection_area_exited(_area: Area2D) -> void:
+	current_climb_surface = null
+	for area: Area2D in climb_surface_detection.get_overlapping_areas():
+		if area.has_meta("climb_surface"):
+			current_climb_surface = area
+			break
 
 func _on_interactable_area_entered(_area: Area2D) -> void:
 	current_interactable = interactable_area_detection.get_overlapping_areas()[0]

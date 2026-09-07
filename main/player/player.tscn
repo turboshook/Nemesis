@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b2uebmr2m4vd0" path="res://main/player/states/move.gd" id="4_4bbr4"]
 [ext_resource type="Script" uid="uid://h3mabafxukqm" path="res://main/player/states/jump.gd" id="5_f8m1i"]
 [ext_resource type="Script" uid="uid://cbf5p0rp80cfv" path="res://main/player/states/sneak.gd" id="5_xcylc"]
+[ext_resource type="Script" uid="uid://c1pq5lirfjohc" path="res://main/player/states/climb.gd" id="6_6xqwf"]
 [ext_resource type="Script" uid="uid://7q3nn7vjctq7" path="res://main/player/states/airborne.gd" id="6_f8m1i"]
 [ext_resource type="Script" uid="uid://c6j1ay38agdgg" path="res://main/player/states/hold_interaction.gd" id="7_boii2"]
 [ext_resource type="Script" uid="uid://b7hp5ip8r4opl" path="res://main/player/states/ledge_grab.gd" id="7_fawi8"]
@@ -15,11 +16,17 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(12, 24)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xqwf"]
+size = Vector2(12, 12)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f8m1i"]
 size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcylc"]
+size = Vector2(4, 12)
 
 [node name="Player" type="CharacterBody2D" unique_id=160720079]
 collision_layer = 2
@@ -39,6 +46,10 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
 [node name="Sneak" type="Node" parent="FiniteStateMachine" unique_id=1946966566]
 script = ExtResource("5_xcylc")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Climb" type="Node" parent="FiniteStateMachine" unique_id=2046766260]
+script = ExtResource("6_6xqwf")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
 [node name="Jump" type="Node" parent="FiniteStateMachine" unique_id=89249059]
@@ -61,10 +72,14 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("8_8xite")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]
-visible = false
+[node name="DefaultCollision" type="CollisionShape2D" parent="." unique_id=1562024012]
 position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_a8keb")
+metadata/_edit_lock_ = true
+
+[node name="SneakCollision" type="CollisionShape2D" parent="." unique_id=2045465304]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_6xqwf")
 metadata/_edit_lock_ = true
 
 [node name="Body" type="Node2D" parent="." unique_id=527928413]
@@ -75,6 +90,7 @@ polygon = PackedVector2Array(-6, 0, -6, -24, 6, -24, 6, 0)
 metadata/_edit_lock_ = true
 
 [node name="LedgeDetection" type="Node2D" parent="Body" unique_id=296227244]
+visible = false
 position = Vector2(7, -12)
 metadata/_edit_lock_ = true
 
@@ -88,6 +104,11 @@ position = Vector2(0, -4)
 target_position = Vector2(0, 4)
 metadata/_edit_lock_ = true
 
+[node name="InternalLedgeCollisionDetector" type="RayCast2D" parent="Body/LedgeDetection" unique_id=1559222453]
+position = Vector2(-4, -4)
+target_position = Vector2(4, 0)
+metadata/_edit_lock_ = true
+
 [node name="CharacterBodyPickUpManager2D" type="Node2D" parent="Body" unique_id=2135995580 node_paths=PackedStringArray("pick_up_detection_area", "held_body_anchor")]
 script = ExtResource("8_iy4cy")
 pick_up_detection_area = NodePath("PickUpDetectionArea")
@@ -96,6 +117,7 @@ metadata/_custom_type_script = "uid://bcdq5g3ns3vsb"
 metadata/_edit_lock_ = true
 
 [node name="PickUpDetectionArea" type="Area2D" parent="Body/CharacterBodyPickUpManager2D" unique_id=1267562757]
+visible = false
 position = Vector2(8, -8)
 metadata/_edit_lock_ = true
 
@@ -118,7 +140,22 @@ position = Vector2(8, -8)
 shape = SubResource("RectangleShape2D_f8m1i")
 metadata/_edit_lock_ = true
 
+[node name="SneakCollisionDetection" type="Node2D" parent="." unique_id=1592015113]
+visible = false
+metadata/_edit_lock_ = true
+
+[node name="SneakRayCastLeft" type="RayCast2D" parent="SneakCollisionDetection" unique_id=1010063566]
+position = Vector2(-4, -12)
+target_position = Vector2(0, -12)
+metadata/_edit_lock_ = true
+
+[node name="SneakRayCastRight" type="RayCast2D" parent="SneakCollisionDetection" unique_id=478290244]
+position = Vector2(4, -12)
+target_position = Vector2(0, -12)
+metadata/_edit_lock_ = true
+
 [node name="PlatformDetection" type="Node2D" parent="." unique_id=162467589]
+visible = false
 metadata/_edit_lock_ = true
 
 [node name="PlatformRayCastLeft" type="RayCast2D" parent="PlatformDetection" unique_id=1658970210]
@@ -129,4 +166,13 @@ metadata/_edit_lock_ = true
 [node name="PlatformRayCastRight" type="RayCast2D" parent="PlatformDetection" unique_id=1635494235]
 position = Vector2(6, -2)
 target_position = Vector2(0, 4)
+metadata/_edit_lock_ = true
+
+[node name="ClimbSurfaceDetection" type="Area2D" parent="." unique_id=1516382327]
+visible = false
+position = Vector2(0, -12)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbSurfaceDetection" unique_id=1629859061]
+shape = SubResource("RectangleShape2D_xcylc")
 metadata/_edit_lock_ = true

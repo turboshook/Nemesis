@@ -11,6 +11,3 @@ func input(event: InputEvent) -> String:
 
 func exit() -> void:
 	pass
-
-
-
