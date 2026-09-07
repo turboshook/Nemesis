@@ -5,8 +5,11 @@
 [ext_resource type="Script" uid="uid://b7ncihhfbqiso" path="res://main/player/states/idle.gd" id="3_l6plr"]
 [ext_resource type="Script" uid="uid://b2uebmr2m4vd0" path="res://main/player/states/move.gd" id="4_4bbr4"]
 [ext_resource type="Script" uid="uid://h3mabafxukqm" path="res://main/player/states/jump.gd" id="5_f8m1i"]
+[ext_resource type="Script" uid="uid://cbf5p0rp80cfv" path="res://main/player/states/sneak.gd" id="5_xcylc"]
 [ext_resource type="Script" uid="uid://7q3nn7vjctq7" path="res://main/player/states/airborne.gd" id="6_f8m1i"]
 [ext_resource type="Script" uid="uid://c6j1ay38agdgg" path="res://main/player/states/hold_interaction.gd" id="7_boii2"]
+[ext_resource type="Script" uid="uid://b7hp5ip8r4opl" path="res://main/player/states/ledge_grab.gd" id="7_fawi8"]
+[ext_resource type="Script" uid="uid://ejlyvarohvbt" path="res://main/player/states/charge_throw.gd" id="8_8xite"]
 [ext_resource type="Script" uid="uid://bcdq5g3ns3vsb" path="res://main/components/character_body_pick_up/character_body_pick_up_manager_2d.gd" id="8_iy4cy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
@@ -34,6 +37,10 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("4_4bbr4")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
+[node name="Sneak" type="Node" parent="FiniteStateMachine" unique_id=1946966566]
+script = ExtResource("5_xcylc")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
 [node name="Jump" type="Node" parent="FiniteStateMachine" unique_id=89249059]
 script = ExtResource("5_f8m1i")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
@@ -42,8 +49,16 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("6_f8m1i")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
+[node name="LedgeGrab" type="Node" parent="FiniteStateMachine" unique_id=1444308700]
+script = ExtResource("7_fawi8")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
 [node name="HoldInteraction" type="Node" parent="FiniteStateMachine" unique_id=472295687]
 script = ExtResource("7_boii2")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="ChargeThrow" type="Node" parent="FiniteStateMachine" unique_id=1611484440]
+script = ExtResource("8_8xite")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]
@@ -57,6 +72,20 @@ metadata/_edit_lock_ = true
 
 [node name="TestSprite" type="Polygon2D" parent="Body" unique_id=530101007]
 polygon = PackedVector2Array(-6, 0, -6, -24, 6, -24, 6, 0)
+metadata/_edit_lock_ = true
+
+[node name="LedgeDetection" type="Node2D" parent="Body" unique_id=296227244]
+position = Vector2(7, -12)
+metadata/_edit_lock_ = true
+
+[node name="FrontLedgeRayCast" type="RayCast2D" parent="Body/LedgeDetection" unique_id=727707997]
+position = Vector2(-4, 0)
+target_position = Vector2(4, 0)
+metadata/_edit_lock_ = true
+
+[node name="TopLedgeRayCast" type="RayCast2D" parent="Body/LedgeDetection" unique_id=947707099]
+position = Vector2(0, -4)
+target_position = Vector2(0, 4)
 metadata/_edit_lock_ = true
 
 [node name="CharacterBodyPickUpManager2D" type="Node2D" parent="Body" unique_id=2135995580 node_paths=PackedStringArray("pick_up_detection_area", "held_body_anchor")]
@@ -87,4 +116,17 @@ metadata/_edit_lock_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Body/InteractableAreaDetection" unique_id=1365067866]
 position = Vector2(8, -8)
 shape = SubResource("RectangleShape2D_f8m1i")
+metadata/_edit_lock_ = true
+
+[node name="PlatformDetection" type="Node2D" parent="." unique_id=162467589]
+metadata/_edit_lock_ = true
+
+[node name="PlatformRayCastLeft" type="RayCast2D" parent="PlatformDetection" unique_id=1658970210]
+position = Vector2(-6, -2)
+target_position = Vector2(0, 4)
+metadata/_edit_lock_ = true
+
+[node name="PlatformRayCastRight" type="RayCast2D" parent="PlatformDetection" unique_id=1635494235]
+position = Vector2(6, -2)
+target_position = Vector2(0, 4)
 metadata/_edit_lock_ = true
