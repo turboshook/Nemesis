@@ -21,10 +21,10 @@ func input(event: InputEvent) -> String:
 	if event.is_action("input_up") and state_parent.can_climb(): return "Climb"
 	if event.is_action_released("action_0"): return "Airborne"
 	elif event.is_action_pressed("action_1"): 
-		if state_parent.character_body_pick_up_manager_2d.has_pick_up_component():
-			if state_parent.character_body_pick_up_manager_2d.is_body_picked_up():
-				return "ChargeThrow"
-			else: state_parent.character_body_pick_up_manager_2d.attempt_grab()
+		if state_parent.character_body_pick_up_manager_2d.is_body_picked_up():
+			return "ChargeThrow"
+		elif state_parent.character_body_pick_up_manager_2d.grab_component_detected():
+			state_parent.character_body_pick_up_manager_2d.attempt_grab()
 		else: state_parent.attempt_interact()
 	return ""
 

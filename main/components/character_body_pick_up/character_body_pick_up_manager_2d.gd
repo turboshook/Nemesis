@@ -6,8 +6,6 @@ class_name CharacterBodyPickUpManager2D
 var _world_obstruction_check: RayCast2D
 
 var _pick_up_component: CharacterBodyPickUpComponent2D
-#var _character_body: CharacterBody2D
-var _body_picked_up: bool = false
 
 func _ready() -> void:
 	if not pick_up_detection_area:
@@ -21,39 +19,29 @@ func _ready() -> void:
 	pick_up_detection_area.set_collision_mask_value(1, false)
 	pick_up_detection_area.set_collision_mask_value(31, true)
 	
-	pick_up_detection_area.area_entered.connect(_on_pick_up_area_entered)
-	pick_up_detection_area.area_exited.connect(_on_pick_up_area_exited)
-	
 	_world_obstruction_check = RayCast2D.new()
 	add_child(_world_obstruction_check)
 	_world_obstruction_check.target_position = held_body_anchor.position + Vector2.RIGHT
 
-func _on_pick_up_area_entered(_area: Area2D) -> void:
-	_pick_up_component = pick_up_detection_area.get_overlapping_areas()[0]
-
-func _on_pick_up_area_exited(_area: Area2D) -> void:
-	if _body_picked_up: return
-	if pick_up_detection_area.get_overlapping_areas().size() == 0:
-		_pick_up_component = null
-	else: _pick_up_component = pick_up_detection_area.get_overlapping_areas()[0]
-
 func has_pick_up_component() -> bool:
 	return is_instance_valid(_pick_up_component)
 
+func grab_component_detected() -> bool:
+	return pick_up_detection_area.get_overlapping_areas().size() > 0
+
 func is_body_picked_up() -> bool:
-	return _body_picked_up
+	return is_instance_valid(_pick_up_component)
 
 func attempt_grab() -> void:
 	if not is_instance_valid(pick_up_detection_area):
 		push_warning("CharacterBodyPickUpManager2D @ attempt_grab(): No pick_up_detection_area Area2D provided.")
 		return
+	_pick_up_component = pick_up_detection_area.get_overlapping_areas()[0]
+	_pick_up_component.enable_character_body_physics(false)
 	var character_body: CharacterBody2D = _pick_up_component.get_character_body()
-	character_body.get_parent().remove_child(character_body)
-	held_body_anchor.add_child(character_body)
-	character_body.position = Vector2.ZERO
-	character_body.reset_physics_interpolation()
-	_pick_up_component.set_simulate_physics(false)
-	_body_picked_up = true
+	character_body.reparent(held_body_anchor)
+	character_body.set_deferred("position", Vector2.ZERO)
+	character_body.reset_physics_interpolation.call_deferred()
 
 func attempt_release(release_velocity: Vector2 = Vector2.ZERO) -> void:
 	if not is_body_picked_up(): return
@@ -63,18 +51,16 @@ func attempt_release(release_velocity: Vector2 = Vector2.ZERO) -> void:
 	# this is temporary ^ #
 	# TODO get the current room's instance container/entity container/idk
 	
-	# TODO world obstruction check
+	# TODO world obstruction check?
 	
+	_pick_up_component.enable_character_body_physics(true)
 	var character_body: CharacterBody2D = _pick_up_component.get_character_body()
 	var original_position: Vector2 = character_body.global_position
-	held_body_anchor.remove_child(character_body)
-	temp_parent.add_child(character_body)
-	character_body.global_position = original_position
-	character_body.reset_physics_interpolation()
+	character_body.reparent.call_deferred(temp_parent)
+	character_body.set_deferred("global_position", original_position)
+	character_body.reset_physics_interpolation.call_deferred()
 	character_body.velocity = release_velocity
-	_pick_up_component.set_simulate_physics(true)
-	
-	_body_picked_up = false
+	_pick_up_component = null
 
 func attempt_throw() -> void:
 	if not is_body_picked_up(): return

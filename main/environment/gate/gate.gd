@@ -12,26 +12,26 @@ var _closed: bool = true
 
 func _ready() -> void:
 	if _switch:
-		_switch.switched_on.connect(_toggle_state)
-		_switch.switched_off.connect(_toggle_state)
-	if not _start_closed: _toggle_state()
+		_switch.switched_on.connect(open)
+		_switch.switched_off.connect(close)
+	if not _start_closed: open()
 
-func _toggle_state() -> void:
-	_closed = !_closed
-	if _closed: _close()
-	else: _open()
-
-func _open() -> void:
+func open() -> void:
 	var gate_target_position: Vector2 = Vector2(0.0, -32.0) * [-1, 1][int(_open_upward)]
 	var gate_tween: Tween = create_tween()
 	gate_tween.tween_property(
 		gate_sprite, "position", gate_target_position, 0.25
 	)
 	collision.set_disabled.call_deferred(true)
+	_closed = false
 
-func _close() -> void:
+func close() -> void:
 	var gate_tween: Tween = create_tween()
 	gate_tween.tween_property(
 		gate_sprite, "position", Vector2.ZERO, 0.25
 	)
 	collision.set_disabled.call_deferred(false)
+	_closed = true
+
+func is_closed() -> bool:
+	return _closed

@@ -18,7 +18,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	_character_body = get_parent()
-	_character_body.set_collision_layer_value(31, true)
+	_character_body.set_collision_layer_value(1, false)
+	#_character_body.set_collision_layer_value(31, true)
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(_character_body): return
@@ -63,5 +64,8 @@ func _get_gravity() -> float:
 	if _character_body.velocity.y > 0.0: return Global.PlayerConstants.FALL_GRAVITY
 	return Global.PlayerConstants.JUMP_GRAVITY
 
-func set_simulate_physics(set_value: bool) -> void:
+func enable_character_body_physics(set_value: bool) -> void:
+	monitorable = set_value
+	_character_body.set_physics_process.call_deferred(set_value)
 	_simulate_physics = set_value
+	

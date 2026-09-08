@@ -29,7 +29,7 @@ position = Vector2(640, 368)
 position = Vector2(640, 552)
 
 [node name="TestRoom3" parent="." unique_id=1636362339 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("5_8utr3")]
-position = Vector2(960, 360)
+position = Vector2(960, 368)
 
 [node name="TestRoom4" parent="." unique_id=183934543 instance=ExtResource("7_c7o0p")]
 position = Vector2(320, 552)
