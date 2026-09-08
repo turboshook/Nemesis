@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://cjsucfp85foss" path="res://main/room/test/test_room_3.tscn" id="5_8utr3"]
 [ext_resource type="NavigationPolygon" uid="uid://twra2oaci5t7" path="res://main/world/resources/monster_navigation_polygon.tres" id="6_la17g"]
 [ext_resource type="PackedScene" uid="uid://cajkj68hxybov" path="res://main/room/test/test_room_4.tscn" id="7_c7o0p"]
+[ext_resource type="PackedScene" uid="uid://cp1b7utwkks4v" path="res://main/room/test/test_room_5.tscn" id="8_q7jmq"]
+[ext_resource type="PackedScene" uid="uid://cup4fj0t12amw" path="res://main/room/test/test_room_6.tscn" id="9_qqag7"]
+[ext_resource type="PackedScene" uid="uid://b7p6yx22x6fxt" path="res://main/room/test/test_room_7.tscn" id="10_mgtj4"]
 
 [node name="RoomDataBuilder" type="Node" unique_id=331587680]
 script = ExtResource("1_34pbr")
@@ -15,17 +18,16 @@ metadata/_custom_type_script = "uid://vufvr2c3v6ak"
 [node name="Utils" type="Node" parent="." unique_id=1960289895]
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="Utils" unique_id=2041324229]
-visible = false
 navigation_polygon = ExtResource("6_la17g")
 metadata/_edit_lock_ = true
 
-[node name="TestRoom0" parent="." unique_id=907306703 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_hyvy6")]
+[node name="TestRoom0" parent="." unique_id=907306703 instance=ExtResource("2_hyvy6")]
 position = Vector2(320, 368)
 
-[node name="TestRoom1" parent="." unique_id=563069866 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("3_t4se1")]
+[node name="TestRoom1" parent="." unique_id=563069866 instance=ExtResource("3_t4se1")]
 position = Vector2(640, 368)
 
-[node name="TestRoom2" parent="." unique_id=541376395 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("4_43232")]
+[node name="TestRoom2" parent="." unique_id=541376395 instance=ExtResource("4_43232")]
 position = Vector2(640, 552)
 
 [node name="TestRoom3" parent="." unique_id=1636362339 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("5_8utr3")]
@@ -33,3 +35,12 @@ position = Vector2(960, 368)
 
 [node name="TestRoom4" parent="." unique_id=183934543 instance=ExtResource("7_c7o0p")]
 position = Vector2(320, 552)
+
+[node name="TestRoom5" parent="." unique_id=1739561613 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("8_q7jmq")]
+position = Vector2(960, 552)
+
+[node name="TestRoom6" parent="." unique_id=251658535 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("9_qqag7")]
+position = Vector2(1280, 552)
+
+[node name="TestRoom7" parent="." unique_id=1461453510 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("10_mgtj4")]
+position = Vector2(1280, 368)

@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://b04sy0fw34nn5" path="res://main/environment/gate/gate.tscn" id="6_x7tvt"]
 [ext_resource type="PackedScene" uid="uid://daejssgtqhj78" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.tscn" id="7_i6kgt"]
 [ext_resource type="PackedScene" uid="uid://400xc4mc0cwp" path="res://main/environment/interactables/switch/hold_switch/hold_switch.tscn" id="8_f868i"]
-[ext_resource type="PackedScene" uid="uid://piysbpwmbs40" path="res://main/monster/monster.tscn" id="9_lwhl3"]
 [ext_resource type="PackedScene" uid="uid://b3u81c2xqunh7" path="res://main/environment/pick_up/test_pick_up.tscn" id="9_py3k5"]
 
 [node name="TestRoom1" type="Node2D" unique_id=563069866]
@@ -70,9 +69,6 @@ _energy_decay_time = 5.0
 
 [node name="Entities" type="Node2D" parent="." unique_id=565417411]
 metadata/_edit_lock_ = true
-
-[node name="Monster" parent="Entities" unique_id=1909702884 instance=ExtResource("9_lwhl3")]
-position = Vector2(0, -192)
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=1010441101]
 metadata/_edit_lock_ = true

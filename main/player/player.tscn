@@ -16,9 +16,6 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(12, 24)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xqwf"]
-size = Vector2(12, 12)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
 size = Vector2(16, 16)
 
@@ -72,15 +69,10 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("8_8xite")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
-[node name="DefaultCollision" type="CollisionShape2D" parent="." unique_id=1562024012]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]
+visible = false
 position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_a8keb")
-metadata/_edit_lock_ = true
-
-[node name="SneakCollision" type="CollisionShape2D" parent="." unique_id=2045465304]
-position = Vector2(0, -6)
-shape = SubResource("RectangleShape2D_6xqwf")
-metadata/_edit_lock_ = true
 
 [node name="Body" type="Node2D" parent="." unique_id=527928413]
 metadata/_edit_lock_ = true

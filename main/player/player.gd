@@ -1,11 +1,21 @@
 extends CharacterBody2D
 class_name Player
 
+const COLLISION_SHAPE_PROPERTIES: Dictionary = {
+	"default": {
+		"size": Vector2(12.0, 24.0),
+		"position": Vector2(0.0, -12.0)
+	},
+	"sneak": {
+		"size": Vector2(12.0, 12.0),
+		"position": Vector2(0.0, -6.0)
+	}
+}
+
 @export var world_camera: WorldCamera
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
-@onready var default_collision: CollisionShape2D = $DefaultCollision
-@onready var sneak_collision: CollisionShape2D = $SneakCollision
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var body: Node2D = $Body
 @onready var sprite: Polygon2D = $Body/TestSprite
 @onready var front_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/FrontLedgeRayCast
@@ -79,8 +89,10 @@ func _get_gravity() -> float:
 	return Global.PlayerConstants.JUMP_GRAVITY
 
 func enable_sneak_collision(set_value: bool) -> void:
-	default_collision.disabled = set_value
-	sneak_collision.disabled = !set_value
+	var properties_key: String = "sneak" if set_value else "default"
+	var collision_shape_properties: Dictionary = COLLISION_SHAPE_PROPERTIES[properties_key]
+	collision_shape_2d.shape.size = collision_shape_properties.size
+	collision_shape_2d.position = collision_shape_properties.position
 
 func can_stand() -> bool:
 	return not sneak_ray_cast_left.is_colliding() and not sneak_ray_cast_right.is_colliding()
