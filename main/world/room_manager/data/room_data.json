@@ -67,6 +67,7 @@
 			"global_position": "Vector2(1280, 552)",
 			"rect": "Rect2i(4, 3, 1, 1)",
 			"adjacent_rooms": [
+				"TestRoom8",
 				"TestRoom5",
 				"TestRoom7"
 			]
@@ -76,8 +77,27 @@
 			"global_position": "Vector2(1280, 368)",
 			"rect": "Rect2i(4, 2, 1, 1)",
 			"adjacent_rooms": [
+				"TestRoom9",
 				"TestRoom3",
 				"TestRoom6"
+			]
+		},
+		"TestRoom8": {
+			"scene_file_path": "res://main/room/test/test_room_8.tscn",
+			"global_position": "Vector2(1600, 552)",
+			"rect": "Rect2i(5, 3, 1, 1)",
+			"adjacent_rooms": [
+				"TestRoom6",
+				"TestRoom9"
+			]
+		},
+		"TestRoom9": {
+			"scene_file_path": "res://main/room/test/test_room_9.tscn",
+			"global_position": "Vector2(1600, 368)",
+			"rect": "Rect2i(5, 2, 1, 1)",
+			"adjacent_rooms": [
+				"TestRoom7",
+				"TestRoom8"
 			]
 		}
 	}

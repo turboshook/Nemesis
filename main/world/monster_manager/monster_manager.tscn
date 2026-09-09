@@ -27,13 +27,13 @@ navigation_polygon = ExtResource("1_asmrx")
 metadata/_edit_lock_ = true
 
 [node name="MonsterInitializationMarker" parent="Zone0" unique_id=912732776 instance=ExtResource("4_c0hk2")]
-position = Vector2(1120, 448)
+position = Vector2(1088, 480)
 
 [node name="MonsterInitializationMarker2" parent="Zone0" unique_id=72368823 instance=ExtResource("4_c0hk2")]
 position = Vector2(1168, 600)
 
 [node name="MonsterInitializationMarker3" parent="Zone0" unique_id=874132105 instance=ExtResource("4_c0hk2")]
-position = Vector2(1456, 584)
+position = Vector2(1456, 592)
 
 [node name="MonsterInitializationMarker4" parent="Zone0" unique_id=1099368608 instance=ExtResource("4_c0hk2")]
-position = Vector2(1384, 448)
+position = Vector2(1448, 440)
