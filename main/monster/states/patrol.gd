@@ -1,0 +1,26 @@
+extends FSMState
+
+func enter() -> void:
+	if state_parent.patrol_positions.size() == 0: return
+	state_parent.navigation_agent.set_target_position(
+		state_parent.patrol_positions.pick_random()
+	)
+
+func physics_process(_delta: float) -> String:
+	state_parent.next_navigation_position = state_parent.navigation_agent.get_next_path_position()
+	var direction: Vector2 = (
+		state_parent.next_navigation_position - state_parent.global_position
+	).normalized()
+	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * state_parent.move_speed_ratio)
+	state_parent.move_and_slide()
+	
+	if state_parent.can_chase_player(): return "Chase"
+	if state_parent.navigation_agent.is_navigation_finished(): return "Idle"
+	
+	return ""
+
+func exit() -> void:
+	pass
+
+
+

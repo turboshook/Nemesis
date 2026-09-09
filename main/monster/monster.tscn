@@ -1,8 +1,16 @@
 [gd_scene format=3 uid="uid://piysbpwmbs40"]
 
 [ext_resource type="Script" uid="uid://bm72dqrawjcx7" path="res://main/monster/monster.gd" id="1_ow3n4"]
+[ext_resource type="Script" uid="uid://s621448ounyu" path="res://main/components/finite_state_machine/finite_state_machine.gd" id="2_fbt0t"]
 [ext_resource type="Texture2D" uid="uid://cgphqg66bflaq" path="res://import/prototype/test_block.png" id="2_ow3n4"]
+[ext_resource type="Script" uid="uid://dv5q0ejjbylg3" path="res://main/monster/states/idle.gd" id="3_fbt0t"]
+[ext_resource type="Script" uid="uid://dmhmk0d573ow3" path="res://main/monster/states/pause.gd" id="3_hw8wx"]
+[ext_resource type="Script" uid="uid://chu31ncr6pcx6" path="res://main/monster/states/go_to.gd" id="4_14dsf"]
 [ext_resource type="Texture2D" uid="uid://g7qcoc6ekr6s" path="res://import/prototype/test_ik_limb_texture.png" id="4_nc8wu"]
+[ext_resource type="Script" uid="uid://dovh2fpurcroi" path="res://main/monster/states/patrol.gd" id="6_i00i6"]
+[ext_resource type="Script" uid="uid://c447ol2e0xfuc" path="res://main/monster/states/chase.gd" id="7_hlkui"]
+[ext_resource type="Script" uid="uid://b7udh8r41no4" path="res://main/monster/states/watch.gd" id="8_g61v0"]
+[ext_resource type="Script" uid="uid://c0g113mvg24dj" path="res://main/monster/states/attack.gd" id="9_g61v0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ow3n4"]
 size = Vector2(18, 18)
@@ -46,6 +54,38 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_ow3n4")
 
+[node name="FiniteStateMachine" type="Node" parent="." unique_id=1411125290]
+script = ExtResource("2_fbt0t")
+metadata/_custom_type_script = "uid://s621448ounyu"
+
+[node name="Pause" type="Node" parent="FiniteStateMachine" unique_id=1304891096]
+script = ExtResource("3_hw8wx")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="GoTo" type="Node" parent="FiniteStateMachine" unique_id=1444587187]
+script = ExtResource("4_14dsf")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Idle" type="Node" parent="FiniteStateMachine" unique_id=1109739003]
+script = ExtResource("3_fbt0t")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Patrol" type="Node" parent="FiniteStateMachine" unique_id=2145459077]
+script = ExtResource("6_i00i6")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Chase" type="Node" parent="FiniteStateMachine" unique_id=1170332884]
+script = ExtResource("7_hlkui")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Watch" type="Node" parent="FiniteStateMachine" unique_id=2144567837]
+script = ExtResource("8_g61v0")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
+[node name="Attack" type="Node" parent="FiniteStateMachine" unique_id=1272746151]
+script = ExtResource("9_g61v0")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151077962]
 shape = SubResource("RectangleShape2D_ow3n4")
 metadata/_edit_lock_ = true
@@ -68,12 +108,19 @@ metadata/_edit_lock_ = true
 path_desired_distance = 4.0
 debug_enabled = true
 debug_use_custom = true
+debug_path_custom_color = Color(0, 1, 0, 1)
+
+[node name="NavigationPathTester" type="NavigationAgent2D" parent="." unique_id=616000219]
+path_desired_distance = 4.0
+debug_enabled = true
+debug_use_custom = true
 debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=1487176654]
 modification_stack = SubResource("SkeletonModificationStack2D_84cwt")
 
 [node name="UpperArm" type="Bone2D" parent="Skeleton2D" unique_id=983285380]
+visible = false
 rotation = -0.5235988
 rest = Transform2D(0.8660254, -0.5, 0.5, 0.8660254, 0, 0)
 metadata/_local_pose_override_enabled_ = true

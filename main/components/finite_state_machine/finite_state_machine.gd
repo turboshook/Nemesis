@@ -142,3 +142,6 @@ func _change_state(new_state: FSMState) -> void:
 
 func _on_state_change_requested(state_name: String) -> void:
 	_handle_returned_path(state_name)
+
+func change_state(state_path: String) -> void:
+	_handle_returned_path(state_path)
