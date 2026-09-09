@@ -71,7 +71,6 @@ debug_use_custom = true
 debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=1487176654]
-visible = false
 modification_stack = SubResource("SkeletonModificationStack2D_84cwt")
 
 [node name="UpperArm" type="Bone2D" parent="Skeleton2D" unique_id=983285380]

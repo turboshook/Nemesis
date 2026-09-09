@@ -2,33 +2,31 @@
 
 [ext_resource type="Texture2D" uid="uid://nu8anj0vd58k" path="res://import/prototype/test_screen_0.png" id="1_nymot"]
 [ext_resource type="Texture2D" uid="uid://cq2d85f7dnfkx" path="res://import/prototype/128x128_light_texture.png" id="2_i8s28"]
+[ext_resource type="Shader" uid="uid://df7hhvbnwtw6u" path="res://main/prototype/canvas_subtraction.gdshader" id="3_i7fhg"]
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_pmp6n"]
-polygon = PackedVector2Array(0, 61, 45, 61, 45, 48, 48, 48, 48, 45, 61, 45, 61, 40, 64, 40, 64, 37, 77, 37, 77, 32, 80, 32, 80, 29, 224, 29, 224, 32, 227, 32, 227, 37, 240, 37, 240, 40, 243, 40, 243, 53, 256, 53, 256, 56, 259, 56, 259, 61, 264, 61, 264, 64, 267, 64, 267, 77, 320, 77, 320, 0, 0, 0)
-
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_hsbjm"]
-polygon = PackedVector2Array(320, 115, 235, 115, 235, 144, 232, 144, 232, 147, 176, 147, 176, 144, 173, 144, 173, 123, 91, 123, 91, 144, 88, 144, 88, 147, 64, 147, 64, 144, 61, 144, 61, 107, 0, 107, 0, 180, 320, 180)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7fhg"]
+shader = ExtResource("3_i7fhg")
+shader_parameter/darkness_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
 
 [node name="TestScreen0" type="Sprite2D" unique_id=87335704]
 texture = ExtResource("1_nymot")
 offset = Vector2(160, 90)
 metadata/_edit_lock_ = true
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1574422743]
-occluder = SubResource("OccluderPolygon2D_pmp6n")
-metadata/_edit_lock_ = true
-
-[node name="LightOccluder2D2" type="LightOccluder2D" parent="." unique_id=1294702892]
-occluder = SubResource("OccluderPolygon2D_hsbjm")
-metadata/_edit_lock_ = true
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1802775073]
-visible = false
-position = Vector2(64, 64)
-texture = ExtResource("2_i8s28")
-
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=778488693]
-visible = false
 position = Vector2(-72, -24)
 color = Color(0.18039216, 0.13333334, 0.18431373, 1)
 metadata/_edit_lock_ = true
+
+[node name="WorldDarknessManager" type="CanvasGroup" parent="." unique_id=357219304]
+visible = false
+
+[node name="ScreenDarkness" type="Polygon2D" parent="WorldDarknessManager" unique_id=63052217]
+color = Color(0.18039216, 0.13333334, 0.18431373, 1)
+polygon = PackedVector2Array(0, 0, 320, 0, 320, 184, 0, 184)
+metadata/_edit_lock_ = true
+
+[node name="TestLight" type="Sprite2D" parent="WorldDarknessManager" unique_id=1600429339]
+material = SubResource("ShaderMaterial_i7fhg")
+position = Vector2(144, 80)
+texture = ExtResource("2_i8s28")

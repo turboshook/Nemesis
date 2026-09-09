@@ -99,6 +99,7 @@ func can_stand() -> bool:
 
 func ledge_detected() -> bool:
 	if not front_ledge_ray_cast.is_colliding(): return false
+	if front_ledge_ray_cast.get_collider().has_meta("platform"): return false
 	if not (not internal_ledge_collision_detector.is_colliding() and top_ledge_ray_cast.is_colliding()): 
 		return false
 	return top_ledge_ray_cast.get_collision_normal() == Vector2.UP
@@ -112,7 +113,7 @@ func attempt_ignore_platforms() -> void:
 		var collider: Object = raycast.get_collider()
 		if not collider is StaticBody2D: continue
 		# TODO replace with get_meta("platform") call ?
-		if not "Platform" in collider.name: continue #              :P
+		if not collider.has_meta("platform"): continue
 		platforms.append(collider)
 		add_collision_exception_with(collider)
 	if platforms.size() == 0: return

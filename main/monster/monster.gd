@@ -4,13 +4,9 @@ extends CharacterBody2D
 @onready var player_detector: Area2D = $PlayerDetector
 @onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 
-# IK testing
+	# IK Utils #
 @onready var ik_targets: Array[Node] = $IKTargets.get_children()
-#@onready var hand_target_0: Marker2D = $IKTargets/HandTarget0
-#@onready var _hand_target_initial_position: Vector2 = hand_target_0.position
 @onready var hand_target_bounding_box_container: Node2D = $HandTargetBoundingBoxContainer
-#@onready var hand_target_bounding_box: CollisionShape2D = $HandTargetBoundingBoxContainer/HandTargetBoundingBox
-#var _hand_target_boundary_rect: Rect2 
 
 @export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 1.0
 
@@ -31,6 +27,9 @@ func _ready() -> void:
 	_state_machine.add_state(_idle)
 	_state_machine.add_state(_patrol, _enter_patrol)
 	_state_machine.add_state(_chase)
+	_state_machine.add_state(_watch)
+	_state_machine.add_state(_attack, _enter_attack)
+	_state_machine.add_state(_pause)
 	_state_machine.set_initial_state(_idle)
 	
 	# build IK data
@@ -49,13 +48,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_update_ik_targets(delta)
-	#_hand_target_boundary_rect = Rect2(
-		#hand_target_bounding_box.global_position - (hand_target_bounding_box.shape.size/2.0),
-		#hand_target_bounding_box.shape.size
-	#)
-	#if not _hand_target_boundary_rect.has_point(hand_target_0.global_position): 
-		#hand_target_0.global_position = global_position + _hand_target_initial_position
-	
 
 func _physics_process(delta: float) -> void:
 	_state_machine.update(delta)
@@ -75,9 +67,8 @@ func _idle(_delta: float) -> void:
 	if _paused: return
 	if _state_machine.get_state_process_time() >= 1.0:
 		_state_machine.change_state(_patrol)
-	if is_instance_valid(_player_reference): 
+	elif _can_chase(): 
 		_state_machine.change_state(_chase)
-		return
 
 func _enter_patrol() -> void:
 	if patrol_positions.size() == 0: return
@@ -89,40 +80,62 @@ func _patrol(_delta: float) -> void:
 	set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * move_speed_ratio)
 	move_and_slide()
 	
-	if is_instance_valid(_player_reference):
+	if _can_chase():
 		_state_machine.change_state(_chase)
-		return
-	
-	if navigation_agent_2d.is_target_reached():
+	elif navigation_agent_2d.is_target_reached():
 		_state_machine.change_state(_idle)
-		return
-	
-	# likely don't need to refresh because this is a fixed position
-	# not enough dynamic map elements to change this, idk
+
+func _can_chase() -> bool:
+	return is_instance_valid(_player_reference) and navigation_agent_2d.is_target_reachable()
 
 func _chase(delta: float) -> void:
 
-	if not is_instance_valid(_player_reference): 
-		_state_machine.change_state(_idle)
-		return
-	
-	if _target_within_range(_player_reference.global_position):
-		_state_machine.change_state(_idle)
-		return
+	#if not is_instance_valid(_player_reference): 
+		#_state_machine.change_state(_idle)
+		#return
 	
 	_next_navigation_position = navigation_agent_2d.get_next_path_position()
 	var direction: Vector2 = (_next_navigation_position - global_position).normalized()
 	set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * move_speed_ratio)
 	move_and_slide()
 	
+	if _target_within_range(_player_reference.global_position):
+		_state_machine.change_state(_attack)
+		return
+	
 	_navigation_refresh_buffer += delta
 	if _navigation_refresh_buffer <= 0.5: return
 	_navigation_refresh_buffer -= 0.5
 	navigation_agent_2d.set_target_position(_player_reference.global_position - Vector2(0.0, 12.0))
+	
+	if navigation_agent_2d.is_target_reachable(): return
+	_state_machine.change_state(_watch)
+
+func _watch(delta: float) -> void:
+	if _state_machine.get_state_process_time() <= 3.0: return
+	_state_machine.change_state(_patrol)
+	if is_instance_valid(_player_reference): 
+		_navigation_refresh_buffer += delta
+		if _navigation_refresh_buffer <= 0.5: return
+		_navigation_refresh_buffer -= 0.5
+		navigation_agent_2d.set_target_position(_player_reference.global_position - Vector2(0.0, 12.0))
+		if not navigation_agent_2d.is_target_reachable(): return
+		_state_machine.change_state(_chase)
 
 # TODO potentially refactor to leverage NavigationAgent2D.path_desired_distance instead?
 func _target_within_range(target_position: Vector2) -> bool:
 	return global_position.distance_to(target_position) <= 30.0
+
+func _enter_attack() -> void:
+	print("attacking!")
+
+func _attack(_delta: float) -> void:
+	if _state_machine.get_state_process_time() <= 1.0: return
+	_state_machine.change_state(_idle)
+
+func _pause(_delta: float) -> void:
+	if _paused: return
+	_state_machine.change_state(_idle)
 
 func _on_player_detector_body_entered(body: Node2D) -> void:
 	if not body is Player: return
@@ -131,8 +144,9 @@ func _on_player_detector_body_entered(body: Node2D) -> void:
 
 func _on_player_detector_body_exited(body: Node2D) -> void:
 	if not body is Player: return
+	navigation_agent_2d.set_target_position(_player_reference.global_position - Vector2(0.0, 12.0))
 	_player_reference = null
 
 func set_paused(set_value: bool) -> void:
 	_paused = set_value
-	if _paused: _state_machine.change_state(_idle)
+	if _paused: _state_machine.change_state(_pause)
