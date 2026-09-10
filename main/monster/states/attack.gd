@@ -3,7 +3,6 @@ extends FSMState
 var _attack_time: float = 0.0
 
 func enter() -> void:
-	print("attacking ahh!!!")
 	_attack_time = 0.0
 
 func physics_process(delta: float) -> String:

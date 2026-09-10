@@ -12,7 +12,8 @@ var _room_guide: Control
 	set(new_value):
 		grid_size = new_value
 		if Engine.is_editor_hint(): _update_template_guide()
-@export var _event_handler_key: String = "" # TODO refactor this to just drag a script in?
+@export var world_handler_data: WorldHandlerData
+var _event_handler_key: String = "" # TODO refactor this to just drag a script in? # un exporting until I have a use case
 @export_group("Visibility Padding")
 @export var _top_padding: int = 0
 @export var _left_padding: int = 0

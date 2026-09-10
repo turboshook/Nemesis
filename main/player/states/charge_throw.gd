@@ -4,6 +4,8 @@ var _charge_time: float = 0.0
 
 func enter() -> void:
 	_charge_time = 0.0
+	state_parent.throw_charge_meter_fill.scale.x = 0.0
+	state_parent.throw_charge_display.visible = true
 
 func physics_process(delta: float) -> String:
 	state_parent.update_body_face(Input.get_axis("input_left", "input_right"))
@@ -12,6 +14,7 @@ func physics_process(delta: float) -> String:
 	state_parent.apply_gravity(delta)
 	state_parent.move_and_slide()
 	_charge_time = min(_charge_time + delta, Global.PlayerConstants.MAX_THROW_CHARGE_TIME)
+	state_parent.throw_charge_meter_fill.scale.x = _charge_time / Global.PlayerConstants.MAX_THROW_CHARGE_TIME
 	return ""
 
 func input(event: InputEvent) -> String:
@@ -27,6 +30,8 @@ func input(event: InputEvent) -> String:
 
 func exit() -> void:
 	_charge_time = 0.0
+	state_parent.throw_charge_meter_fill.scale.x = 0.0
+	state_parent.throw_charge_display.visible = false
 
 
 

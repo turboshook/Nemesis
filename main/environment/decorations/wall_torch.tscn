@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dnwfe40fskstb"]
+
+[ext_resource type="Script" uid="uid://di6isxcg2rl0h" path="res://main/environment/decorations/wall_torch.gd" id="1_7pbok"]
+[ext_resource type="Texture2D" uid="uid://cq2d85f7dnfkx" path="res://import/prototype/128x128_light_texture.png" id="1_aiyso"]
+[ext_resource type="Texture2D" uid="uid://0xxj0u2aaykw" path="res://import/environment/wall_torch_base_texture.png" id="1_wyfjk"]
+[ext_resource type="Texture2D" uid="uid://c7goehckixrfo" path="res://import/environment/fire_spritesheet.png" id="2_7pbok"]
+
+[sub_resource type="Animation" id="Animation_wyfjk"]
+resource_name = "Default"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FireTexture:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 0, 1, 2, 3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.98, 0.98), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7pbok"]
+_data = {
+&"Default": SubResource("Animation_wyfjk")
+}
+
+[node name="WallTorch" type="Node2D" unique_id=709042941]
+script = ExtResource("1_7pbok")
+
+[node name="BaseTexture" type="Sprite2D" parent="." unique_id=2053800976]
+texture = ExtResource("1_wyfjk")
+metadata/_edit_lock_ = true
+
+[node name="FireTexture" type="Sprite2D" parent="." unique_id=1914018526]
+texture = ExtResource("2_7pbok")
+offset = Vector2(0, -9)
+hframes = 4
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1634466411]
+scale = Vector2(0.98, 0.98)
+blend_mode = 2
+texture = ExtResource("1_aiyso")
+metadata/_edit_lock_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1506206096]
+libraries/ = SubResource("AnimationLibrary_7pbok")

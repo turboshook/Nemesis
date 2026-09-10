@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://cm6ufqpmnanri" path="res://import/prototype/monster_sketch.png" id="10_g61v0"]
 [ext_resource type="FontFile" uid="uid://brewsh53b57c8" path="res://import/ui/font/pixel-operator/PixelOperatorMono.ttf" id="12_n80o0"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kfbq2"]
+light_mode = 1
+
 [sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
 font = ExtResource("12_n80o0")
 font_size = 8
@@ -96,6 +99,8 @@ texture = ExtResource("10_g61v0")
 hframes = 2
 
 [node name="StateNameLabel" type="Label" parent="." unique_id=1794417617]
+z_index = 1
+material = SubResource("CanvasItemMaterial_kfbq2")
 offset_left = -32.0
 offset_top = -12.0
 offset_right = 32.0

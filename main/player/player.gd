@@ -16,6 +16,7 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var light: PointLight2D = $PlayerLight
 @onready var body: Node2D = $Body
 @onready var sprite: Polygon2D = $Body/TestSprite
 @onready var front_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/FrontLedgeRayCast
@@ -28,9 +29,13 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 @onready var platform_ray_cast_left: RayCast2D = $PlatformDetection/PlatformRayCastLeft
 @onready var platform_ray_cast_right: RayCast2D = $PlatformDetection/PlatformRayCastRight
 @onready var climb_surface_detection: Area2D = $ClimbSurfaceDetection
+@onready var throw_charge_display: Control = $ThrowChargeDisplay
+@onready var throw_charge_meter_fill: ColorRect = $ThrowChargeDisplay/ThrowChargeMeterFill
 
 var horizontal_input: float = 0.0
 var _throw_charge: float = 0.0
+var _light_flicker_time: float = 0.0
+const LIGHT_FLICKER_PERIOD: float = 3.0
 
 var current_climb_surface: Area2D
 var current_interactable: InteractableArea2D
@@ -49,6 +54,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	finite_state_machine.physics_process(delta)
+	
+	_light_flicker_time += delta
+	var sine_value: float = sin(_light_flicker_time * TAU / LIGHT_FLICKER_PERIOD)
+	var target_scale: float = lerp(0.985, 1.0, (sine_value + 1.0) * 0.5)
+	light.scale = Vector2.ONE * target_scale
+	if _light_flicker_time >= LIGHT_FLICKER_PERIOD: _light_flicker_time -= LIGHT_FLICKER_PERIOD
+	
 	if is_instance_valid(world_camera):
 		world_camera.update_position(global_position)
 

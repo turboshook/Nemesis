@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://b7hp5ip8r4opl" path="res://main/player/states/ledge_grab.gd" id="7_fawi8"]
 [ext_resource type="Script" uid="uid://ejlyvarohvbt" path="res://main/player/states/charge_throw.gd" id="8_8xite"]
 [ext_resource type="Script" uid="uid://bcdq5g3ns3vsb" path="res://main/components/character_body_pick_up/character_body_pick_up_manager_2d.gd" id="8_iy4cy"]
+[ext_resource type="Texture2D" uid="uid://cq2d85f7dnfkx" path="res://import/prototype/128x128_light_texture.png" id="12_gkpck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(12, 24)
@@ -24,6 +25,9 @@ size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xcylc"]
 size = Vector2(4, 12)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gkpck"]
+light_mode = 1
 
 [node name="Player" type="CharacterBody2D" unique_id=160720079]
 collision_layer = 2
@@ -74,10 +78,16 @@ visible = false
 position = Vector2(0, -12)
 shape = SubResource("RectangleShape2D_a8keb")
 
+[node name="PlayerLight" type="PointLight2D" parent="." unique_id=775163808]
+position = Vector2(0, -12)
+blend_mode = 2
+texture = ExtResource("12_gkpck")
+
 [node name="Body" type="Node2D" parent="." unique_id=527928413]
 metadata/_edit_lock_ = true
 
 [node name="TestSprite" type="Polygon2D" parent="Body" unique_id=530101007]
+color = Color(0.8980392, 0.8980392, 0.8980392, 1)
 polygon = PackedVector2Array(-6, 0, -6, -24, 6, -24, 6, 0)
 metadata/_edit_lock_ = true
 
@@ -167,4 +177,34 @@ metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbSurfaceDetection" unique_id=1629859061]
 shape = SubResource("RectangleShape2D_xcylc")
+metadata/_edit_lock_ = true
+
+[node name="ThrowChargeDisplay" type="Control" parent="." unique_id=1041178394]
+visible = false
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_right = 8.0
+offset_bottom = 8.0
+metadata/_edit_lock_ = true
+
+[node name="ThrowChargeMeterBackground" type="ColorRect" parent="ThrowChargeDisplay" unique_id=673815467]
+material = SubResource("CanvasItemMaterial_gkpck")
+layout_mode = 0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+offset_bottom = -28.0
+color = Color(0.45490196, 0.3647059, 0.4862745, 1)
+metadata/_edit_lock_ = true
+
+[node name="ThrowChargeMeterFill" type="ColorRect" parent="ThrowChargeDisplay" unique_id=1552538163]
+material = SubResource("CanvasItemMaterial_gkpck")
+layout_mode = 0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+offset_bottom = -28.0
+scale = Vector2(1e-05, 1)
+color = Color(0.8980392, 0.8980392, 0.8980392, 1)
 metadata/_edit_lock_ = true

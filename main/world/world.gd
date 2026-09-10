@@ -1,5 +1,14 @@
 extends Node2D
 
+const WORLD_DARKNESS_VALUES: Array[Color] = [
+	Color("FFFFFF"),
+	Color("7f7f7f"),
+	Color("3f3f3f"),
+	Color("000000")
+]
+
+@onready var world_darkness: CanvasModulate = $WorldDarkness
+@onready var dust_particles: CPUParticles2D = $DustParticles
 @onready var room_manager: RoomManager = $RoomManager
 @onready var world_camera: WorldCamera = $WorldCamera
 @onready var player: Player = $Player
@@ -33,5 +42,11 @@ func _ready() -> void:
 func _on_current_room_changed(new_room: Room) -> void:
 	var room_pixel_rect: Rect2i = new_room.get_visible_pixel_rect() 
 	world_camera.set_limits_from_pixel_rect(room_pixel_rect)
+	dust_particles.global_position = room_pixel_rect.get_center() # obviously won't work for non 1x1 rooms
 	#player.cache_room_reset_data()
 	
+	if new_room.world_handler_data:
+		_handle_room_data(new_room.world_handler_data)
+
+func _handle_room_data(room_data: WorldHandlerData) -> void:
+	world_darkness.color = WORLD_DARKNESS_VALUES[room_data.light_level]

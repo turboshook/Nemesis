@@ -2,11 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://nu8anj0vd58k" path="res://import/prototype/test_screen_0.png" id="1_nymot"]
 [ext_resource type="Texture2D" uid="uid://cq2d85f7dnfkx" path="res://import/prototype/128x128_light_texture.png" id="2_i8s28"]
-[ext_resource type="Shader" uid="uid://df7hhvbnwtw6u" path="res://main/prototype/canvas_subtraction.gdshader" id="3_i7fhg"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7fhg"]
-shader = ExtResource("3_i7fhg")
-shader_parameter/darkness_color = Color(0.18039216, 0.13333334, 0.18431373, 1)
 
 [node name="TestScreen0" type="Sprite2D" unique_id=87335704]
 texture = ExtResource("1_nymot")
@@ -27,6 +22,5 @@ polygon = PackedVector2Array(0, 0, 320, 0, 320, 184, 0, 184)
 metadata/_edit_lock_ = true
 
 [node name="TestLight" type="Sprite2D" parent="WorldDarknessManager" unique_id=1600429339]
-material = SubResource("ShaderMaterial_i7fhg")
 position = Vector2(144, 80)
 texture = ExtResource("2_i8s28")

@@ -4,14 +4,25 @@
 [ext_resource type="PackedScene" uid="uid://cqdagqp35nsyr" path="res://main/world/world.tscn" id="2_c651c"]
 [ext_resource type="PackedScene" uid="uid://cf2u4q6uej65i" path="res://main/utils/screen_transition_manager/screen_transition_manager.tscn" id="2_xwkvk"]
 [ext_resource type="Shader" uid="uid://cmo7jx5d8h2xj" path="res://main/shaders/canvas_item/aw_crt.gdshader" id="3_c651c"]
+[ext_resource type="Shader" uid="uid://crhtf0yairxm3" path="res://main/shaders/canvas_item/rgb_palette_map.gdshader" id="3_kfbq2"]
+[ext_resource type="Texture2D" uid="uid://bn5sarn3gb8f7" path="res://import/resurrect-64-1x-EDIT.png" id="4_4dugh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4dugh"]
+shader = ExtResource("3_kfbq2")
+shader_parameter/brightness = 0.0
+shader_parameter/palette = ExtResource("4_4dugh")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_3wy1v"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_kfbq2"]
 viewport_path = NodePath("SubViewportContainer/SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_3wy1v"]
 resource_local_to_scene = true
 shader = ExtResource("3_c651c")
 shader_parameter/crt_enabled = true
+shader_parameter/viewportNearest = SubResource("ViewportTexture_kfbq2")
 shader_parameter/viewportLinear = SubResource("ViewportTexture_3wy1v")
 shader_parameter/scanLineFac = 0.1
 shader_parameter/scanLineWidth = 0.25
@@ -42,6 +53,17 @@ size = Vector2i(320, 180)
 render_target_update_mode = 4
 
 [node name="CurrentSceneContainer" type="Node" parent="SubViewportContainer/SubViewport" unique_id=2138946321]
+
+[node name="PalleteSnapLayer" type="CanvasLayer" parent="SubViewportContainer/SubViewport" unique_id=1673103614]
+
+[node name="PaletteSnap" type="ColorRect" parent="SubViewportContainer/SubViewport/PalleteSnapLayer" unique_id=1638386234]
+z_index = 1
+material = SubResource("ShaderMaterial_4dugh")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ScreenSpacePostProcessLayer" type="CanvasLayer" parent="." unique_id=1416063248]
 
