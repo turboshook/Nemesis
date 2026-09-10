@@ -16,8 +16,8 @@ func physics_process(_delta: float) -> String:
 
 func input(event: InputEvent) -> String:
 	if event.is_action_pressed("action_0"): return "Jump"
-	if event.is_action_pressed("input_left"): return "Idle"
-	if event.is_action_pressed("input_right"): return "Idle"
+	#if event.is_action_pressed("input_left"): return "Idle"
+	#if event.is_action_pressed("input_right"): return "Idle"
 	return ""
 
 func exit() -> void:

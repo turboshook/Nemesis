@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dcdtcy7and0oj"]
+
+[ext_resource type="Texture2D" uid="uid://b48367r0d1cx0" path="res://import/prototype/squished.png" id="1_omedn"]
+[ext_resource type="Script" uid="uid://vb3iq2iocbsi" path="res://main/prototype/squished.gd" id="1_sjshf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omedn"]
+size = Vector2(80, 40)
+
+[node name="Squished" type="Node2D" unique_id=1690996821]
+script = ExtResource("1_sjshf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=767887869]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1046796226]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_omedn")
+
+[node name="Squished" type="Sprite2D" parent="." unique_id=1600352790]
+z_index = -1
+position = Vector2(0, 32)
+texture = ExtResource("1_omedn")

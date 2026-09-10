@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bm72dqrawjcx7" path="res://main/monster/monster.gd" id="1_ow3n4"]
 [ext_resource type="Script" uid="uid://s621448ounyu" path="res://main/components/finite_state_machine/finite_state_machine.gd" id="2_fbt0t"]
-[ext_resource type="Texture2D" uid="uid://cgphqg66bflaq" path="res://import/prototype/test_block.png" id="2_ow3n4"]
 [ext_resource type="Script" uid="uid://dv5q0ejjbylg3" path="res://main/monster/states/idle.gd" id="3_fbt0t"]
 [ext_resource type="Script" uid="uid://dmhmk0d573ow3" path="res://main/monster/states/pause.gd" id="3_hw8wx"]
 [ext_resource type="Script" uid="uid://chu31ncr6pcx6" path="res://main/monster/states/go_to.gd" id="4_14dsf"]
@@ -11,9 +10,15 @@
 [ext_resource type="Script" uid="uid://c447ol2e0xfuc" path="res://main/monster/states/chase.gd" id="7_hlkui"]
 [ext_resource type="Script" uid="uid://b7udh8r41no4" path="res://main/monster/states/watch.gd" id="8_g61v0"]
 [ext_resource type="Script" uid="uid://c0g113mvg24dj" path="res://main/monster/states/attack.gd" id="9_g61v0"]
+[ext_resource type="Texture2D" uid="uid://cm6ufqpmnanri" path="res://import/prototype/monster_sketch.png" id="10_g61v0"]
+[ext_resource type="FontFile" uid="uid://brewsh53b57c8" path="res://import/ui/font/pixel-operator/PixelOperatorMono.ttf" id="12_n80o0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
+font = ExtResource("12_n80o0")
+font_size = 8
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ow3n4"]
-size = Vector2(18, 18)
+size = Vector2(36, 36)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ow3n4"]
 radius = 128.0
@@ -86,13 +91,23 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("9_g61v0")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
+[node name="TestSprite" type="Sprite2D" parent="." unique_id=1147657984]
+texture = ExtResource("10_g61v0")
+hframes = 2
+
+[node name="StateNameLabel" type="Label" parent="." unique_id=1794417617]
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = -3.0
+text = "test"
+label_settings = SubResource("LabelSettings_hsbjm")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151077962]
 shape = SubResource("RectangleShape2D_ow3n4")
-metadata/_edit_lock_ = true
-
-[node name="TestSprite" type="Sprite2D" parent="." unique_id=1147657984]
-texture = ExtResource("2_ow3n4")
-metadata/_edit_lock_ = true
 
 [node name="PlayerDetector" type="Area2D" parent="." unique_id=1764232489]
 visible = false

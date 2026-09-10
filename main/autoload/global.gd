@@ -1,7 +1,7 @@
 extends Node
 
 class PlayerConstants:
-	const BASE_MOVE_SPEED: float = 64.0
+	const BASE_MOVE_SPEED: float = 72.0
 	const MOVE_ACCELERATION: float = BASE_MOVE_SPEED * 12.0
 	const AIRBORNE_ACCELERATION: float = BASE_MOVE_SPEED * 4.0
 	const MOVE_FRICTION: float = BASE_MOVE_SPEED * 8.0

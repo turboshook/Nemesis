@@ -21,8 +21,8 @@ func physics_process(delta: float) -> String:
 	elif not state_parent.can_chase_player(): return "Watch"
 	
 	_navigation_refresh_buffer += delta
-	if _navigation_refresh_buffer > 0.5 and is_instance_valid(state_parent.player_reference): 
-		_navigation_refresh_buffer -= 0.5
+	if _navigation_refresh_buffer > 0.25 and is_instance_valid(state_parent.player_reference): 
+		_navigation_refresh_buffer -= 0.25
 		state_parent.navigation_agent.set_target_position(
 			state_parent.player_reference.global_position - Vector2(0.0, 12.0)
 		)

@@ -14,7 +14,7 @@ func physics_process(delta: float) -> String:
 
 func input(event: InputEvent) -> String:
 	if event.is_action_pressed("input_down"): return "Sneak"
-	if event.is_action("input_up") and state_parent.can_climb(): return "Climb"
+	if event.is_action_pressed("input_up") and state_parent.can_climb(): return "Climb"
 	if event.is_action_pressed("action_0"): return "Jump"
 	if event.is_action_pressed("action_1"): 
 		if state_parent.character_body_pick_up_manager_2d.is_body_picked_up():

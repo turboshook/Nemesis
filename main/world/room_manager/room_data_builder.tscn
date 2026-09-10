@@ -22,46 +22,38 @@ metadata/_custom_type_script = "uid://vufvr2c3v6ak"
 
 [node name="NavigationRegion2D0" type="NavigationRegion2D" parent="Utils" unique_id=2041324229]
 navigation_polygon = ExtResource("2_ldulc")
+metadata/_edit_lock_ = true
 
 [node name="NavigationRegion2D1" type="NavigationRegion2D" parent="Utils" unique_id=1365810334]
 navigation_polygon = ExtResource("2_7cvnd")
+metadata/_edit_lock_ = true
 
 [node name="TestRoom0" parent="." unique_id=907306703 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_hyvy6")]
 position = Vector2(320, 368)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom1" parent="." unique_id=563069866 instance=ExtResource("3_t4se1")]
 position = Vector2(640, 368)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom2" parent="." unique_id=541376395 instance=ExtResource("4_43232")]
 position = Vector2(640, 552)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom3" parent="." unique_id=1636362339 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("5_8utr3")]
 position = Vector2(960, 368)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom4" parent="." unique_id=183934543 instance=ExtResource("7_c7o0p")]
 position = Vector2(320, 552)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom5" parent="." unique_id=1739561613 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("8_q7jmq")]
 position = Vector2(960, 552)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom6" parent="." unique_id=251658535 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("9_qqag7")]
 position = Vector2(1280, 552)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom7" parent="." unique_id=1461453510 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("10_mgtj4")]
 position = Vector2(1280, 368)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom8" parent="." unique_id=1356905514 instance=ExtResource("11_uhgg2")]
 position = Vector2(1600, 552)
-metadata/_edit_lock_ = true
 
 [node name="TestRoom9" parent="." unique_id=250754106 instance=ExtResource("12_7cvnd")]
 position = Vector2(1600, 368)
-metadata/_edit_lock_ = true

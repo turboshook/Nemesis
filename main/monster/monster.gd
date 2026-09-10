@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const ATTACK_RADIUS: float = 40.0
 const PLAYER_BODY_CENTER_OFFSET: Vector2 = Vector2(0.0, -12.0)
-const NAVIGATION_TEST_REFRESH_TIME: float = 0.5
+const NAVIGATION_TEST_REFRESH_TIME: float = 0.25
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 @onready var test_sprite: Sprite2D = $TestSprite
@@ -14,7 +14,10 @@ const NAVIGATION_TEST_REFRESH_TIME: float = 0.5
 @onready var ik_targets: Array[Node] = $IKTargets.get_children()
 @onready var hand_target_bounding_box_container: Node2D = $HandTargetBoundingBoxContainer
 
-@export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 0.8
+	# TEST #
+@onready var state_name_label: Label = $StateNameLabel
+
+@export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 1.0
 
 var _navigation_test_refresh_buffer: float = 0.0
 var _ik_data: Dictionary = {}
@@ -43,6 +46,7 @@ func _ready() -> void:
 	player_detector.body_exited.connect(_on_player_detector_body_exited)
 
 func _process(delta: float) -> void:
+	state_name_label.text = finite_state_machine.current_state.name
 	_update_ik_targets(delta)
 
 @warning_ignore("unused_parameter")
@@ -64,16 +68,16 @@ func _physics_process(delta: float) -> void:
 func can_chase_player() -> bool:
 	if not is_instance_valid(player_reference): return false
 	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME:
-		path_tester.target_position = player_reference.global_position - PLAYER_BODY_CENTER_OFFSET
+		path_tester.target_position = player_reference.global_position + PLAYER_BODY_CENTER_OFFSET
 		_navigation_test_refresh_buffer -= NAVIGATION_TEST_REFRESH_TIME
 	return path_tester.get_final_position().distance_to(
-		player_reference.global_position - PLAYER_BODY_CENTER_OFFSET
+		player_reference.global_position + PLAYER_BODY_CENTER_OFFSET
 	) <= ATTACK_RADIUS
 
 func can_attack_player() -> bool:
 	return is_instance_valid(player_reference) and \
 	global_position.distance_to(
-		player_reference.global_position - PLAYER_BODY_CENTER_OFFSET
+		player_reference.global_position + PLAYER_BODY_CENTER_OFFSET
 	) <= ATTACK_RADIUS
 
 func _on_player_detector_body_entered(body: Node2D) -> void:

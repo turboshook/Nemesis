@@ -13,7 +13,7 @@ func physics_process(_delta: float) -> String:
 	var direction: Vector2 = (
 		state_parent.next_navigation_position - state_parent.global_position
 	).normalized()
-	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * state_parent.move_speed_ratio)
+	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * (state_parent.move_speed_ratio * 0.75))
 	state_parent.move_and_slide()
 	
 	if state_parent.can_chase_player(): return "Chase"

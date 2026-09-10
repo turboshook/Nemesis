@@ -19,7 +19,7 @@ metadata/_custom_type_script = "uid://cl7cd73bbbynn"
 [node name="MonsterManager" parent="." unique_id=1566836254 instance=ExtResource("6_54tnd")]
 
 [node name="Player" parent="." unique_id=160720079 node_paths=PackedStringArray("world_camera") instance=ExtResource("2_76wn5")]
-position = Vector2(48, 128)
+position = Vector2(40, 128)
 world_camera = NodePath("../WorldCamera")
 
 [node name="WorldCamera" type="Camera2D" parent="." unique_id=1406264120]

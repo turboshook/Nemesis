@@ -104,6 +104,12 @@ func ledge_detected() -> bool:
 		return false
 	return top_ledge_ray_cast.get_collision_normal() == Vector2.UP
 
+func disable_ledge_detection(disable_time: float) -> void:
+	disable_time = clamp(disable_time, 0.01, 1.0)
+	front_ledge_ray_cast.enabled = false
+	await get_tree().create_timer(disable_time).timeout
+	front_ledge_ray_cast.enabled = true
+
 func attempt_ignore_platforms() -> void:
 	if not platform_ray_cast_left.is_colliding() and not platform_ray_cast_right.is_colliding():
 		return
