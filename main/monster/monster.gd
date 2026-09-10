@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 const ATTACK_RADIUS: float = 40.0
+const PLAYER_BODY_CENTER_OFFSET: Vector2 = Vector2(0.0, -12.0)
+const NAVIGATION_TEST_REFRESH_TIME: float = 0.5
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 @onready var test_sprite: Sprite2D = $TestSprite
@@ -14,7 +16,7 @@ const ATTACK_RADIUS: float = 40.0
 
 @export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 0.8
 
-var _navigation_refresh_buffer: float = 0.0
+var _navigation_test_refresh_buffer: float = 0.0
 var _ik_data: Dictionary = {}
 var _paused: bool = false
 
@@ -43,34 +45,36 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_update_ik_targets(delta)
 
-func _physics_process(delta: float) -> void:
-	finite_state_machine.physics_process(delta)
-	_navigation_refresh_buffer += delta
-
 @warning_ignore("unused_parameter")
 func _update_ik_targets(delta: float) -> void:
 	for i: int in _ik_data.keys():
 		var ik_instance: Dictionary = _ik_data[i]
 		var global_boundary_rect: Rect2 = Rect2(
-			ik_instance.bounding_box.global_position - (ik_instance.bounding_box.shape.size/2.0),
+			ik_instance.bounding_box.global_position - (ik_instance.bounding_box.shape.size / 2.0),
 			ik_instance.bounding_box.shape.size
 		)
 		if not global_boundary_rect.has_point(ik_instance.marker.global_position): 
 			ik_instance.marker.global_position = global_position + ik_instance.marker_initial_position
 
-# TODO - potentially enhance this logic
-func can_see_player() -> bool:
-	return is_instance_valid(player_reference)
+func _physics_process(delta: float) -> void:
+	finite_state_machine.physics_process(delta)
+	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME: return
+	_navigation_test_refresh_buffer = min(_navigation_test_refresh_buffer + delta, NAVIGATION_TEST_REFRESH_TIME)
 
 func can_chase_player() -> bool:
-	if not can_see_player(): return false
-	path_tester.target_position = player_reference.global_position - Vector2(0.0, 12.0)
+	if not is_instance_valid(player_reference): return false
+	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME:
+		path_tester.target_position = player_reference.global_position - PLAYER_BODY_CENTER_OFFSET
+		_navigation_test_refresh_buffer -= NAVIGATION_TEST_REFRESH_TIME
 	return path_tester.get_final_position().distance_to(
-		player_reference.global_position - Vector2(0.0, 12.0)
+		player_reference.global_position - PLAYER_BODY_CENTER_OFFSET
 	) <= ATTACK_RADIUS
 
 func can_attack_player() -> bool:
-	return can_see_player() and global_position.distance_to(player_reference.global_position - Vector2(0.0, 12.0)) <= ATTACK_RADIUS
+	return is_instance_valid(player_reference) and \
+	global_position.distance_to(
+		player_reference.global_position - PLAYER_BODY_CENTER_OFFSET
+	) <= ATTACK_RADIUS
 
 func _on_player_detector_body_entered(body: Node2D) -> void:
 	if not body is Player: return
