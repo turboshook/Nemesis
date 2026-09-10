@@ -18,7 +18,7 @@ func physics_process(delta: float) -> String:
 	state_parent.move_and_slide()
 	
 	if state_parent.can_attack_player(): return "Attack"
-	if state_parent.navigation_agent.is_navigation_finished(): return "Watch"
+	#if state_parent.navigation_agent.is_navigation_finished(): return "Watch"
 	
 	_navigation_refresh_buffer += delta
 	if _navigation_refresh_buffer > 0.5 and state_parent.can_see_player(): 

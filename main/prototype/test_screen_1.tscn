@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://kqhdvye1qt74"]
+
+[ext_resource type="Texture2D" uid="uid://bh56b8d41x6uy" path="res://import/prototype/test_screen_1_palette_adjust.png" id="1_0f3py"]
+[ext_resource type="Texture2D" uid="uid://cq2d85f7dnfkx" path="res://import/prototype/128x128_light_texture.png" id="2_bxfap"]
+[ext_resource type="Texture2D" uid="uid://cm6ufqpmnanri" path="res://import/prototype/monster_sketch.png" id="3_vjuwb"]
+
+[node name="TestScreen1" type="Sprite2D" unique_id=1958510992]
+texture = ExtResource("1_0f3py")
+offset = Vector2(160, 90)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1722365239]
+color = Color(0, 0, 0, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2029842465]
+position = Vector2(80, 64)
+blend_mode = 2
+texture = ExtResource("2_bxfap")
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1097750115]
+position = Vector2(256, 104)
+blend_mode = 2
+texture = ExtResource("2_bxfap")
+
+[node name="MonsterSketch" type="Sprite2D" parent="." unique_id=1252969220]
+position = Vector2(128, 64)
+texture = ExtResource("3_vjuwb")

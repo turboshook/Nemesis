@@ -10,7 +10,7 @@ extends CharacterBody2D
 @onready var ik_targets: Array[Node] = $IKTargets.get_children()
 @onready var hand_target_bounding_box_container: Node2D = $HandTargetBoundingBoxContainer
 
-@export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 1.0
+@export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 0.8
 
 #var _state_machine: CallbackStateMachine
 #var _navigation_refresh_buffer: float = 0.0
@@ -63,6 +63,15 @@ func can_see_player() -> bool:
 func can_chase_player() -> bool:
 	if not can_see_player(): return false
 	path_tester.target_position = player_reference.global_position
+	
+	#if not can_see_player(): return false
+	#path_tester.target_position = player_reference.global_position
+	#var point_path: PackedVector2Array = path_tester.get_current_navigation_path()
+	#print(point_path)
+	#if point_path.size() == 0: return false
+	#var last_point: Vector2 = point_path[point_path.size() - 1]
+	#return player_reference.global_position.distance_to(last_point) <= 40.0
+	
 	return path_tester.is_target_reachable()
 
 func can_attack_player() -> bool:

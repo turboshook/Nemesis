@@ -7,6 +7,8 @@ func enter() -> void:
 	)
 
 func physics_process(_delta: float) -> String:
+	if state_parent.navigation_agent.is_navigation_finished(): return "Idle"
+	
 	state_parent.next_navigation_position = state_parent.navigation_agent.get_next_path_position()
 	var direction: Vector2 = (
 		state_parent.next_navigation_position - state_parent.global_position
@@ -15,7 +17,6 @@ func physics_process(_delta: float) -> String:
 	state_parent.move_and_slide()
 	
 	if state_parent.can_chase_player(): return "Chase"
-	if state_parent.navigation_agent.is_navigation_finished(): return "Idle"
 	
 	return ""
 
