@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const ATTACK_RADIUS: float = 40.0
+
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 @onready var test_sprite: Sprite2D = $TestSprite
 @onready var player_detector: Area2D = $PlayerDetector
@@ -12,8 +14,7 @@ extends CharacterBody2D
 
 @export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 0.8
 
-#var _state_machine: CallbackStateMachine
-#var _navigation_refresh_buffer: float = 0.0
+var _navigation_refresh_buffer: float = 0.0
 var _ik_data: Dictionary = {}
 var _paused: bool = false
 
@@ -44,6 +45,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	finite_state_machine.physics_process(delta)
+	_navigation_refresh_buffer += delta
 
 @warning_ignore("unused_parameter")
 func _update_ik_targets(delta: float) -> void:
@@ -62,20 +64,13 @@ func can_see_player() -> bool:
 
 func can_chase_player() -> bool:
 	if not can_see_player(): return false
-	path_tester.target_position = player_reference.global_position
-	
-	#if not can_see_player(): return false
-	#path_tester.target_position = player_reference.global_position
-	#var point_path: PackedVector2Array = path_tester.get_current_navigation_path()
-	#print(point_path)
-	#if point_path.size() == 0: return false
-	#var last_point: Vector2 = point_path[point_path.size() - 1]
-	#return player_reference.global_position.distance_to(last_point) <= 40.0
-	
-	return path_tester.is_target_reachable()
+	path_tester.target_position = player_reference.global_position - Vector2(0.0, 12.0)
+	return path_tester.get_final_position().distance_to(
+		player_reference.global_position - Vector2(0.0, 12.0)
+	) <= ATTACK_RADIUS
 
 func can_attack_player() -> bool:
-	return can_see_player() and global_position.distance_to(player_reference.global_position) <= 40.0
+	return can_see_player() and global_position.distance_to(player_reference.global_position - Vector2(0.0, 12.0)) <= ATTACK_RADIUS
 
 func _on_player_detector_body_entered(body: Node2D) -> void:
 	if not body is Player: return
