@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Resource_f868i"]
 script = ExtResource("2_gjfc8")
-light_level = 3
+light_level = 2
 metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
 
 [node name="TestRoom0" type="Node2D" unique_id=907306703]

@@ -5,14 +5,13 @@ const PLAYER_BODY_CENTER_OFFSET: Vector2 = Vector2(0.0, -12.0)
 const NAVIGATION_TEST_REFRESH_TIME: float = 0.25
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
-@onready var test_sprite: Sprite2D = $TestSprite
 @onready var player_detector: Area2D = $PlayerDetector
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var path_tester: NavigationAgent2D = $NavigationPathTester
 
 	# IK Utils #
 @onready var ik_targets: Array[Node] = $IKTargets.get_children()
-@onready var hand_target_bounding_box_container: Node2D = $HandTargetBoundingBoxContainer
+@onready var ik_target_bounding_box_container: Node2D = $IKTargetBoundingBoxContainer
 
 	# TEST #
 @onready var state_name_label: Label = $StateNameLabel
@@ -32,7 +31,9 @@ func _ready() -> void:
 	finite_state_machine.initialize(self)
 	
 	# build IK data
-	var bounding_boxes: Array[Node] = hand_target_bounding_box_container.get_children()
+	# ! IMPORTANT !
+	# The math works when IK target bounding box scene origins ARE EQUAL TO THE CENTER OF THE RECT.
+	var bounding_boxes: Array[Node] = ik_target_bounding_box_container.get_children()
 	for i: int in range(ik_targets.size()):
 		var ik_instance_dictionary: Dictionary = {}
 		var marker: Marker2D = ik_targets[i]
@@ -58,7 +59,40 @@ func _update_ik_targets(delta: float) -> void:
 			ik_instance.bounding_box.shape.size
 		)
 		if not global_boundary_rect.has_point(ik_instance.marker.global_position): 
-			ik_instance.marker.global_position = global_position + ik_instance.marker_initial_position
+			#ik_instance.marker.global_position = global_position + ik_instance.marker_initial_position
+			
+			var back_direction: Vector2 = ik_instance.marker.global_position.direction_to(global_boundary_rect.get_center())
+			# new ik target pos = rect center + rect half size * slightly less than the back direction
+			# it's a simple formula for a point that will always be within the boundary rect
+			#var step_variance: float = randf_range(0.7, 0.9)
+			var step_target: Vector2 = global_boundary_rect.get_center() + \
+			((global_boundary_rect.size / 2.0) * (back_direction))
+			#((global_boundary_rect.size / 2.0) * (back_direction * step_variance))
+			# the version without the step variance is slightly more interesting
+			ik_instance.marker.global_position = step_target
+
+func _get_rect_center_to_perimeter(rect: Rect2, target: Vector2) -> Vector2:
+	var center: Vector2 = rect.get_center()
+	var direction: Vector2 = target - center
+
+	if direction.is_zero_approx():
+		return center
+
+	var t_x: float = INF
+	var t_y: float = INF
+	
+	if not is_zero_approx(direction.x):
+		if direction.x > 0.0:
+			t_x = (rect.end.x - center.x) / direction.x
+		else:
+			t_x = (rect.position.x - center.x) / direction.x
+	if not is_zero_approx(direction.y):
+		if direction.y > 0.0:
+			t_y = (rect.end.y - center.y) / direction.y
+		else:
+			t_y = (rect.position.y - center.y) / direction.y
+	var t: float = min(t_x, t_y)
+	return center + direction * t
 
 func _physics_process(delta: float) -> void:
 	finite_state_machine.physics_process(delta)
