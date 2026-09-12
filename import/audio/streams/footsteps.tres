@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cs7ndufmyltdp"]
+
+[ext_resource type="AudioStream" uid="uid://72hq5xr3p2tg" path="res://import/audio/sfx/footstep_001.wav" id="1_0rjpx"]
+[ext_resource type="AudioStream" uid="uid://d6bh7j1yrgkf" path="res://import/audio/sfx/footstep_002.wav" id="2_asj8s"]
+
+[resource]
+random_pitch = 1.0692382
+random_volume_offset_db = 2.58
+streams_count = 2
+stream_0/stream = ExtResource("1_0rjpx")
+stream_1/stream = ExtResource("2_asj8s")

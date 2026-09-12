@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://c0u75bp5g6imb"]
+
+[ext_resource type="AudioStream" uid="uid://bt5rivq46rbmi" path="res://import/audio/sfx/land_wall_001.wav" id="1_2ua85"]
+[ext_resource type="AudioStream" uid="uid://ytnwg2pgv7k0" path="res://import/audio/sfx/land_wall_002.wav" id="2_p1tpg"]
+
+[resource]
+random_pitch = 1.0692382
+random_volume_offset_db = 2.58
+streams_count = 2
+stream_0/stream = ExtResource("1_2ua85")
+stream_1/stream = ExtResource("2_p1tpg")
