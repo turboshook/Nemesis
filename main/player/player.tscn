@@ -83,6 +83,9 @@ position = Vector2(0, -12)
 blend_mode = 2
 texture = ExtResource("12_gkpck")
 
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1044380592]
+current = true
+
 [node name="Body" type="Node2D" parent="." unique_id=527928413]
 metadata/_edit_lock_ = true
 

@@ -7,6 +7,8 @@ func enter() -> void:
 	state_parent.navigation_agent.set_target_position(
 		state_parent.player_reference.global_position - Vector2(0.0, 12.0)
 	)
+	state_parent.chitter_loop.play(randf_range(0.0, state_parent.chitter_loop.stream.get_length()))
+	state_parent.legs_loop.play(randf_range(0.0, state_parent.legs_loop.stream.get_length()))
 
 func physics_process(delta: float) -> String:
 	
@@ -30,6 +32,8 @@ func physics_process(delta: float) -> String:
 
 func exit() -> void:
 	_navigation_refresh_buffer = 0.0
+	state_parent.chitter_loop.stop()
+	state_parent.legs_loop.stop()
 
 
 

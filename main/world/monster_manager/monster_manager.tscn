@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1yag3rlvnils" path="res://main/world/monster_manager/monster_manager.gd" id="1_h064x"]
 [ext_resource type="PackedScene" uid="uid://piysbpwmbs40" path="res://main/monster/monster.tscn" id="2_3bmae"]
+[ext_resource type="AudioStream" uid="uid://cgv7ryyp1eunk" path="res://import/audio/sfx/danger_loop.wav" id="2_atbfl"]
 [ext_resource type="NavigationPolygon" uid="uid://twra2oaci5t7" path="res://main/world/resources/test_monster_navigation_polygon_0.tres" id="3_2q70v"]
 [ext_resource type="NavigationPolygon" uid="uid://bgctmtpbylplb" path="res://main/world/resources/test_monster_navigation_polygon_1.tres" id="3_c0hk2"]
 [ext_resource type="PackedScene" uid="uid://c16y6i63fd3sv" path="res://main/world/monster_manager/utils/monster_initialization_marker.tscn" id="4_c0hk2"]
@@ -15,8 +16,12 @@ size = Vector2(320, 184)
 [node name="MonsterManager" type="Node2D" unique_id=1566836254]
 script = ExtResource("1_h064x")
 
+[node name="NemesisRoomAudio" type="AudioStreamPlayer" parent="." unique_id=737040596]
+stream = ExtResource("2_atbfl")
+volume_db = -8.0
+bus = &"Music"
+
 [node name="Monster" parent="." unique_id=1909702884 instance=ExtResource("2_3bmae")]
-move_speed_ratio = null
 
 [node name="Zone0" type="Area2D" parent="." unique_id=1421187803]
 collision_layer = 0

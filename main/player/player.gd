@@ -17,6 +17,7 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var light: PointLight2D = $PlayerLight
+@onready var audio_listener: AudioListener2D = $AudioListener2D
 @onready var body: Node2D = $Body
 @onready var sprite: Polygon2D = $Body/TestSprite
 @onready var front_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/FrontLedgeRayCast

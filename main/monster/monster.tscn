@@ -10,7 +10,10 @@
 [ext_resource type="Script" uid="uid://b7udh8r41no4" path="res://main/monster/states/watch.gd" id="8_g61v0"]
 [ext_resource type="Script" uid="uid://c0g113mvg24dj" path="res://main/monster/states/attack.gd" id="9_g61v0"]
 [ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="12_12e6v"]
+[ext_resource type="AudioStream" uid="uid://c1fl11ss53jau" path="res://import/audio/sfx/nemesis_loop.wav" id="12_iy5dw"]
 [ext_resource type="FontFile" uid="uid://brewsh53b57c8" path="res://import/ui/font/pixel-operator/PixelOperatorMono.ttf" id="12_n80o0"]
+[ext_resource type="AudioStream" uid="uid://c2gipiwrfk7yg" path="res://import/audio/sfx/nemesis_legs_loop.ogg" id="13_12e6v"]
+[ext_resource type="AudioStream" uid="uid://uqgtmv2fg150" path="res://import/audio/sfx/nemesis_chitter_loop.ogg" id="14_iy5dw"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kfbq2"]
 light_mode = 1
@@ -249,6 +252,9 @@ size = Vector2(18, 15)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d7dit"]
 size = Vector2(8, 15)
 
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_kqgk2"]
+points = PackedVector2Array(9, 3, 1, 11, 0, 0, 0, 0, 0, 0, 0, 0)
+
 [node name="Monster" type="CharacterBody2D" unique_id=1909702884]
 collision_layer = 0
 collision_mask = 0
@@ -404,7 +410,7 @@ flip_v = true
 
 [node name="Leg4" type="Sprite2D" parent="LegSprites" unique_id=1086397825]
 position = Vector2(11, -11)
-rotation = -0.96708155
+rotation = -0.85831624
 scale = Vector2(0.99995786, 0.99995786)
 texture = SubResource("AtlasTexture_6ikvr")
 offset = Vector2(10, 2)
@@ -412,40 +418,41 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg4" unique_id=602265069]
 show_behind_parent = true
-position = Vector2(15.999998, 5.722046e-06)
-rotation = 2.0210786
+position = Vector2(18.000008, 9.536743e-07)
+rotation = 2.1960216
+scale = Vector2(0.9999983, 0.9999983)
 texture = SubResource("AtlasTexture_j4oxn")
 offset = Vector2(7, 3)
 
 [node name="Leg5" type="Sprite2D" parent="LegSprites" unique_id=1694952489]
 position = Vector2(10, -3)
-rotation = -0.49244258
-scale = Vector2(0.99990344, 0.99990344)
+rotation = -0.4433158
+scale = Vector2(0.9999032, 0.9999032)
 texture = SubResource("AtlasTexture_12e6v")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg5" unique_id=550384303]
 show_behind_parent = true
-position = Vector2(17.999996, -2.3841858e-06)
-rotation = 1.6550304
-scale = Vector2(0.99938244, 0.99938244)
+position = Vector2(18.000004, -5.4836273e-06)
+rotation = 1.5066174
+scale = Vector2(0.99938226, 0.99938226)
 texture = SubResource("AtlasTexture_urlqt")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="Leg6" type="Sprite2D" parent="LegSprites" unique_id=1472839987]
 position = Vector2(12, 9)
-rotation = -0.7342774
-scale = Vector2(0.9999512, 0.9999512)
+rotation = -0.3182942
+scale = Vector2(0.99995077, 0.99995077)
 texture = SubResource("AtlasTexture_qy5ha")
 offset = Vector2(7, 2)
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg6" unique_id=1739134014]
 show_behind_parent = true
-position = Vector2(11.999994, -1.9073486e-06)
-rotation = 1.9327534
-scale = Vector2(1.000004, 1.000004)
+position = Vector2(12.000031, 5.722046e-06)
+rotation = 1.7020446
+scale = Vector2(1.0000035, 1.0000035)
 texture = SubResource("AtlasTexture_smbq3")
 offset = Vector2(7, 2)
 
@@ -608,7 +615,9 @@ metadata/_local_pose_override_enabled_ = true
 remote_path = NodePath("../../../LegSprites/Leg4")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg4" unique_id=1815073111]
-position = Vector2(16, 0)
+position = Vector2(18, 0)
+rotation = 2.0702481
+scale = Vector2(0.99999815, 0.99999815)
 rest = Transform2D(-0.43521968, 0.9003243, -0.9003243, -0.43521968, 15.999998, 5.722046e-06)
 metadata/_local_pose_override_enabled_ = true
 
@@ -694,13 +703,13 @@ position = Vector2(-23, 10)
 position = Vector2(-34, 20)
 
 [node name="IKTarget4" type="Marker2D" parent="IKTargets" unique_id=366028190]
-position = Vector2(27, -12)
+position = Vector2(26, -11)
 
 [node name="IKTarget5" type="Marker2D" parent="IKTargets" unique_id=729314085]
-position = Vector2(33, 5)
+position = Vector2(35, 5)
 
 [node name="IKTarget6" type="Marker2D" parent="IKTargets" unique_id=239416805]
-position = Vector2(26, 14)
+position = Vector2(26, 19)
 
 [node name="IKTargetBoundingBoxContainer" type="Node2D" parent="." unique_id=24978017]
 metadata/_edit_lock_ = true
@@ -745,4 +754,28 @@ metadata/_edit_lock_ = true
 position = Vector2(27, 16.5)
 shape = SubResource("RectangleShape2D_d7dit")
 disabled = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IKTargetBoundingBoxContainer" unique_id=2008704209]
+shape = SubResource("ConvexPolygonShape2D_kqgk2")
+
+[node name="PassiveLoop" type="AudioStreamPlayer2D" parent="." unique_id=274463029]
+stream = ExtResource("12_iy5dw")
+max_distance = 640.0
+bus = &"Music"
+metadata/_edit_lock_ = true
+
+[node name="ChitterLoop" type="AudioStreamPlayer2D" parent="." unique_id=35898971]
+stream = ExtResource("14_iy5dw")
+volume_db = 8.0
+max_distance = 320.0
+attenuation = 0.6
+bus = &"SFX"
+metadata/_edit_lock_ = true
+
+[node name="LegsLoop" type="AudioStreamPlayer2D" parent="." unique_id=784623771]
+stream = ExtResource("13_12e6v")
+volume_db = 12.0
+max_distance = 320.0
+bus = &"SFX"
 metadata/_edit_lock_ = true

@@ -13,6 +13,11 @@ const NAVIGATION_TEST_REFRESH_TIME: float = 0.25
 @onready var ik_targets: Array[Node] = $IKTargets.get_children()
 @onready var ik_target_bounding_box_container: Node2D = $IKTargetBoundingBoxContainer
 
+	# SFX #
+@onready var passive_loop: AudioStreamPlayer2D = $PassiveLoop
+@onready var chitter_loop: AudioStreamPlayer2D = $ChitterLoop
+@onready var legs_loop: AudioStreamPlayer2D = $LegsLoop
+
 	# TEST #
 @onready var state_name_label: Label = $StateNameLabel
 
@@ -61,15 +66,16 @@ func _update_ik_targets(delta: float) -> void:
 		if not global_boundary_rect.has_point(ik_instance.marker.global_position): 
 			#ik_instance.marker.global_position = global_position + ik_instance.marker_initial_position
 			
+			# TODO I don't think this is working correctly
 			var back_direction: Vector2 = ik_instance.marker.global_position.direction_to(global_boundary_rect.get_center())
 			# new ik target pos = rect center + rect half size * slightly less than the back direction
 			# it's a simple formula for a point that will always be within the boundary rect
 			#var step_variance: float = randf_range(0.7, 0.9)
 			var step_target: Vector2 = global_boundary_rect.get_center() + \
 			((global_boundary_rect.size / 2.0) * (back_direction))
-			#((global_boundary_rect.size / 2.0) * (back_direction * step_variance))
-			# the version without the step variance is slightly more interesting
-			ik_instance.marker.global_position = step_target
+			create_tween().tween_property(ik_instance.marker, "global_position", step_target, 0.05)
+			# current method can result in feet repeatedly stepping back and forth across an axis 
+			# tangent to the move direction, maybe coerce the step target using the back direction?
 
 func _get_rect_center_to_perimeter(rect: Rect2, target: Vector2) -> Vector2:
 	var center: Vector2 = rect.get_center()
