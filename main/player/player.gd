@@ -15,11 +15,21 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 @export var world_camera: WorldCamera
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
+
+	# SFX #
+@onready var footstep_sound: AudioStreamPlayer = $SFX/FootstepSound
+@onready var jump_sound: AudioStreamPlayer = $SFX/JumpSound
+@onready var ledge_grab_sound: AudioStreamPlayer = $SFX/LedgeGrabSound
+@onready var land_sound: AudioStreamPlayer = $SFX/LandSound
+
+	# NON-SCALE ADJUSTED #
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
+@onready var animations: AnimationPlayer = $AnimationPlayer
 @onready var light: PointLight2D = $PlayerLight
 @onready var audio_listener: AudioListener2D = $AudioListener2D
+
+	# BODY #
 @onready var body: Node2D = $Body
-@onready var sprite: Polygon2D = $Body/TestSprite
 @onready var front_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/FrontLedgeRayCast
 @onready var top_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/TopLedgeRayCast
 @onready var internal_ledge_collision_detector: RayCast2D = $Body/LedgeDetection/InternalLedgeCollisionDetector
@@ -30,6 +40,8 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 @onready var platform_ray_cast_left: RayCast2D = $PlatformDetection/PlatformRayCastLeft
 @onready var platform_ray_cast_right: RayCast2D = $PlatformDetection/PlatformRayCastRight
 @onready var climb_surface_detection: Area2D = $ClimbSurfaceDetection
+
+	# UTILS #
 @onready var throw_charge_display: Control = $ThrowChargeDisplay
 @onready var throw_charge_meter_fill: ColorRect = $ThrowChargeDisplay/ThrowChargeMeterFill
 
@@ -73,6 +85,8 @@ func update_body_face(new_body_x_scale: float) -> void:
 	if new_body_x_scale == 0.0: return
 	if body.scale.x == new_body_x_scale: return
 	body.scale.x = new_body_x_scale
+	# TODO address the x pivoting, it just don't look right at the moment
+	body.reset_physics_interpolation()
 
 # Translate absolute movement values to adjusted velocity values
 func apply_move_acceleration(delta: float) -> void:

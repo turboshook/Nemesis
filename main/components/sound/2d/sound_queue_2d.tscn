@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgk2na226lrrf"]
 
-[ext_resource type="Script" uid="uid://2v6a6ws28f0c" path="res://main/components/sound/2d/sound_queue_2.gd" id="1_derpy"]
+[ext_resource type="Script" uid="uid://2v6a6ws28f0c" path="res://main/components/sound/2d/sound_queue_2d.gd" id="1_derpy"]
+
 
 [node name="SoundQueue2D" type="Node2D" unique_id=990252638]
 script = ExtResource("1_derpy")

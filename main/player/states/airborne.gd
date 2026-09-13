@@ -1,7 +1,10 @@
 extends FSMState
 
+var _prev_velocity: Vector2
+
 func enter() -> void:
-	pass
+	state_parent.animations.play("Fall")
+	_prev_velocity = state_parent.velocity
 
 func physics_process(delta: float) -> String:
 	state_parent.horizontal_input = Input.get_axis("input_left", "input_right")
@@ -15,7 +18,13 @@ func physics_process(delta: float) -> String:
 	if state_parent.ledge_detected(): 
 		if state_parent.character_body_pick_up_manager_2d.is_body_picked_up(): return ""
 		return "LedgeGrab"
-	if state_parent.is_on_floor(): return "Idle"
+	if state_parent.is_on_floor(): 
+		state_parent.land_sound.pitch_scale = randf_range(0.9, 1.0)
+		state_parent.land_sound.play()
+		if _prev_velocity.y >= Global.PlayerConstants.HARD_LANDING_THRESHOLD:
+			return "HardLand"
+		else: return "Idle"
+	_prev_velocity = state_parent.velocity
 	return ""
 
 @warning_ignore("unused_parameter")
@@ -28,6 +37,3 @@ func input(event: InputEvent) -> String:
 			state_parent.character_body_pick_up_manager_2d.attempt_grab()
 		else: state_parent.attempt_interact()
 	return ""
-
-func exit() -> void:
-	pass

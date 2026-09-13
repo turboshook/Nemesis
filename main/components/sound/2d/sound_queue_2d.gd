@@ -1,6 +1,6 @@
 @tool
-extends Node
-class_name SoundQueue
+extends Node2D
+class_name SoundQueue2D
 
 @export_range(1, 12) var _player_count: int = 1
 @export_range(0.0, 1.0, 0.01) var _random_pitch_scale_range: float = 0.0

@@ -2,7 +2,9 @@ extends FSMState
 
 func enter() -> void:
 	state_parent.velocity.y = Global.PlayerConstants.JUMP_VELOCITY
-	# TODO play jump sound here
+	state_parent.jump_sound.pitch_scale = randf_range(0.9, 1.0)
+	state_parent.jump_sound.play()
+	state_parent.animations.play("Rise")
 
 func physics_process(delta: float) -> String:
 	state_parent.horizontal_input = Input.get_axis("input_left", "input_right")

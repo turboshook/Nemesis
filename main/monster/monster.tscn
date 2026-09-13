@@ -160,7 +160,11 @@ joint_data/0/editor_draw_gizmo = true
 joint_data/1/bone_index = 10
 joint_data/1/bone2d_node = NodePath("Leg3/LegSegment")
 joint_data/1/rotate_from_joint = false
-joint_data/1/enable_constraint = false
+joint_data/1/enable_constraint = true
+joint_data/1/constraint_angle_min = 0.0
+joint_data/1/constraint_angle_max = 180.0
+joint_data/1/constraint_angle_invert = true
+joint_data/1/constraint_in_localspace = true
 joint_data/1/editor_draw_gizmo = true
 
 [sub_resource type="SkeletonModification2DCCDIK" id="SkeletonModification2DCCDIK_urlqt"]
@@ -252,9 +256,6 @@ size = Vector2(18, 15)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d7dit"]
 size = Vector2(8, 15)
 
-[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_kqgk2"]
-points = PackedVector2Array(9, 3, 1, 11, 0, 0, 0, 0, 0, 0, 0, 0)
-
 [node name="Monster" type="CharacterBody2D" unique_id=1909702884]
 collision_layer = 0
 collision_mask = 0
@@ -335,8 +336,8 @@ metadata/_edit_lock_ = true
 
 [node name="Leg0" type="Sprite2D" parent="LegSprites" unique_id=1654530306]
 position = Vector2(-9, -12)
-rotation = -2.342842
-scale = Vector2(0.99998665, 0.99998665)
+rotation = -2.342845
+scale = Vector2(0.9999832, 0.9999832)
 texture = SubResource("AtlasTexture_g61v0")
 offset = Vector2(10, -2)
 flip_v = true
@@ -344,9 +345,9 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg0" unique_id=226456465]
 show_behind_parent = true
-position = Vector2(18, -3.33786e-06)
+position = Vector2(18.000092, -2.4795532e-05)
 rotation = -1.8812975
-scale = Vector2(0.99999815, 0.99999815)
+scale = Vector2(0.9999983, 0.9999983)
 texture = SubResource("AtlasTexture_2k5yw")
 offset = Vector2(10, -3)
 flip_v = true
@@ -355,8 +356,8 @@ metadata/_edit_lock_ = true
 [node name="Leg1" type="Sprite2D" parent="LegSprites" unique_id=387228025]
 z_index = 1
 position = Vector2(-8, -3)
-rotation = -2.2598443
-scale = Vector2(0.9999384, 0.9999384)
+rotation = -2.259845
+scale = Vector2(0.9999336, 0.9999336)
 texture = SubResource("AtlasTexture_n80o0")
 offset = Vector2(6, -2)
 flip_v = true
@@ -364,9 +365,9 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg1" unique_id=1368538279]
 show_behind_parent = true
-position = Vector2(10.000008, -7.6293945e-06)
-rotation = -1.7488121
-scale = Vector2(0.99964356, 0.99964356)
+position = Vector2(10.000037, -4.7683716e-06)
+rotation = -1.7488106
+scale = Vector2(0.9996473, 0.9996473)
 texture = SubResource("AtlasTexture_2k5yw")
 offset = Vector2(10, -2)
 flip_v = true
@@ -374,8 +375,8 @@ metadata/_edit_lock_ = true
 
 [node name="Leg2" type="Sprite2D" parent="LegSprites" unique_id=893474671]
 position = Vector2(-11, 5)
-rotation = -2.538074
-scale = Vector2(0.9999079, 0.9999079)
+rotation = -2.538085
+scale = Vector2(0.99990463, 0.99990463)
 texture = SubResource("AtlasTexture_wppmn")
 offset = Vector2(7, -2)
 flip_v = true
@@ -383,17 +384,17 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg2" unique_id=998677167]
 show_behind_parent = true
-position = Vector2(11.99999, -9.536743e-07)
-rotation = -1.9966309
-scale = Vector2(0.9999917, 0.9999917)
+position = Vector2(11.999922, 8.583069e-06)
+rotation = -1.9966162
+scale = Vector2(0.9999819, 0.9999819)
 texture = SubResource("AtlasTexture_tuc1c")
 offset = Vector2(7, -2)
 flip_v = true
 
 [node name="Leg3" type="Sprite2D" parent="LegSprites" unique_id=1737726004]
 position = Vector2(-14, 11)
-rotation = 3.1366851
-scale = Vector2(0.99989265, 0.99989265)
+rotation = -2.8563888
+scale = Vector2(0.9998846, 0.9998846)
 texture = SubResource("AtlasTexture_wppmn")
 offset = Vector2(7, -2)
 flip_v = true
@@ -401,58 +402,58 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg3" unique_id=2146708066]
 show_behind_parent = true
-position = Vector2(11.9999895, -9.536743e-07)
-rotation = -0.83589625
-scale = Vector2(0.9999907, 0.9999907)
+position = Vector2(11.999532, -6.198883e-05)
+rotation = -1.1821707
+scale = Vector2(0.99994385, 0.99994385)
 texture = SubResource("AtlasTexture_tuc1c")
 offset = Vector2(7, -2)
 flip_v = true
 
 [node name="Leg4" type="Sprite2D" parent="LegSprites" unique_id=1086397825]
 position = Vector2(11, -11)
-rotation = -0.85831624
-scale = Vector2(0.99995786, 0.99995786)
+rotation = -0.8583124
+scale = Vector2(0.9999555, 0.9999555)
 texture = SubResource("AtlasTexture_6ikvr")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg4" unique_id=602265069]
 show_behind_parent = true
-position = Vector2(18.000008, 9.536743e-07)
-rotation = 2.1960216
-scale = Vector2(0.9999983, 0.9999983)
+position = Vector2(18.000101, 3.5762787e-05)
+rotation = 2.196025
+scale = Vector2(0.9999971, 0.9999971)
 texture = SubResource("AtlasTexture_j4oxn")
 offset = Vector2(7, 3)
 
 [node name="Leg5" type="Sprite2D" parent="LegSprites" unique_id=1694952489]
 position = Vector2(10, -3)
-rotation = -0.4433158
-scale = Vector2(0.9999032, 0.9999032)
+rotation = -0.4433065
+scale = Vector2(0.99989927, 0.99989927)
 texture = SubResource("AtlasTexture_12e6v")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg5" unique_id=550384303]
 show_behind_parent = true
-position = Vector2(18.000004, -5.4836273e-06)
-rotation = 1.5066174
-scale = Vector2(0.99938226, 0.99938226)
+position = Vector2(17.99984, -4.9591064e-05)
+rotation = 1.5065949
+scale = Vector2(0.9993802, 0.9993802)
 texture = SubResource("AtlasTexture_urlqt")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="Leg6" type="Sprite2D" parent="LegSprites" unique_id=1472839987]
 position = Vector2(12, 9)
-rotation = -0.3182942
-scale = Vector2(0.99995077, 0.99995077)
+rotation = -0.31828043
+scale = Vector2(0.999946, 0.999946)
 texture = SubResource("AtlasTexture_qy5ha")
 offset = Vector2(7, 2)
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg6" unique_id=1739134014]
 show_behind_parent = true
-position = Vector2(12.000031, 5.722046e-06)
-rotation = 1.7020446
-scale = Vector2(1.0000035, 1.0000035)
+position = Vector2(12.00008, -1.2397766e-05)
+rotation = 1.7020315
+scale = Vector2(0.9999976, 0.9999976)
 texture = SubResource("AtlasTexture_smbq3")
 offset = Vector2(7, 2)
 
@@ -700,7 +701,7 @@ position = Vector2(-26, 3)
 position = Vector2(-23, 10)
 
 [node name="IKTarget3" type="Marker2D" parent="IKTargets" unique_id=125807702]
-position = Vector2(-34, 20)
+position = Vector2(-33, 17)
 
 [node name="IKTarget4" type="Marker2D" parent="IKTargets" unique_id=366028190]
 position = Vector2(26, -11)
@@ -755,9 +756,6 @@ position = Vector2(27, 16.5)
 shape = SubResource("RectangleShape2D_d7dit")
 disabled = true
 metadata/_edit_lock_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="IKTargetBoundingBoxContainer" unique_id=2008704209]
-shape = SubResource("ConvexPolygonShape2D_kqgk2")
 
 [node name="PassiveLoop" type="AudioStreamPlayer2D" parent="." unique_id=274463029]
 stream = ExtResource("12_iy5dw")

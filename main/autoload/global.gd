@@ -13,6 +13,7 @@ class PlayerConstants:
 	const JUMP_GRAVITY: float = -((-2.0 * JUMP_HEIGHT) / (JUMP_PEAK_TIME * JUMP_PEAK_TIME))
 	const FALL_GRAVITY: float = -((-2.0 * JUMP_HEIGHT) / (JUMP_DESCENT_TIME * JUMP_DESCENT_TIME))
 	const MAX_FALL_SPEED: float = -(JUMP_VELOCITY * 2.0)
+	const HARD_LANDING_THRESHOLD: float = 320.0 # Player will hard land if falling more than 12 tiles 
 	const SHORT_HOP_VELOCITY: float = JUMP_VELOCITY * 0.4
 	const MAX_THROW_FORCE: float = 250.0
 	const MAX_THROW_CHARGE_TIME: float = 0.6

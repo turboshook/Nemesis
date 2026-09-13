@@ -1,7 +1,7 @@
 extends Node2D
 class_name MonsterManager
 
-@export var _player_reference: Player
+@export var _player_reference: Player # TODO give to monster :)
 
 @onready var nemesis_room_audio: AudioStreamPlayer = $NemesisRoomAudio
 @onready var monster: CharacterBody2D = $Monster
