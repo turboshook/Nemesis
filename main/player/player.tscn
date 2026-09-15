@@ -18,6 +18,7 @@
 [ext_resource type="AudioStream" uid="uid://d6bh7j1yrgkf" path="res://import/audio/sfx/footstep_002.wav" id="12_r10t4"]
 [ext_resource type="AudioStream" uid="uid://ytnwg2pgv7k0" path="res://import/audio/sfx/land_wall_002.wav" id="13_7hvb5"]
 [ext_resource type="AudioStream" uid="uid://dr77sy5ule4aj" path="res://import/audio/sfx/jump_001a.wav" id="13_kgdvm"]
+[ext_resource type="Script" uid="uid://bjqmijn23yfk7" path="res://main/components/finite_state_machine/fsm_state.gd" id="13_ris7c"]
 [ext_resource type="AudioStream" uid="uid://bjp6r0c5x2lf5" path="res://import/audio/sfx/land_001.wav" id="15_eoovf"]
 [ext_resource type="Texture2D" uid="uid://b2yywoggtco6y" path="res://import/entity/human_body_spritesheet.png" id="17_8ifdq"]
 [ext_resource type="Texture2D" uid="uid://bjnemrsjn2ig6" path="res://import/entity/human_back_arm_spritesheet.png" id="17_own1o"]
@@ -150,6 +151,42 @@ tracks/2/keys = {
 "update": 1,
 "values": [7, 8, 9]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackArmCarrySprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 2), Vector2(1, 4), Vector2(2, 6)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FrontArmCarrySprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 2), Vector2(1, 4), Vector2(2, 6)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterBodyPickUpManager2D/HeldBodyAnchor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(6, -10), Vector2(7, -8), Vector2(8, -6)]
+}
 
 [sub_resource type="Animation" id="Animation_ehs28"]
 resource_name = "Fall"
@@ -191,10 +228,46 @@ tracks/2/keys = {
 "update": 1,
 "values": [15, 16, 17]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackArmCarrySprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FrontArmCarrySprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterBodyPickUpManager2D/HeldBodyAnchor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(7, -12)]
+}
 
 [sub_resource type="Animation" id="Animation_uno4r"]
 resource_name = "HardLand"
-length = 0.3
+length = 0.39999999999999997
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -203,7 +276,7 @@ tracks/0/path = NodePath("BackArmSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.2, 0.25),
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.29999998, 0.35),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [7, 8, 9, 8, 7]
@@ -215,7 +288,7 @@ tracks/1/path = NodePath("BodySprite:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.2, 0.25),
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.29999998, 0.35),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [7, 8, 9, 8, 7]
@@ -227,10 +300,46 @@ tracks/2/path = NodePath("FrontArmSprite:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.2, 0.25),
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.29999998, 0.35),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [7, 8, 9, 8, 7]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackArmCarrySprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.29999998, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 2), Vector2(1, 4), Vector2(2, 6), Vector2(1, 4), Vector2(0, 2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FrontArmCarrySprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.29999998, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 2), Vector2(1, 4), Vector2(2, 6), Vector2(1, 4), Vector2(0, 2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterBodyPickUpManager2D/HeldBodyAnchor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.29999998, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(6, -10), Vector2(7, -8), Vector2(8, -6), Vector2(7, -8), Vector2(6, -10)]
 }
 
 [sub_resource type="Animation" id="Animation_ebh7k"]
@@ -271,6 +380,83 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FrontArmCarrySprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BackArmCarrySprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterBodyPickUpManager2D/HeldBodyAnchor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, -12)]
+}
+
+[sub_resource type="Animation" id="Animation_jtpgu"]
+resource_name = "Interact"
+length = 0.19999999999999998
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackArmSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [30, 31]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [30, 31]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FrontArmSprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [30, 31]
 }
 
 [sub_resource type="Animation" id="Animation_upuc5"]
@@ -355,6 +541,42 @@ tracks/2/keys = {
 "update": 1,
 "values": [1, 2, 3, 4, 5, 6]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackArmCarrySprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(2, 2), Vector2(2, 2), Vector2(2, 3), Vector2(2, 2), Vector2(2, 2), Vector2(2, 3)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FrontArmCarrySprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(2, 1), Vector2(2, 1), Vector2(2, 2), Vector2(2, 1), Vector2(2, 1), Vector2(2, 2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterBodyPickUpManager2D/HeldBodyAnchor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(8, -10), Vector2(8, -10), Vector2(8, -9), Vector2(8, -10), Vector2(8, -10), Vector2(8, -9)]
+}
 
 [sub_resource type="Animation" id="Animation_2mjie"]
 resource_name = "Rise"
@@ -395,6 +617,42 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [14]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackArmCarrySprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FrontArmCarrySprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(0, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterBodyPickUpManager2D/HeldBodyAnchor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(6, -12)]
 }
 
 [sub_resource type="Animation" id="Animation_ris7c"]
@@ -450,7 +708,7 @@ tracks/0/path = NodePath("BackArmSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.050000004, 0.1),
+"times": PackedFloat32Array(0, 0.050000004, 0.09999999),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [9, 8, 7]
@@ -462,7 +720,7 @@ tracks/1/path = NodePath("BodySprite:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.050000004, 0.1),
+"times": PackedFloat32Array(0, 0.050000004, 0.09999999),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [9, 8, 7]
@@ -474,10 +732,46 @@ tracks/2/path = NodePath("FrontArmSprite:frame")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.050000004, 0.1),
+"times": PackedFloat32Array(0, 0.050000004, 0.09999999),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [9, 8, 7]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackArmCarrySprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.050000004, 0.09999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(2, 6), Vector2(1, 4), Vector2(0, 2)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FrontArmCarrySprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.050000004, 0.09999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(2, 6), Vector2(1, 4), Vector2(0, 2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterBodyPickUpManager2D/HeldBodyAnchor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.050000004, 0.09999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(8, -6), Vector2(7, -8), Vector2(6, -10)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_lm6da"]
@@ -488,6 +782,7 @@ _data = {
 &"Fall": SubResource("Animation_ehs28"),
 &"HardLand": SubResource("Animation_uno4r"),
 &"Idle": SubResource("Animation_ebh7k"),
+&"Interact": SubResource("Animation_jtpgu"),
 &"LedgeGrab": SubResource("Animation_upuc5"),
 &"Move": SubResource("Animation_lm6da"),
 &"Rise": SubResource("Animation_2mjie"),
@@ -555,6 +850,10 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("7_fawi8")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
+[node name="Interact" type="Node" parent="FiniteStateMachine" unique_id=655771130]
+script = ExtResource("13_ris7c")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
 [node name="HoldInteraction" type="Node" parent="FiniteStateMachine" unique_id=472295687]
 script = ExtResource("7_boii2")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
@@ -608,6 +907,17 @@ texture = ExtResource("17_own1o")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
+frame = 30
+metadata/_edit_lock_ = true
+
+[node name="BackArmCarrySprite" type="Sprite2D" parent="Body" unique_id=332054208]
+visible = false
+position = Vector2(1, 0)
+texture = ExtResource("17_own1o")
+offset = Vector2(0, -12)
+hframes = 15
+vframes = 3
+frame = 32
 metadata/_edit_lock_ = true
 
 [node name="BodySprite" type="Sprite2D" parent="Body" unique_id=2041108990]
@@ -615,6 +925,7 @@ texture = ExtResource("17_8ifdq")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
+frame = 30
 metadata/_edit_lock_ = true
 
 [node name="FrontArmSprite" type="Sprite2D" parent="Body" unique_id=1985484314]
@@ -622,6 +933,17 @@ texture = ExtResource("19_ebh7k")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
+frame = 30
+metadata/_edit_lock_ = true
+
+[node name="FrontArmCarrySprite" type="Sprite2D" parent="Body" unique_id=629761692]
+visible = false
+position = Vector2(1, 0)
+texture = ExtResource("19_ebh7k")
+offset = Vector2(0, -12)
+hframes = 15
+vframes = 3
+frame = 32
 metadata/_edit_lock_ = true
 
 [node name="LedgeDetection" type="Node2D" parent="Body" unique_id=296227244]
@@ -660,7 +982,7 @@ shape = SubResource("RectangleShape2D_hsbjm")
 metadata/_edit_lock_ = true
 
 [node name="HeldBodyAnchor" type="Marker2D" parent="Body/CharacterBodyPickUpManager2D" unique_id=1732492694]
-position = Vector2(8, -8)
+position = Vector2(7, -12)
 metadata/_edit_lock_ = true
 
 [node name="InteractableAreaDetection" type="Area2D" parent="Body" unique_id=573786481]

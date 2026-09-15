@@ -12,8 +12,8 @@ const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 	# UTILS #
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
-@onready var path_tester: NavigationAgent2D = $NavigationPathTester # keep this?
-@onready var animations: AnimationPlayer = $AnimationPlayer
+@onready var one_shot_animations: AnimationPlayer = $OneShotAnimations
+@onready var continuous_animations: AnimationPlayer = $ContinuousAnimations
 @onready var chase_player_detector: PlayerDetector2D = $ChasePlayerDetector
 @onready var attack_player_detector: PlayerDetector2D = $AttackPlayerDetector
 
@@ -82,22 +82,21 @@ func _ready() -> void:
 	SignalBus.vibration_created.connect(_on_vibration_detected)
 
 func _process(delta: float) -> void:
-	state_name_label.text = finite_state_machine.current_state.name
 	_update_ik_targets(delta)
 	
-	# mouth animation
 	_animate_buffer_time += delta
 	if _animate_buffer_time >= _target_animate_buffer_time:
-		animations.play("Mouth")
+		one_shot_animations.play("Mouth")
 		_target_animate_buffer_time = randf_range(1.0, 3.0)
 		_animate_buffer_time = 0.0
 	
-	# light flicker
 	_light_flicker_time += delta
 	var sine_value: float = sin(_light_flicker_time * TAU / 1.0)
-	var target_scale: float = lerp(0.95, 1.0, (sine_value + 1.0) * 0.5)
+	var target_scale: float = lerp(0.9, 1.0, (sine_value + 1.0) * 0.5)
 	eye_light.scale = Vector2.ONE * target_scale
 	if _light_flicker_time >= 1.0: _light_flicker_time -= 1.0
+	
+	state_name_label.text = finite_state_machine.current_state.name
 
 @warning_ignore("unused_parameter")
 func _update_ik_targets(delta: float) -> void:
