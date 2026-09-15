@@ -10,6 +10,7 @@ func enter() -> void:
 	
 
 func physics_process(_delta: float) -> String:
+	if state_parent.detected_vibration_position != state_parent.NO_VIBRATION_POSITION: return "Investigate"
 	if state_parent.navigation_agent.is_navigation_finished(): return "Idle"
 	
 	state_parent.next_navigation_position = state_parent.navigation_agent.get_next_path_position()
@@ -19,7 +20,7 @@ func physics_process(_delta: float) -> String:
 	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * (state_parent.move_speed_ratio * 0.75))
 	state_parent.move_and_slide()
 	
-	if state_parent.can_chase_player(): return "Chase"
+	if state_parent.chase_player_detector.can_see_player(): return "Chase"
 	
 	return ""
 

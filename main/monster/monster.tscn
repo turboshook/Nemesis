@@ -7,78 +7,109 @@
 [ext_resource type="Script" uid="uid://chu31ncr6pcx6" path="res://main/monster/states/go_to.gd" id="4_14dsf"]
 [ext_resource type="Script" uid="uid://dovh2fpurcroi" path="res://main/monster/states/patrol.gd" id="6_i00i6"]
 [ext_resource type="Script" uid="uid://c447ol2e0xfuc" path="res://main/monster/states/chase.gd" id="7_hlkui"]
-[ext_resource type="Script" uid="uid://b7udh8r41no4" path="res://main/monster/states/watch.gd" id="8_g61v0"]
+[ext_resource type="Script" uid="uid://b7udh8r41no4" path="res://main/monster/states/investigate.gd" id="8_g61v0"]
 [ext_resource type="Script" uid="uid://c0g113mvg24dj" path="res://main/monster/states/attack.gd" id="9_g61v0"]
+[ext_resource type="Script" uid="uid://dnysmema7yf3l" path="res://main/components/player_detector/player_detector_2d.gd" id="11_urlqt"]
 [ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="12_12e6v"]
+[ext_resource type="Texture2D" uid="uid://7sjkq2w6v3kk" path="res://import/environment/light/32x32 textures (52).png" id="12_d7dit"]
 [ext_resource type="AudioStream" uid="uid://c1fl11ss53jau" path="res://import/audio/sfx/nemesis_loop.wav" id="12_iy5dw"]
 [ext_resource type="FontFile" uid="uid://brewsh53b57c8" path="res://import/ui/font/pixel-operator/PixelOperatorMono.ttf" id="12_n80o0"]
 [ext_resource type="AudioStream" uid="uid://c2gipiwrfk7yg" path="res://import/audio/sfx/nemesis_legs_loop.ogg" id="13_12e6v"]
 [ext_resource type="AudioStream" uid="uid://uqgtmv2fg150" path="res://import/audio/sfx/nemesis_chitter_loop.ogg" id="14_iy5dw"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kfbq2"]
-light_mode = 1
+[sub_resource type="Animation" id="Animation_d7dit"]
+resource_name = "Mouth"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/MouthSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1, 0]
+}
 
-[sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
-font = ExtResource("12_n80o0")
-font_size = 8
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2k5yw"]
+_data = {
+&"Mouth": SubResource("Animation_d7dit")
+}
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ow3n4"]
-size = Vector2(36, 36)
+size = Vector2(48, 48)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_urlqt"]
+radius = 80.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ow3n4"]
-radius = 128.0
+radius = 36.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g61v0"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(88, 128, 24, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2k5yw"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(112, 128, 24, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n80o0"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(88, 136, 16, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wppmn"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(88, 136, 16, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuc1c"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(112, 136, 16, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ikvr"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(88, 128, 24, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j4oxn"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(112, 136, 16, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_12e6v"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(88, 128, 24, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_urlqt"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(112, 128, 24, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qy5ha"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(88, 136, 16, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_smbq3"]
 atlas = ExtResource("12_12e6v")
 region = Rect2(112, 136, 16, 8)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hsbjm"]
 atlas = ExtResource("12_12e6v")
-region = Rect2(112, 104, 8, 24)
+region = Rect2(136, 128, 8, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iy5dw"]
 atlas = ExtResource("12_12e6v")
-region = Rect2(80, 104, 32, 24)
+region = Rect2(80, 104, 96, 24)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2on7k"]
 atlas = ExtResource("12_12e6v")
@@ -242,7 +273,7 @@ size = Vector2(14, 22)
 size = Vector2(12, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g61v0"]
-size = Vector2(11, 8)
+size = Vector2(13, 8)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12e6v"]
 size = Vector2(13, 14)
@@ -254,7 +285,14 @@ size = Vector2(11, 12)
 size = Vector2(18, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d7dit"]
-size = Vector2(8, 15)
+size = Vector2(12, 14)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kfbq2"]
+light_mode = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
+font = ExtResource("12_n80o0")
+font_size = 8
 
 [node name="Monster" type="CharacterBody2D" unique_id=1909702884]
 collision_layer = 0
@@ -281,12 +319,12 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("6_i00i6")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
-[node name="Chase" type="Node" parent="FiniteStateMachine" unique_id=1170332884]
-script = ExtResource("7_hlkui")
+[node name="Investigate" type="Node" parent="FiniteStateMachine" unique_id=2144567837]
+script = ExtResource("8_g61v0")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
-[node name="Watch" type="Node" parent="FiniteStateMachine" unique_id=2144567837]
-script = ExtResource("8_g61v0")
+[node name="Chase" type="Node" parent="FiniteStateMachine" unique_id=1170332884]
+script = ExtResource("7_hlkui")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
 [node name="Attack" type="Node" parent="FiniteStateMachine" unique_id=1272746151]
@@ -303,32 +341,32 @@ path_desired_distance = 4.0
 debug_use_custom = true
 debug_path_custom_color = Color(1, 0, 0, 1)
 
-[node name="StateNameLabel" type="Label" parent="." unique_id=1794417617]
-visible = false
-z_index = 1
-material = SubResource("CanvasItemMaterial_kfbq2")
-offset_left = -32.0
-offset_top = -12.0
-offset_right = 32.0
-offset_bottom = -3.0
-text = "test"
-label_settings = SubResource("LabelSettings_hsbjm")
-horizontal_alignment = 1
-vertical_alignment = 1
-uppercase = true
-metadata/_edit_lock_ = true
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1820491825]
+libraries/ = SubResource("AnimationLibrary_2k5yw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151077962]
-visible = false
 shape = SubResource("RectangleShape2D_ow3n4")
 
-[node name="PlayerDetector" type="Area2D" parent="." unique_id=1764232489]
+[node name="ChasePlayerDetector" type="Area2D" parent="." unique_id=817497653]
 visible = false
 collision_layer = 0
 collision_mask = 2
+script = ExtResource("11_urlqt")
+metadata/_custom_type_script = "uid://dnysmema7yf3l"
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=1324698044]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChasePlayerDetector" unique_id=1966541401]
+shape = SubResource("CircleShape2D_urlqt")
+
+[node name="AttackPlayerDetector" type="Area2D" parent="." unique_id=1577844718]
+visible = false
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("11_urlqt")
+metadata/_custom_type_script = "uid://dnysmema7yf3l"
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackPlayerDetector" unique_id=1324698044]
 shape = SubResource("CircleShape2D_ow3n4")
 metadata/_edit_lock_ = true
 
@@ -336,8 +374,8 @@ metadata/_edit_lock_ = true
 
 [node name="Leg0" type="Sprite2D" parent="LegSprites" unique_id=1654530306]
 position = Vector2(-9, -12)
-rotation = -2.342845
-scale = Vector2(0.9999832, 0.9999832)
+rotation = -2.342842
+scale = Vector2(0.99998665, 0.99998665)
 texture = SubResource("AtlasTexture_g61v0")
 offset = Vector2(10, -2)
 flip_v = true
@@ -345,9 +383,9 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg0" unique_id=226456465]
 show_behind_parent = true
-position = Vector2(18.000092, -2.4795532e-05)
+position = Vector2(18, -3.33786e-06)
 rotation = -1.8812975
-scale = Vector2(0.9999983, 0.9999983)
+scale = Vector2(0.99999815, 0.99999815)
 texture = SubResource("AtlasTexture_2k5yw")
 offset = Vector2(10, -3)
 flip_v = true
@@ -356,8 +394,8 @@ metadata/_edit_lock_ = true
 [node name="Leg1" type="Sprite2D" parent="LegSprites" unique_id=387228025]
 z_index = 1
 position = Vector2(-8, -3)
-rotation = -2.259845
-scale = Vector2(0.9999336, 0.9999336)
+rotation = -2.3264983
+scale = Vector2(0.9999386, 0.9999386)
 texture = SubResource("AtlasTexture_n80o0")
 offset = Vector2(6, -2)
 flip_v = true
@@ -365,9 +403,10 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg1" unique_id=1368538279]
 show_behind_parent = true
-position = Vector2(10.000037, -4.7683716e-06)
-rotation = -1.7488106
-scale = Vector2(0.9996473, 0.9996473)
+z_index = -1
+position = Vector2(9.999992, 5.722046e-06)
+rotation = -1.6451138
+scale = Vector2(0.99964374, 0.99964374)
 texture = SubResource("AtlasTexture_2k5yw")
 offset = Vector2(10, -2)
 flip_v = true
@@ -375,8 +414,8 @@ metadata/_edit_lock_ = true
 
 [node name="Leg2" type="Sprite2D" parent="LegSprites" unique_id=893474671]
 position = Vector2(-11, 5)
-rotation = -2.538085
-scale = Vector2(0.99990463, 0.99990463)
+rotation = -2.4477344
+scale = Vector2(0.9999078, 0.9999078)
 texture = SubResource("AtlasTexture_wppmn")
 offset = Vector2(7, -2)
 flip_v = true
@@ -384,17 +423,17 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg2" unique_id=998677167]
 show_behind_parent = true
-position = Vector2(11.999922, 8.583069e-06)
-rotation = -1.9966162
-scale = Vector2(0.9999819, 0.9999819)
+position = Vector2(12, -4.7683716e-06)
+rotation = -2.0312307
+scale = Vector2(0.9999917, 0.9999917)
 texture = SubResource("AtlasTexture_tuc1c")
 offset = Vector2(7, -2)
 flip_v = true
 
 [node name="Leg3" type="Sprite2D" parent="LegSprites" unique_id=1737726004]
 position = Vector2(-14, 11)
-rotation = -2.8563888
-scale = Vector2(0.9998846, 0.9998846)
+rotation = -2.856315
+scale = Vector2(0.9998941, 0.9998941)
 texture = SubResource("AtlasTexture_wppmn")
 offset = Vector2(7, -2)
 flip_v = true
@@ -402,58 +441,58 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg3" unique_id=2146708066]
 show_behind_parent = true
-position = Vector2(11.999532, -6.198883e-05)
-rotation = -1.1821707
-scale = Vector2(0.99994385, 0.99994385)
+position = Vector2(11.999984, 3.8146973e-06)
+rotation = -1.1823189
+scale = Vector2(0.9999899, 0.9999899)
 texture = SubResource("AtlasTexture_tuc1c")
 offset = Vector2(7, -2)
 flip_v = true
 
 [node name="Leg4" type="Sprite2D" parent="LegSprites" unique_id=1086397825]
 position = Vector2(11, -11)
-rotation = -0.8583124
-scale = Vector2(0.9999555, 0.9999555)
+rotation = -0.85831624
+scale = Vector2(0.99995786, 0.99995786)
 texture = SubResource("AtlasTexture_6ikvr")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg4" unique_id=602265069]
 show_behind_parent = true
-position = Vector2(18.000101, 3.5762787e-05)
-rotation = 2.196025
-scale = Vector2(0.9999971, 0.9999971)
+position = Vector2(18.000008, 9.536743e-07)
+rotation = 2.1960216
+scale = Vector2(0.9999983, 0.9999983)
 texture = SubResource("AtlasTexture_j4oxn")
 offset = Vector2(7, 3)
 
 [node name="Leg5" type="Sprite2D" parent="LegSprites" unique_id=1694952489]
 position = Vector2(10, -3)
-rotation = -0.4433065
-scale = Vector2(0.99989927, 0.99989927)
+rotation = -0.4433158
+scale = Vector2(0.9999032, 0.9999032)
 texture = SubResource("AtlasTexture_12e6v")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg5" unique_id=550384303]
 show_behind_parent = true
-position = Vector2(17.99984, -4.9591064e-05)
-rotation = 1.5065949
-scale = Vector2(0.9993802, 0.9993802)
+position = Vector2(18.000004, -5.4836273e-06)
+rotation = 1.5066174
+scale = Vector2(0.99938226, 0.99938226)
 texture = SubResource("AtlasTexture_urlqt")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="Leg6" type="Sprite2D" parent="LegSprites" unique_id=1472839987]
 position = Vector2(12, 9)
-rotation = -0.31828043
-scale = Vector2(0.999946, 0.999946)
+rotation = -0.3182942
+scale = Vector2(0.99995077, 0.99995077)
 texture = SubResource("AtlasTexture_qy5ha")
 offset = Vector2(7, 2)
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg6" unique_id=1739134014]
 show_behind_parent = true
-position = Vector2(12.00008, -1.2397766e-05)
-rotation = 1.7020315
-scale = Vector2(0.9999976, 0.9999976)
+position = Vector2(12.000031, 5.722046e-06)
+rotation = 1.7020446
+scale = Vector2(1.0000035, 1.0000035)
 texture = SubResource("AtlasTexture_smbq3")
 offset = Vector2(7, 2)
 
@@ -468,6 +507,7 @@ metadata/_edit_lock_ = true
 [node name="MouthSprite" type="Sprite2D" parent="Body" unique_id=962539740]
 texture = SubResource("AtlasTexture_iy5dw")
 offset = Vector2(-1, 14)
+hframes = 3
 metadata/_edit_lock_ = true
 
 [node name="HeadSprite" type="Sprite2D" parent="Body" unique_id=1469946340]
@@ -479,6 +519,12 @@ metadata/_edit_lock_ = true
 material = SubResource("CanvasItemMaterial_n80o0")
 position = Vector2(8, 0)
 texture = SubResource("AtlasTexture_d7dit")
+metadata/_edit_lock_ = true
+
+[node name="EyeLight" type="PointLight2D" parent="Body" unique_id=1737004042]
+position = Vector2(7, -1)
+blend_mode = 2
+texture = ExtResource("12_d7dit")
 metadata/_edit_lock_ = true
 
 [node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=1487176654]
@@ -581,7 +627,7 @@ visible = false
 position = Vector2(-14, 11)
 rotation = 2.9051123
 scale = Vector2(0.99989396, 0.99989396)
-rest = Transform2D(-0.9998806, 0.0049069743, -0.0049069743, -0.9998806, -14, 11)
+rest = Transform2D(-0.9594819, -0.28139412, 0.28139412, -0.9594819, -14, 11)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg3" unique_id=1260377670]
@@ -591,7 +637,7 @@ remote_path = NodePath("../../../LegSprites/Leg3")
 position = Vector2(11.999998, 9.536743e-07)
 rotation = -0.97722083
 scale = Vector2(0.99999094, 0.99999094)
-rest = Transform2D(0.6705068, -0.74189085, 0.74189085, 0.6705068, 11.9999895, -9.536743e-07)
+rest = Transform2D(0.37877592, -0.9254776, 0.9254776, 0.37877592, 11.999985, 2.861023e-06)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg3/LegSegment" unique_id=239669845]
@@ -609,7 +655,7 @@ visible = false
 position = Vector2(11, -11)
 rotation = -0.64122146
 scale = Vector2(0.999958, 0.999958)
-rest = Transform2D(0.5676806, -0.8231977, 0.8231977, 0.5676806, 11, -11)
+rest = Transform2D(0.6536852, -0.7567109, 0.7567109, 0.6536852, 11, -11)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg4" unique_id=1807150970]
@@ -619,7 +665,7 @@ remote_path = NodePath("../../../LegSprites/Leg4")
 position = Vector2(18, 0)
 rotation = 2.0702481
 scale = Vector2(0.99999815, 0.99999815)
-rest = Transform2D(-0.43521968, 0.9003243, -0.9003243, -0.43521968, 15.999998, 5.722046e-06)
+rest = Transform2D(-0.5852787, 0.81083, -0.81083, -0.5852787, 18.000008, 9.536743e-07)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg4/LegSegment" unique_id=1429352591]
@@ -637,7 +683,7 @@ visible = false
 position = Vector2(10, -3)
 rotation = 0.41911882
 scale = Vector2(0.9999033, 0.9999033)
-rest = Transform2D(0.8810956, -0.47273397, 0.47273397, 0.8810956, 10, -3)
+rest = Transform2D(0.90324694, -0.4288956, 0.4288956, 0.90324694, 10, -3)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg5" unique_id=109134608]
@@ -647,7 +693,7 @@ remote_path = NodePath("../../../LegSprites/Leg5")
 position = Vector2(18, 0)
 rotation = 1.7066662
 scale = Vector2(0.99938244, 0.99938244)
-rest = Transform2D(-0.08408251, 0.99583906, -0.99583906, -0.08408251, 17.999996, -1.9073486e-06)
+rest = Transform2D(0.06409523, 0.9973247, -0.9973247, 0.06409523, 18.000004, -5.4836273e-06)
 metadata/_edit_lock_ = true
 metadata/_local_pose_override_enabled_ = true
 
@@ -666,7 +712,7 @@ metadata/_edit_lock_ = true
 position = Vector2(12, 9)
 rotation = -0.66231674
 scale = Vector2(0.9999514, 0.9999514)
-rest = Transform2D(0.7422789, -0.67001826, 0.67001826, 0.7422789, 12, 9)
+rest = Transform2D(0.94972384, -0.31293148, 0.31293148, 0.94972384, 12, 9)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg6" unique_id=1566706090]
@@ -675,7 +721,7 @@ remote_path = NodePath("../../../LegSprites/Leg6")
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg6" unique_id=772204144]
 position = Vector2(12, 0)
 scale = Vector2(1.0000052, 1.0000052)
-rest = Transform2D(-0.35410663, 0.9352094, -0.9352094, -0.35410663, 11.999994, -1.9073486e-06)
+rest = Transform2D(-0.13087223, 0.99140275, -0.99140275, -0.13087223, 12.000031, 5.722046e-06)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg6/LegSegment" unique_id=573264744]
@@ -689,16 +735,17 @@ length = 1.0
 bone_angle = 0.0
 
 [node name="IKTargets" type="Node2D" parent="." unique_id=1827344682]
+visible = false
 metadata/_edit_lock_ = true
 
 [node name="IKTarget0" type="Marker2D" parent="IKTargets" unique_id=1692094362]
 position = Vector2(-30, -9)
 
 [node name="IKTarget1" type="Marker2D" parent="IKTargets" unique_id=94097961]
-position = Vector2(-26, 3)
+position = Vector2(-27, 3)
 
 [node name="IKTarget2" type="Marker2D" parent="IKTargets" unique_id=2047947602]
-position = Vector2(-23, 10)
+position = Vector2(-23, 9)
 
 [node name="IKTarget3" type="Marker2D" parent="IKTargets" unique_id=125807702]
 position = Vector2(-33, 17)
@@ -713,6 +760,7 @@ position = Vector2(35, 5)
 position = Vector2(26, 19)
 
 [node name="IKTargetBoundingBoxContainer" type="Node2D" parent="." unique_id=24978017]
+visible = false
 metadata/_edit_lock_ = true
 
 [node name="IKTargetBoundingBox0" type="CollisionShape2D" parent="IKTargetBoundingBoxContainer" unique_id=98257577]
@@ -728,7 +776,7 @@ disabled = true
 metadata/_edit_lock_ = true
 
 [node name="IKTargetBoundingBox2" type="CollisionShape2D" parent="IKTargetBoundingBoxContainer" unique_id=1518854317]
-position = Vector2(-26.5, 9)
+position = Vector2(-27.5, 9)
 shape = SubResource("RectangleShape2D_g61v0")
 disabled = true
 metadata/_edit_lock_ = true
@@ -752,7 +800,7 @@ disabled = true
 metadata/_edit_lock_ = true
 
 [node name="IKTargetBoundingBox6" type="CollisionShape2D" parent="IKTargetBoundingBoxContainer" unique_id=1937321934]
-position = Vector2(27, 16.5)
+position = Vector2(26, 17)
 shape = SubResource("RectangleShape2D_d7dit")
 disabled = true
 metadata/_edit_lock_ = true
@@ -776,4 +824,18 @@ stream = ExtResource("13_12e6v")
 volume_db = 12.0
 max_distance = 320.0
 bus = &"SFX"
+metadata/_edit_lock_ = true
+
+[node name="StateNameLabel" type="Label" parent="." unique_id=1794417617]
+z_index = 1
+material = SubResource("CanvasItemMaterial_kfbq2")
+offset_left = -32.0
+offset_top = -12.0
+offset_right = 32.0
+offset_bottom = -3.0
+text = "test"
+label_settings = SubResource("LabelSettings_hsbjm")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 metadata/_edit_lock_ = true

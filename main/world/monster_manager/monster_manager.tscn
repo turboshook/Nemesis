@@ -3,14 +3,18 @@
 [ext_resource type="Script" uid="uid://b1yag3rlvnils" path="res://main/world/monster_manager/monster_manager.gd" id="1_h064x"]
 [ext_resource type="PackedScene" uid="uid://piysbpwmbs40" path="res://main/monster/monster.tscn" id="2_3bmae"]
 [ext_resource type="AudioStream" uid="uid://cgv7ryyp1eunk" path="res://import/audio/sfx/danger_loop.wav" id="2_atbfl"]
-[ext_resource type="NavigationPolygon" uid="uid://twra2oaci5t7" path="res://main/world/resources/test_monster_navigation_polygon_0.tres" id="3_2q70v"]
-[ext_resource type="NavigationPolygon" uid="uid://bgctmtpbylplb" path="res://main/world/resources/test_monster_navigation_polygon_1.tres" id="3_c0hk2"]
-[ext_resource type="PackedScene" uid="uid://c16y6i63fd3sv" path="res://main/world/monster_manager/utils/monster_initialization_marker.tscn" id="4_c0hk2"]
+[ext_resource type="NavigationPolygon" uid="uid://twra2oaci5t7" path="res://main/world/monster_manager/resources/test_monster_navigation_polygon_0.tres" id="3_2q70v"]
+[ext_resource type="NavigationPolygon" uid="uid://bgctmtpbylplb" path="res://main/world/monster_manager/resources/test_monster_navigation_polygon_1.tres" id="3_c0hk2"]
+[ext_resource type="Script" uid="uid://blgryrlrpi0d0" path="res://main/world/monster_manager/utils/monster_zone.gd" id="7_fd6y0"]
+[ext_resource type="PackedScene" uid="uid://ddwfwuoe3th2v" path="res://main/world/monster_manager/scenes/zone_0_init_markers.tscn" id="8_8prul"]
+[ext_resource type="PackedScene" uid="uid://v4ryjvaidg5p" path="res://main/world/monster_manager/scenes/zone_0_patrol_markers.tscn" id="9_wkrmf"]
+[ext_resource type="PackedScene" uid="uid://bbhchi6nd6fc1" path="res://main/world/monster_manager/scenes/zone_1_init_markers.tscn" id="10_feqyq"]
+[ext_resource type="PackedScene" uid="uid://cp65beqsh5i06" path="res://main/world/monster_manager/scenes/zone_1_patrol_markers.tscn" id="11_iwkui"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhymt"]
 size = Vector2(640, 368)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3qv6"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhfya"]
 size = Vector2(320, 184)
 
 [node name="MonsterManager" type="Node2D" unique_id=1566836254]
@@ -23,48 +27,55 @@ bus = &"Music"
 
 [node name="Monster" parent="." unique_id=1909702884 instance=ExtResource("2_3bmae")]
 
-[node name="Zone0" type="Area2D" parent="." unique_id=1421187803]
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Zone0" unique_id=1795924699]
-position = Vector2(1280, 552)
-shape = SubResource("RectangleShape2D_hsbjm")
+[node name="MonsterZoneContainer" type="Node2D" parent="." unique_id=206436422]
 metadata/_edit_lock_ = true
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Zone0" unique_id=67929016]
+[node name="Zone0" type="Area2D" parent="MonsterZoneContainer" unique_id=1729331117 node_paths=PackedStringArray("collision_shape", "navigation_region", "init_markers_container", "patrol_markers_container")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_fd6y0")
+collision_shape = NodePath("CollisionShape2D")
+navigation_region = NodePath("NavigationRegion2D")
+init_markers_container = NodePath("Zone0InitMarkers")
+patrol_markers_container = NodePath("Zone0PatrolMarkers")
+metadata/_custom_type_script = "uid://blgryrlrpi0d0"
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/Zone0" unique_id=1473132584]
+visible = false
+position = Vector2(1280, 552)
+shape = SubResource("RectangleShape2D_dhymt")
+metadata/_edit_lock_ = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="MonsterZoneContainer/Zone0" unique_id=478269334]
 navigation_polygon = ExtResource("3_2q70v")
 metadata/_edit_lock_ = true
 
-[node name="MonsterInitializationMarker" parent="Zone0" unique_id=912732776 instance=ExtResource("4_c0hk2")]
-position = Vector2(1088, 480)
-metadata/_edit_lock_ = true
+[node name="Zone0InitMarkers" parent="MonsterZoneContainer/Zone0" unique_id=1111842387 instance=ExtResource("8_8prul")]
 
-[node name="MonsterInitializationMarker2" parent="Zone0" unique_id=72368823 instance=ExtResource("4_c0hk2")]
-position = Vector2(1168, 600)
-metadata/_edit_lock_ = true
+[node name="Zone0PatrolMarkers" parent="MonsterZoneContainer/Zone0" unique_id=1561645822 instance=ExtResource("9_wkrmf")]
 
-[node name="MonsterInitializationMarker3" parent="Zone0" unique_id=874132105 instance=ExtResource("4_c0hk2")]
-position = Vector2(1456, 592)
-metadata/_edit_lock_ = true
-
-[node name="MonsterInitializationMarker4" parent="Zone0" unique_id=1099368608 instance=ExtResource("4_c0hk2")]
-position = Vector2(1448, 440)
-metadata/_edit_lock_ = true
-
-[node name="Zone1" type="Area2D" parent="." unique_id=1056422026]
+[node name="Zone1" type="Area2D" parent="MonsterZoneContainer" unique_id=172625797 node_paths=PackedStringArray("collision_shape", "navigation_region", "init_markers_container", "patrol_markers_container")]
 collision_layer = 0
 collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Zone1" unique_id=1438497017]
-position = Vector2(480, 460)
-shape = SubResource("RectangleShape2D_i3qv6")
+script = ExtResource("7_fd6y0")
+collision_shape = NodePath("CollisionShape2D")
+navigation_region = NodePath("NavigationRegion2D")
+init_markers_container = NodePath("Zone1InitMarkers")
+patrol_markers_container = NodePath("Zone1PatrolMarkers")
+metadata/_custom_type_script = "uid://blgryrlrpi0d0"
 metadata/_edit_lock_ = true
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Zone1" unique_id=963849712]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/Zone1" unique_id=482148383]
+visible = false
+position = Vector2(480, 460)
+shape = SubResource("RectangleShape2D_uhfya")
+metadata/_edit_lock_ = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="MonsterZoneContainer/Zone1" unique_id=191628216]
 navigation_polygon = ExtResource("3_c0hk2")
 metadata/_edit_lock_ = true
 
-[node name="MonsterInitializationMarker" parent="Zone1" unique_id=1405224155 instance=ExtResource("4_c0hk2")]
-position = Vector2(480, 456)
-metadata/_edit_lock_ = true
+[node name="Zone1InitMarkers" parent="MonsterZoneContainer/Zone1" unique_id=1526541746 instance=ExtResource("10_feqyq")]
+
+[node name="Zone1PatrolMarkers" parent="MonsterZoneContainer/Zone1" unique_id=7076768 instance=ExtResource("11_iwkui")]

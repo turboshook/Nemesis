@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0xxj0u2aaykw"
-path="res://.godot/imported/wall_torch_base_texture.png-630bd92ad6f9b28e4bf249d9362b2ca2.ctex"
+uid="uid://cxg8yg32gavuw"
+path="res://.godot/imported/128x128 textures (1).png-d8f92517dfe290b2093505819d92ac0a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://import/environment/wall_torch_base_texture.png"
-dest_files=["res://.godot/imported/wall_torch_base_texture.png-630bd92ad6f9b28e4bf249d9362b2ca2.ctex"]
+source_file="res://import/environment/light/128x128 textures (1).png"
+dest_files=["res://.godot/imported/128x128 textures (1).png-d8f92517dfe290b2093505819d92ac0a.ctex"]
 
 [params]
 

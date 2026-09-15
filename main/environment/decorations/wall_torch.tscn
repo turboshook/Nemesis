@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dnwfe40fskstb"]
 
 [ext_resource type="Script" uid="uid://di6isxcg2rl0h" path="res://main/environment/decorations/wall_torch.gd" id="1_7pbok"]
-[ext_resource type="Texture2D" uid="uid://cq2d85f7dnfkx" path="res://import/prototype/128x128_light_texture.png" id="1_aiyso"]
-[ext_resource type="Texture2D" uid="uid://0xxj0u2aaykw" path="res://import/environment/wall_torch_base_texture.png" id="1_wyfjk"]
-[ext_resource type="Texture2D" uid="uid://c7goehckixrfo" path="res://import/environment/fire_spritesheet.png" id="2_7pbok"]
+[ext_resource type="Texture2D" uid="uid://0xxj0u2aaykw" path="res://import/environment/props/wall_torch_base_texture.png" id="1_wyfjk"]
+[ext_resource type="Texture2D" uid="uid://c7goehckixrfo" path="res://import/environment/effects/fire_spritesheet.png" id="2_7pbok"]
+[ext_resource type="Texture2D" uid="uid://c0q27sng3qdlo" path="res://import/environment/light/128x128 textures (41).png" id="4_7pbok"]
 
 [sub_resource type="Animation" id="Animation_wyfjk"]
 resource_name = "Default"
@@ -56,7 +56,7 @@ metadata/_edit_lock_ = true
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1634466411]
 scale = Vector2(0.98, 0.98)
 blend_mode = 2
-texture = ExtResource("1_aiyso")
+texture = ExtResource("4_7pbok")
 metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1506206096]

@@ -1,13 +1,25 @@
 extends CharacterBody2D
 
-const ATTACK_RADIUS: float = 40.0
 const PLAYER_BODY_CENTER_OFFSET: Vector2 = Vector2(0.0, -12.0)
 const NAVIGATION_TEST_REFRESH_TIME: float = 0.25
+const DEFAULT_COLOR: Color = Color("e5e5e5")
+const CHASE_COLOR: Color = Color("d81b2c")
+const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 
+@export_category("Dependencies")
+@export var player_reference: Player
+
+	# UTILS #
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
-@onready var player_detector: Area2D = $PlayerDetector
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
-@onready var path_tester: NavigationAgent2D = $NavigationPathTester
+@onready var path_tester: NavigationAgent2D = $NavigationPathTester # keep this?
+@onready var animations: AnimationPlayer = $AnimationPlayer
+@onready var chase_player_detector: PlayerDetector2D = $ChasePlayerDetector
+@onready var attack_player_detector: PlayerDetector2D = $AttackPlayerDetector
+
+	# BODY #
+@onready var eye_sprite: Sprite2D = $Body/EyeSprite
+@onready var eye_light: PointLight2D = $Body/EyeLight
 
 	# IK Utils #
 @onready var ik_targets: Array[Node] = $IKTargets.get_children()
@@ -27,13 +39,25 @@ var _navigation_test_refresh_buffer: float = 0.0
 var _ik_data: Dictionary = {}
 var _paused: bool = false
 
+	# State Variables #
 var next_navigation_position: Vector2 = Vector2.ZERO
+var detected_vibration_position: Vector2 = NO_VIBRATION_POSITION
+var detected_vibration_priority: int = 0
+
+	# Process Control Variables #
+var _animate_buffer_time: float = 0.0
+var _target_animate_buffer_time: float = 0.0
+var _light_flicker_time: float = 0.0
+
+	# MonsterManager Injections #
+var zone_rect: Rect2 = Rect2(0.0, 0.0, 0.0, 0.0)
 var patrol_positions: Array[Vector2] = []
-var player_reference: Player
 
 func _ready() -> void:
 	
 	finite_state_machine.initialize(self)
+	chase_player_detector.player_body_center_offset = PLAYER_BODY_CENTER_OFFSET
+	attack_player_detector.player_body_center_offset = PLAYER_BODY_CENTER_OFFSET
 	
 	# build IK data
 	# ! IMPORTANT !
@@ -47,13 +71,33 @@ func _ready() -> void:
 		ik_instance_dictionary["marker_initial_position"] = marker.position
 		ik_instance_dictionary["bounding_box"] = bounding_boxes[i]
 		_ik_data[i] = ik_instance_dictionary
+	_ik_data[0]["tween_time"] = 0.1
+	_ik_data[1]["tween_time"] = 0.1
+	_ik_data[2]["tween_time"] = 0.05
+	_ik_data[3]["tween_time"] = 0.025
+	_ik_data[4]["tween_time"] = 0.1
+	_ik_data[5]["tween_time"] = 0.05
+	_ik_data[6]["tween_time"] = 0.025
 	
-	player_detector.body_entered.connect(_on_player_detector_body_entered)
-	player_detector.body_exited.connect(_on_player_detector_body_exited)
+	SignalBus.vibration_created.connect(_on_vibration_detected)
 
 func _process(delta: float) -> void:
 	state_name_label.text = finite_state_machine.current_state.name
 	_update_ik_targets(delta)
+	
+	# mouth animation
+	_animate_buffer_time += delta
+	if _animate_buffer_time >= _target_animate_buffer_time:
+		animations.play("Mouth")
+		_target_animate_buffer_time = randf_range(1.0, 3.0)
+		_animate_buffer_time = 0.0
+	
+	# light flicker
+	_light_flicker_time += delta
+	var sine_value: float = sin(_light_flicker_time * TAU / 1.0)
+	var target_scale: float = lerp(0.95, 1.0, (sine_value + 1.0) * 0.5)
+	eye_light.scale = Vector2.ONE * target_scale
+	if _light_flicker_time >= 1.0: _light_flicker_time -= 1.0
 
 @warning_ignore("unused_parameter")
 func _update_ik_targets(delta: float) -> void:
@@ -64,69 +108,14 @@ func _update_ik_targets(delta: float) -> void:
 			ik_instance.bounding_box.shape.size
 		)
 		if not global_boundary_rect.has_point(ik_instance.marker.global_position): 
-			#ik_instance.marker.global_position = global_position + ik_instance.marker_initial_position
-			
-			# TODO I don't think this is working correctly
-			var back_direction: Vector2 = ik_instance.marker.global_position.direction_to(global_boundary_rect.get_center())
-			# new ik target pos = rect center + rect half size * slightly less than the back direction
-			# it's a simple formula for a point that will always be within the boundary rect
-			#var step_variance: float = randf_range(0.7, 0.9)
-			var step_target: Vector2 = global_boundary_rect.get_center() + \
-			((global_boundary_rect.size / 2.0) * (back_direction))
-			create_tween().tween_property(ik_instance.marker, "global_position", step_target, 0.05)
-			# current method can result in feet repeatedly stepping back and forth across an axis 
-			# tangent to the move direction, maybe coerce the step target using the back direction?
-
-func _get_rect_center_to_perimeter(rect: Rect2, target: Vector2) -> Vector2:
-	var center: Vector2 = rect.get_center()
-	var direction: Vector2 = target - center
-
-	if direction.is_zero_approx():
-		return center
-
-	var t_x: float = INF
-	var t_y: float = INF
-	
-	if not is_zero_approx(direction.x):
-		if direction.x > 0.0:
-			t_x = (rect.end.x - center.x) / direction.x
-		else:
-			t_x = (rect.position.x - center.x) / direction.x
-	if not is_zero_approx(direction.y):
-		if direction.y > 0.0:
-			t_y = (rect.end.y - center.y) / direction.y
-		else:
-			t_y = (rect.position.y - center.y) / direction.y
-	var t: float = min(t_x, t_y)
-	return center + direction * t
+			var back_direction: Vector2 = -global_position.direction_to(global_position + velocity)
+			var step_target: Vector2 = global_boundary_rect.get_center() - ((global_boundary_rect.size / 2.0) * back_direction)
+			create_tween().tween_property(ik_instance.marker, "global_position", step_target, ik_instance.tween_time)
 
 func _physics_process(delta: float) -> void:
 	finite_state_machine.physics_process(delta)
 	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME: return
 	_navigation_test_refresh_buffer = min(_navigation_test_refresh_buffer + delta, NAVIGATION_TEST_REFRESH_TIME)
-
-func can_chase_player() -> bool:
-	if not is_instance_valid(player_reference): return false
-	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME:
-		path_tester.target_position = player_reference.global_position + PLAYER_BODY_CENTER_OFFSET
-		_navigation_test_refresh_buffer -= NAVIGATION_TEST_REFRESH_TIME
-	return path_tester.get_final_position().distance_to(
-		player_reference.global_position + PLAYER_BODY_CENTER_OFFSET
-	) <= ATTACK_RADIUS
-
-func can_attack_player() -> bool:
-	return is_instance_valid(player_reference) and \
-	global_position.distance_to(
-		player_reference.global_position + PLAYER_BODY_CENTER_OFFSET
-	) <= ATTACK_RADIUS
-
-func _on_player_detector_body_entered(body: Node2D) -> void:
-	if not body is Player: return
-	player_reference = body
-
-func _on_player_detector_body_exited(body: Node2D) -> void:
-	if not body is Player: return
-	player_reference = null
 
 func set_paused(set_value: bool) -> void:
 	_paused = set_value
@@ -134,3 +123,34 @@ func set_paused(set_value: bool) -> void:
 
 func is_paused() -> bool:
 	return _paused
+
+@warning_ignore("unused_parameter")
+func _on_vibration_detected(vibration_position: Vector2, vibration_priority: int) -> void:
+	# check vibration strength somehow
+	if not zone_rect.has_point(vibration_position): return
+	if vibration_priority < detected_vibration_priority: return
+	detected_vibration_position = vibration_position
+	detected_vibration_priority = vibration_priority
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

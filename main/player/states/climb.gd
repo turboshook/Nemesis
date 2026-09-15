@@ -28,4 +28,4 @@ func input(event: InputEvent) -> String:
 	return ""
 
 func exit() -> void:
-	pass
+	state_parent.animations.set_speed_scale(1.0)

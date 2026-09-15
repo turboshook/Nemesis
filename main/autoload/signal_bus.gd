@@ -1,4 +1,4 @@
 extends Node
 
 @warning_ignore("unused_signal")
-signal sound_emitted(sound_strength: float, at_position: Vector2)
+signal vibration_created(vibration_position: Vector2, priority: int)

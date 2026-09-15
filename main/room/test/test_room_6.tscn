@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_k7bnw"]
 [ext_resource type="Script" uid="uid://bkqgx3kcyhx8k" path="res://main/world/room_manager/utils/world_handler_data.gd" id="2_12xby"]
-[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/environment/screen_guide_background_tile.png" id="2_lfo53"]
-[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/environment/screen_guide.png" id="3_3s6w5"]
+[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_lfo53"]
+[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_3s6w5"]
 [ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="4_12xby"]
 [ext_resource type="PackedScene" uid="uid://b04sy0fw34nn5" path="res://main/environment/gate/gate.tscn" id="5_3s6w5"]
 [ext_resource type="PackedScene" uid="uid://daejssgtqhj78" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.tscn" id="6_12xby"]
@@ -57,9 +57,6 @@ _switch = NodePath("../ToggleSwitch")
 
 [node name="ToggleSwitch" parent="Environment" unique_id=873700791 instance=ExtResource("6_12xby")]
 position = Vector2(24, 160)
-
-[node name="WallTorch" parent="Environment" unique_id=709042941 instance=ExtResource("8_3gi15")]
-position = Vector2(116, 144)
 
 [node name="WallTorch4" parent="Environment" unique_id=631983513 instance=ExtResource("8_3gi15")]
 position = Vector2(280, 128)

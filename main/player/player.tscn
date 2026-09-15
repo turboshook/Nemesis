@@ -15,13 +15,13 @@
 [ext_resource type="Script" uid="uid://ejlyvarohvbt" path="res://main/player/states/charge_throw.gd" id="8_8xite"]
 [ext_resource type="Script" uid="uid://bcdq5g3ns3vsb" path="res://main/components/character_body_pick_up/character_body_pick_up_manager_2d.gd" id="8_iy4cy"]
 [ext_resource type="Script" uid="uid://dawscgwdahwk8" path="res://main/player/states/hard_land.gd" id="11_d8v3v"]
-[ext_resource type="Texture2D" uid="uid://cq2d85f7dnfkx" path="res://import/prototype/128x128_light_texture.png" id="12_gkpck"]
 [ext_resource type="AudioStream" uid="uid://d6bh7j1yrgkf" path="res://import/audio/sfx/footstep_002.wav" id="12_r10t4"]
 [ext_resource type="AudioStream" uid="uid://ytnwg2pgv7k0" path="res://import/audio/sfx/land_wall_002.wav" id="13_7hvb5"]
 [ext_resource type="AudioStream" uid="uid://dr77sy5ule4aj" path="res://import/audio/sfx/jump_001a.wav" id="13_kgdvm"]
 [ext_resource type="AudioStream" uid="uid://bjp6r0c5x2lf5" path="res://import/audio/sfx/land_001.wav" id="15_eoovf"]
 [ext_resource type="Texture2D" uid="uid://b2yywoggtco6y" path="res://import/entity/human_body_spritesheet.png" id="17_8ifdq"]
 [ext_resource type="Texture2D" uid="uid://bjnemrsjn2ig6" path="res://import/entity/human_back_arm_spritesheet.png" id="17_own1o"]
+[ext_resource type="Texture2D" uid="uid://c0q27sng3qdlo" path="res://import/environment/light/128x128 textures (41).png" id="19_d8v3v"]
 [ext_resource type="Texture2D" uid="uid://0aunyo7y3aim" path="res://import/entity/human_front_arm_spritesheet.png" id="19_ebh7k"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
@@ -29,7 +29,7 @@ size = Vector2(12, 24)
 
 [sub_resource type="Animation" id="Animation_vwihn"]
 resource_name = "Climb"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -71,7 +71,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_a5k27"]
 resource_name = "ClimbStart"
-length = 0.19999999999999998
+length = 0.2
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -399,7 +399,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_ris7c"]
 resource_name = "Sneak"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -595,7 +595,7 @@ libraries/ = SubResource("AnimationLibrary_lm6da")
 [node name="PlayerLight" type="PointLight2D" parent="." unique_id=775163808]
 position = Vector2(0, -8)
 blend_mode = 2
-texture = ExtResource("12_gkpck")
+texture = ExtResource("19_d8v3v")
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1044380592]
 current = true
@@ -608,7 +608,6 @@ texture = ExtResource("17_own1o")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 7
 metadata/_edit_lock_ = true
 
 [node name="BodySprite" type="Sprite2D" parent="Body" unique_id=2041108990]
@@ -616,7 +615,6 @@ texture = ExtResource("17_8ifdq")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 7
 metadata/_edit_lock_ = true
 
 [node name="FrontArmSprite" type="Sprite2D" parent="Body" unique_id=1985484314]
@@ -624,7 +622,6 @@ texture = ExtResource("19_ebh7k")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 7
 metadata/_edit_lock_ = true
 
 [node name="LedgeDetection" type="Node2D" parent="Body" unique_id=296227244]

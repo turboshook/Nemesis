@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cp65beqsh5i06"]
+
+[node name="Zone1PatrolMarkers" type="Node2D" unique_id=7076768]
+metadata/_edit_lock_ = true
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1128003044]
+position = Vector2(376, 440)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1364623711]
+position = Vector2(568, 408)
+
+[node name="Marker2D3" type="Marker2D" parent="." unique_id=1015453433]
+position = Vector2(464, 496)

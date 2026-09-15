@@ -1,8 +1,6 @@
 extends FSMState
 
 func enter() -> void:
-	#print(state_parent.velocity.y)
-	#state_parent.velocity.y = 0.0
 	state_parent.animations.play("Idle")
 
 func physics_process(delta: float) -> String:

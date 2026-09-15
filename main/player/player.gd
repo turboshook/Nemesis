@@ -79,6 +79,10 @@ func _physics_process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	finite_state_machine.input(event)
+	if event.is_action_pressed("menu"):
+		SignalBus.vibration_created.emit(global_position, 1)
+	elif event.is_action_pressed("escape"):
+		SignalBus.vibration_created.emit(global_position, 2)
 
 func update_body_face(new_body_x_scale: float) -> void:
 	new_body_x_scale = roundf(clamp(new_body_x_scale, -1.0, 1.0))
