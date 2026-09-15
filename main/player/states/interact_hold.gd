@@ -1,7 +1,7 @@
 extends FSMState
 
 func enter() -> void:
-	pass
+	state_parent.animations.play("InteractHold")
 
 func physics_process(delta: float) -> String:
 	state_parent.horizontal_input = Input.get_axis("input_left", "input_right")

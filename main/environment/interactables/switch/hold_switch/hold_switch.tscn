@@ -12,6 +12,8 @@ metadata/_custom_type_script = "uid://bee4wa4h16h6k"
 
 [node name="InteractableArea2D" type="Area2D" parent="." unique_id=861442422]
 visible = false
+collision_layer = 536870912
+collision_mask = 0
 script = ExtResource("2_vkslr")
 _hold = true
 metadata/_custom_type_script = "uid://dyu7r6bym27r8"

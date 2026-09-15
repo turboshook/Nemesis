@@ -24,6 +24,7 @@ func open() -> void:
 	)
 	collision.set_disabled.call_deferred(true)
 	_closed = false
+	SignalBus.vibration_created.emit(global_position, 2)
 
 func close() -> void:
 	var gate_tween: Tween = create_tween()
@@ -32,6 +33,7 @@ func close() -> void:
 	)
 	collision.set_disabled.call_deferred(false)
 	_closed = true
+	SignalBus.vibration_created.emit(global_position, 2)
 
 func is_closed() -> bool:
 	return _closed

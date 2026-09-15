@@ -9,7 +9,6 @@ func physics_process(delta: float) -> String:
 	state_parent.move_and_slide()
 	if state_parent.horizontal_input != 0.0: return "Move"
 	if not state_parent.is_on_floor(): return "Airborne"
-	if state_parent.is_holding_interaction(): return "HoldInteraction"
 	return ""
 
 func input(event: InputEvent) -> String:
@@ -19,9 +18,7 @@ func input(event: InputEvent) -> String:
 	if event.is_action_pressed("action_1"): 
 		if state_parent.character_body_pick_up_manager_2d.is_body_picked_up():
 			return "ChargeThrow"
-		elif state_parent.character_body_pick_up_manager_2d.grab_component_detected():
-			state_parent.character_body_pick_up_manager_2d.attempt_grab()
-		else: state_parent.attempt_interact()
+		return "Interact"
 	return ""
 
 func exit() -> void:

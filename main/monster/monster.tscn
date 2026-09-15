@@ -511,16 +511,16 @@ metadata/_edit_lock_ = true
 
 [node name="Leg6" type="Sprite2D" parent="LegSprites" unique_id=1472839987]
 position = Vector2(12, 9)
-rotation = -0.24673975
-scale = Vector2(0.9999458, 0.9999458)
+rotation = -0.24675435
+scale = Vector2(0.9999509, 0.9999509)
 texture = SubResource("AtlasTexture_qy5ha")
 offset = Vector2(7, 2)
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg6" unique_id=1739134014]
 show_behind_parent = true
-position = Vector2(12.000126, -9.536743e-06)
-rotation = 1.4243202
-scale = Vector2(0.99999726, 0.99999726)
+position = Vector2(11.999987, 2.193451e-05)
+rotation = 1.4243308
+scale = Vector2(1.0000032, 1.0000032)
 texture = SubResource("AtlasTexture_smbq3")
 offset = Vector2(7, 2)
 

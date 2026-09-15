@@ -16,12 +16,14 @@ func _on_collision_detection_body_entered(_body: Node2D) -> void:
 	elif collision_detection.get_overlapping_areas().size() > 0: return
 	test_sprite.color = Color.GREEN
 	switched_on.emit()
+	SignalBus.vibration_created.emit(global_position, 1)
 
 func _on_collision_detection_body_exited(_body: Node2D) -> void:
 	if collision_detection.get_overlapping_bodies().size() > 0: return
 	elif collision_detection.get_overlapping_areas().size() > 0: return
 	test_sprite.color = Color.RED
 	switched_off.emit()
+	SignalBus.vibration_created.emit(global_position, 1)
 
 func _on_collision_detection_area_entered(area: Area2D) -> void:
 	if not area.monitorable: return # have to do this when reparenting pick up objects, no clue why
@@ -29,11 +31,13 @@ func _on_collision_detection_area_entered(area: Area2D) -> void:
 	if collision_detection.get_overlapping_bodies().size() > 0: return
 	test_sprite.color = Color.GREEN
 	switched_on.emit()
+	SignalBus.vibration_created.emit(global_position, 1)
 
 func _on_collision_detection_area_exited(_area: Area2D) -> void:
 	if collision_detection.get_overlapping_areas().size() > 0: return
 	elif collision_detection.get_overlapping_bodies().size() > 0: return
 	test_sprite.color = Color.RED
 	switched_off.emit()
+	SignalBus.vibration_created.emit(global_position, 1)
 
 

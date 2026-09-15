@@ -30,6 +30,11 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 
 	# BODY #
 @onready var body: Node2D = $Body
+@onready var back_arm_sprite: Sprite2D = $Body/BackArmSprite
+@onready var back_arm_carry_sprite: Sprite2D = $Body/BackArmCarrySprite
+@onready var body_sprite: Sprite2D = $Body/BodySprite
+@onready var front_arm_sprite: Sprite2D = $Body/FrontArmSprite
+@onready var front_arm_carry_sprite: Sprite2D = $Body/FrontArmCarrySprite
 @onready var front_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/FrontLedgeRayCast
 @onready var top_ledge_ray_cast: RayCast2D = $Body/LedgeDetection/TopLedgeRayCast
 @onready var internal_ledge_collision_detector: RayCast2D = $Body/LedgeDetection/InternalLedgeCollisionDetector
@@ -46,7 +51,7 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 @onready var throw_charge_meter_fill: ColorRect = $ThrowChargeDisplay/ThrowChargeMeterFill
 
 var horizontal_input: float = 0.0
-var _throw_charge: float = 0.0
+var throw_charge_time: float = 0.0
 var _light_flicker_time: float = 0.0
 const LIGHT_FLICKER_PERIOD: float = 3.0
 
@@ -89,8 +94,7 @@ func update_body_face(new_body_x_scale: float) -> void:
 	if new_body_x_scale == 0.0: return
 	if body.scale.x == new_body_x_scale: return
 	body.scale.x = new_body_x_scale
-	# TODO address the x pivoting, it just don't look right at the moment
-	body.reset_physics_interpolation()
+	reset_physics_interpolation() # idk if this does anything for me here lol
 
 # Translate absolute movement values to adjusted velocity values
 func apply_move_acceleration(delta: float) -> void:
@@ -149,7 +153,6 @@ func attempt_ignore_platforms() -> void:
 		if not raycast.is_colliding(): continue
 		var collider: Object = raycast.get_collider()
 		if not collider is StaticBody2D: continue
-		# TODO replace with get_meta("platform") call ?
 		if not collider.has_meta("platform"): continue
 		platforms.append(collider)
 		add_collision_exception_with(collider)
@@ -189,12 +192,6 @@ func is_holding_interaction() -> bool:
 	if not is_instance_valid(current_interactable): return false
 	return current_interactable.is_interaction_held()
 
-func increment_throw_charge(delta: float) -> void:
-	_throw_charge = clamp(_throw_charge + delta, 0.0, 1.0)
-
-func reset_throw_charge() -> void:
-	_throw_charge = 0.0
-
 func get_aim_direction() -> Vector2:
 	var directional_input: Vector2 = Vector2(
 		Input.get_axis("input_left", "input_right"),
@@ -204,4 +201,4 @@ func get_aim_direction() -> Vector2:
 		return Vector2.UP
 	elif directional_input.y > 0.0:
 		return Vector2.DOWN
-	else: return (Vector2(2.0 * body.scale.x, -1.0)).normalized()
+	else: return (Vector2(4.0 * body.scale.x, -1.0)).normalized()

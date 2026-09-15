@@ -10,5 +10,9 @@ func enter() -> void:
 
 func physics_process(_delta: float) -> String:
 	if not _crouch_finished: return ""
+	if state_parent.character_body_pick_up_manager_2d.is_body_picked_up(): return ""
 	return "Sneak"
 
+func input(event: InputEvent) -> String:
+	if event.is_action_released("input_down"): return "Stand"
+	return ""
