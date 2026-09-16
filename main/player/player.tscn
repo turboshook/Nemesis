@@ -32,7 +32,7 @@ size = Vector2(10, 22)
 
 [sub_resource type="Animation" id="Animation_ut1ja"]
 resource_name = "ChargeThrowForward"
-length = 0.19999999999999998
+length = 0.2
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -85,7 +85,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_bjhdf"]
 resource_name = "ChargeThrowUp"
-length = 0.19999999999999998
+length = 0.2
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1026,7 +1026,7 @@ tracks/5/keys = {
 
 [sub_resource type="Animation" id="Animation_r4h5b"]
 resource_name = "ThrowForward"
-length = 0.19999999999999998
+length = 0.2
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -1079,7 +1079,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_dibya"]
 resource_name = "ThrowUp"
-length = 0.19999999999999998
+length = 0.2
 step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
