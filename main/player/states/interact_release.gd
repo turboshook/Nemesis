@@ -16,6 +16,3 @@ func physics_process(delta: float) -> String:
 
 func exit() -> void:
 	pass
-
-
-

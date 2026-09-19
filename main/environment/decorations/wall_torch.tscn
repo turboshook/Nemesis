@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://dnwfe40fskstb"]
 
 [ext_resource type="Script" uid="uid://di6isxcg2rl0h" path="res://main/environment/decorations/wall_torch.gd" id="1_7pbok"]
-[ext_resource type="Texture2D" uid="uid://0xxj0u2aaykw" path="res://import/environment/props/wall_torch_base_texture.png" id="1_wyfjk"]
-[ext_resource type="Texture2D" uid="uid://c7goehckixrfo" path="res://import/environment/effects/fire_spritesheet.png" id="2_7pbok"]
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="3_7pbok"]
 [ext_resource type="Texture2D" uid="uid://c0q27sng3qdlo" path="res://import/environment/light/128x128 textures (41).png" id="4_7pbok"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pbok"]
+atlas = ExtResource("3_7pbok")
+region = Rect2(88, 80, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8it8"]
+atlas = ExtResource("3_7pbok")
+region = Rect2(88, 72, 32, 8)
 
 [sub_resource type="Animation" id="Animation_wyfjk"]
 resource_name = "Default"
@@ -44,12 +51,12 @@ _data = {
 script = ExtResource("1_7pbok")
 
 [node name="BaseTexture" type="Sprite2D" parent="." unique_id=2053800976]
-texture = ExtResource("1_wyfjk")
+texture = SubResource("AtlasTexture_7pbok")
 metadata/_edit_lock_ = true
 
 [node name="FireTexture" type="Sprite2D" parent="." unique_id=1914018526]
-texture = ExtResource("2_7pbok")
-offset = Vector2(0, -9)
+texture = SubResource("AtlasTexture_y8it8")
+offset = Vector2(0, -7)
 hframes = 4
 metadata/_edit_lock_ = true
 

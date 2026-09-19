@@ -4,3 +4,4 @@
 
 [node name="8x8WorldTileMap" type="TileMapLayer" unique_id=303956943]
 tile_set = ExtResource("1_epvar")
+metadata/_edit_lock_ = true

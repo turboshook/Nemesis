@@ -2,9 +2,23 @@
 
 [ext_resource type="Script" uid="uid://da4uedckhkwa5" path="res://main/environment/interactables/switch/hold_switch/hold_switch.gd" id="1_vkslr"]
 [ext_resource type="Script" uid="uid://dyu7r6bym27r8" path="res://main/components/interact/interactable_area_2d.gd" id="2_vkslr"]
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="3_55sv5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkslr"]
 size = Vector2(8, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55sv5"]
+atlas = ExtResource("3_55sv5")
+region = Rect2(16, 80, 48, 16)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hsbjm"]
+atlas = ExtResource("3_55sv5")
+region = Rect2(24, 80, 32, 16)
+filter_clip = true
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_55sv5"]
+light_mode = 1
 
 [node name="HoldSwitch" type="Node2D" unique_id=1183254928]
 script = ExtResource("1_vkslr")
@@ -24,9 +38,48 @@ position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_vkslr")
 metadata/_edit_lock_ = true
 
-[node name="TestSprite" type="Polygon2D" parent="." unique_id=236020398]
-position = Vector2(0, -8)
-rotation = 6.2831855
-color = Color(1, 0, 0, 1)
-polygon = PackedVector2Array(-3.0000005, -2.9999995, -2.9999995, 3.0000005, 3.0000005, 2.9999995, 2.9999995, -3.0000005)
+[node name="ChainSpriteLeft" type="Sprite2D" parent="." unique_id=2066469373]
+position = Vector2(-5, 4)
+texture = SubResource("AtlasTexture_55sv5")
+hframes = 6
+vframes = 2
+frame = 11
+metadata/_edit_lock_ = true
+
+[node name="ChainSpriteRight" type="Sprite2D" parent="." unique_id=482326853]
+position = Vector2(10, 4)
+texture = SubResource("AtlasTexture_55sv5")
+hframes = 6
+vframes = 2
+frame = 11
+metadata/_edit_lock_ = true
+
+[node name="WheelExteriorSprite" type="Sprite2D" parent="." unique_id=644209237]
+texture = SubResource("AtlasTexture_hsbjm")
+hframes = 2
+metadata/_edit_lock_ = true
+
+[node name="WheelInteriorSprite" type="Sprite2D" parent="." unique_id=1936828235]
+z_index = -1
+texture = SubResource("AtlasTexture_hsbjm")
+hframes = 2
+frame = 1
+metadata/_edit_lock_ = true
+
+[node name="HandleSprite" type="Sprite2D" parent="WheelInteriorSprite" unique_id=21359930]
+z_index = 1
+position = Vector2(-4, -4)
+texture = SubResource("AtlasTexture_55sv5")
+hframes = 6
+vframes = 2
+metadata/_edit_lock_ = true
+
+[node name="HighlightSprite" type="Sprite2D" parent="WheelInteriorSprite" unique_id=1216158979]
+modulate = Color(0.8627451, 0.44313726, 0.078431375, 1)
+z_index = 1
+material = SubResource("CanvasItemMaterial_55sv5")
+texture = SubResource("AtlasTexture_55sv5")
+hframes = 6
+vframes = 2
+frame = 5
 metadata/_edit_lock_ = true

@@ -2,16 +2,25 @@
 
 [ext_resource type="Script" uid="uid://o0dtvubixsng" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.gd" id="1_qgdwj"]
 [ext_resource type="Script" uid="uid://dyu7r6bym27r8" path="res://main/components/interact/interactable_area_2d.gd" id="2_x4ffd"]
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="3_x4ffd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b87tm"]
 size = Vector2(8, 8)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgdwj"]
+atlas = ExtResource("3_x4ffd")
+region = Rect2(0, 80, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_55sv5"]
+atlas = ExtResource("3_x4ffd")
+region = Rect2(0, 88, 16, 8)
+filter_clip = true
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s4xge"]
+light_mode = 1
+
 [node name="ToggleSwitch" type="Node2D" unique_id=873700791]
 script = ExtResource("1_qgdwj")
-
-[node name="TestSprite" type="Polygon2D" parent="." unique_id=55803537]
-color = Color(1, 0, 0, 1)
-polygon = PackedVector2Array(0, 0, 0, -8, 8, -8, 8, 0)
 
 [node name="InteractableArea2D" type="Area2D" parent="." unique_id=2060487181]
 collision_layer = 536870912
@@ -22,3 +31,28 @@ metadata/_custom_type_script = "uid://dyu7r6bym27r8"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableArea2D" unique_id=914809701]
 position = Vector2(4, -4)
 shape = SubResource("RectangleShape2D_b87tm")
+
+[node name="HandleSprite" type="Sprite2D" parent="." unique_id=620586571]
+position = Vector2(4, 0)
+rotation = -0.7853982
+texture = SubResource("AtlasTexture_qgdwj")
+offset = Vector2(0, -8)
+hframes = 3
+vframes = 2
+frame = 1
+metadata/_edit_lock_ = true
+
+[node name="BaseSprite" type="Sprite2D" parent="." unique_id=1065117959]
+texture = SubResource("AtlasTexture_55sv5")
+offset = Vector2(4, -4)
+metadata/_edit_lock_ = true
+
+[node name="HighlightSprite" type="Sprite2D" parent="." unique_id=2047996501]
+modulate = Color(0.8627451, 0.44313726, 0.078431375, 1)
+material = SubResource("CanvasItemMaterial_s4xge")
+texture = SubResource("AtlasTexture_qgdwj")
+offset = Vector2(4, -4)
+hframes = 3
+vframes = 2
+frame = 5
+metadata/_edit_lock_ = true

@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://b04sy0fw34nn5"]
 
 [ext_resource type="Script" uid="uid://bxqfjjql7ouj" path="res://main/environment/gate/gate.gd" id="1_ggmvg"]
-[ext_resource type="Texture2D" uid="uid://g7qcoc6ekr6s" path="res://import/prototype/test_ik_limb_texture.png" id="2_ggmvg"]
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="2_ggmvg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
 size = Vector2(8, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjxik"]
+atlas = ExtResource("2_ggmvg")
+region = Rect2(72, 72, 8, 32)
 
 [node name="Gate" type="Node2D" unique_id=1805668096]
 script = ExtResource("1_ggmvg")
@@ -24,6 +28,5 @@ polygon = PackedVector2Array(0, 0, 0, -32, 8, -32, 8, 0)
 metadata/_edit_lock_ = true
 
 [node name="GateSprite" type="Sprite2D" parent="GateMask" unique_id=1148661673]
-rotation = -1.5707964
-texture = ExtResource("2_ggmvg")
-offset = Vector2(16, 4)
+texture = SubResource("AtlasTexture_cjxik")
+offset = Vector2(4, -16)

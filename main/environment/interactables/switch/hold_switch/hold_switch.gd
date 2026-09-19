@@ -5,7 +5,8 @@ class_name HoldSwitch
 @export_range(0.0, 10.0, 0.05) var _energy_decay_time: float = 0.0
 
 @onready var interactable_area: InteractableArea2D = $InteractableArea2D
-@onready var test_sprite: Polygon2D = $TestSprite
+@onready var wheel_interior_sprite: Sprite2D = $WheelInteriorSprite
+@onready var highlight_sprite: Sprite2D = $WheelInteriorSprite/HighlightSprite
 
 var _current_energy: float = 0.0
 
@@ -23,17 +24,14 @@ func update_energy(amount: float) -> void:
 	_current_energy = clamp(_current_energy + amount, 0.0, 1.0)
 	
 	if prev_energy == _current_energy: return
-	
-	# test visuals
-	test_sprite.scale = clamp(
-		test_sprite.scale + Vector2(amount, amount), Vector2.ONE, Vector2(2.0, 2.0)
-	)
+	var rotation_increment: float = (_current_energy - prev_energy) * 4.0
+	wheel_interior_sprite.rotation += rotation_increment
 	
 	if _current_energy == 1.0:
-		test_sprite.color = Color.GREEN
+		highlight_sprite.modulate = ON_COLOR
 		switched_on.emit()
 	elif _current_energy == 0.0:
-		test_sprite.color = Color.RED
+		highlight_sprite.modulate = OFF_COLOR
 		switched_off.emit()
 
 func get_current_energy() -> float:

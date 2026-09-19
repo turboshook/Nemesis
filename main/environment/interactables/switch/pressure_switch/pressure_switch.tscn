@@ -1,9 +1,17 @@
 [gd_scene format=3 uid="uid://c3uyde5vonw7s"]
 
 [ext_resource type="Script" uid="uid://b74itf0i7t3f4" path="res://main/environment/interactables/switch/pressure_switch/pressure_switch.gd" id="1_lg6yq"]
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="2_ghun4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khktk"]
 size = Vector2(12, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsk37"]
+atlas = ExtResource("2_ghun4")
+region = Rect2(0, 96, 32, 8)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ghun4"]
+light_mode = 1
 
 [node name="PressureSwitch" type="Node2D" unique_id=1638829770]
 script = ExtResource("1_lg6yq")
@@ -17,7 +25,22 @@ position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_khktk")
 metadata/_edit_lock_ = true
 
-[node name="TestSprite" type="Polygon2D" parent="." unique_id=1420293568]
-color = Color(1, 0, 0, 1)
-polygon = PackedVector2Array(-6, 0, -6, -2, 6, -2, 6, 0)
+[node name="ButtonRect" type="Polygon2D" parent="." unique_id=1128978525]
+color = Color(0.68235296, 0.7764706, 0.7372549, 1)
+polygon = PackedVector2Array(-6, 0, -6, -3, 6, -3, 6, 0)
+metadata/_edit_lock_ = true
+
+[node name="BaseSprite" type="Sprite2D" parent="." unique_id=1732512490]
+texture = SubResource("AtlasTexture_qsk37")
+offset = Vector2(0, -4)
+hframes = 2
+metadata/_edit_lock_ = true
+
+[node name="HighlightSprite" type="Sprite2D" parent="." unique_id=1414984231]
+modulate = Color(0.8627451, 0.44313726, 0.078431375, 1)
+material = SubResource("CanvasItemMaterial_ghun4")
+texture = SubResource("AtlasTexture_qsk37")
+offset = Vector2(0, -4)
+hframes = 2
+frame = 1
 metadata/_edit_lock_ = true

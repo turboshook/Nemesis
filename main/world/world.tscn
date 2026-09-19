@@ -25,7 +25,7 @@ metadata/_custom_type_script = "uid://cl7cd73bbbynn"
 _player_reference = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=160720079 node_paths=PackedStringArray("world_camera") instance=ExtResource("2_76wn5")]
-position = Vector2(216, 160)
+position = Vector2(56, 128)
 world_camera = NodePath("../WorldCamera")
 
 [node name="WorldCamera" type="Camera2D" parent="." unique_id=1406264120]

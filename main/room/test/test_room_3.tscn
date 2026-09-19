@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_bcgf3"]
 [ext_resource type="Script" uid="uid://bkqgx3kcyhx8k" path="res://main/world/room_manager/utils/world_handler_data.gd" id="2_6if5k"]
-[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/environment/screen_guide_background_tile.png" id="2_6lepl"]
-[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/environment/screen_guide.png" id="3_p4eac"]
+[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_6lepl"]
+[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_p4eac"]
 [ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="4_6lepl"]
 [ext_resource type="PackedScene" uid="uid://b04sy0fw34nn5" path="res://main/environment/gate/gate.tscn" id="5_p4eac"]
 [ext_resource type="PackedScene" uid="uid://400xc4mc0cwp" path="res://main/environment/interactables/switch/hold_switch/hold_switch.tscn" id="6_76kxn"]
@@ -58,7 +58,7 @@ position = Vector2(48, 144)
 _switch = NodePath("../HoldSwitch")
 
 [node name="HoldSwitch" parent="Environment" unique_id=1183254928 instance=ExtResource("6_76kxn")]
-position = Vector2(208, 64)
+position = Vector2(208, 56)
 _energy_decay_time = 5.0
 
 [node name="Ladder" parent="Environment" unique_id=275022745 instance=ExtResource("7_8xbi8")]
@@ -89,16 +89,25 @@ position = Vector2(240, 136)
 position = Vector2(16, 144)
 
 [node name="Platform2" parent="Environment" unique_id=125015902 instance=ExtResource("8_rtq51")]
+position = Vector2(24, 144)
+
+[node name="Platform3" parent="Environment" unique_id=2064667238 instance=ExtResource("8_rtq51")]
 position = Vector2(32, 144)
+
+[node name="Platform4" parent="Environment" unique_id=1671393504 instance=ExtResource("8_rtq51")]
+position = Vector2(40, 144)
 
 [node name="WallTorch" parent="Environment" unique_id=709042941 instance=ExtResource("10_y8it8")]
 position = Vector2(56, 56)
+metadata/_edit_lock_ = true
 
 [node name="WallTorch2" parent="Environment" unique_id=491526897 instance=ExtResource("10_y8it8")]
 position = Vector2(32, 128)
+metadata/_edit_lock_ = true
 
 [node name="WallTorch3" parent="Environment" unique_id=465155006 instance=ExtResource("10_y8it8")]
 position = Vector2(208, 40)
+metadata/_edit_lock_ = true
 
 [node name="Entities" type="Node2D" parent="." unique_id=1676057355]
 metadata/_edit_lock_ = true

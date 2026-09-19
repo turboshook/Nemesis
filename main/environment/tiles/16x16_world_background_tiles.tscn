@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://om8u2rnfvy3v"]
+
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="1_5obpl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qmrxo"]
+texture = ExtResource("1_5obpl")
+16:0/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+17:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_3t5bj"]
+sources/0 = SubResource("TileSetAtlasSource_qmrxo")
+
+[node name="16x16WorldBackgroundTiles" type="TileMapLayer" unique_id=1138625770]
+z_index = -1
+tile_set = SubResource("TileSet_3t5bj")
+metadata/_edit_lock_ = true

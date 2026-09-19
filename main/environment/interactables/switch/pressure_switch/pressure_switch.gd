@@ -2,7 +2,9 @@ extends InteractableSwitch
 class_name PressureSwitch
 
 @onready var collision_detection: Area2D = $CollisionDetection
-@onready var test_sprite: Polygon2D = $TestSprite
+@onready var button_rect: Polygon2D = $ButtonRect
+@onready var base_sprite: Sprite2D = $BaseSprite
+@onready var highlight_sprite: Sprite2D = $HighlightSprite
 
 
 func _ready() -> void:
@@ -14,14 +16,16 @@ func _ready() -> void:
 func _on_collision_detection_body_entered(_body: Node2D) -> void:
 	if collision_detection.get_overlapping_bodies().size() > 1: return
 	elif collision_detection.get_overlapping_areas().size() > 0: return
-	test_sprite.color = Color.GREEN
+	highlight_sprite.modulate = ON_COLOR
+	button_rect.visible = false
 	switched_on.emit()
 	SignalBus.vibration_created.emit(global_position, 1)
 
 func _on_collision_detection_body_exited(_body: Node2D) -> void:
 	if collision_detection.get_overlapping_bodies().size() > 0: return
 	elif collision_detection.get_overlapping_areas().size() > 0: return
-	test_sprite.color = Color.RED
+	highlight_sprite.modulate = OFF_COLOR
+	button_rect.visible = true
 	switched_off.emit()
 	SignalBus.vibration_created.emit(global_position, 1)
 
@@ -29,13 +33,15 @@ func _on_collision_detection_area_entered(area: Area2D) -> void:
 	if not area.monitorable: return # have to do this when reparenting pick up objects, no clue why
 	if collision_detection.get_overlapping_areas().size() > 1: return
 	if collision_detection.get_overlapping_bodies().size() > 0: return
-	test_sprite.color = Color.GREEN
+	highlight_sprite.modulate = ON_COLOR
+	button_rect.visible = false
 	switched_on.emit()
 	SignalBus.vibration_created.emit(global_position, 1)
 
 func _on_collision_detection_area_exited(_area: Area2D) -> void:
 	if collision_detection.get_overlapping_areas().size() > 0: return
 	elif collision_detection.get_overlapping_bodies().size() > 0: return
-	test_sprite.color = Color.RED
+	highlight_sprite.modulate = OFF_COLOR
+	button_rect.visible = true
 	switched_off.emit()
 	SignalBus.vibration_created.emit(global_position, 1)
