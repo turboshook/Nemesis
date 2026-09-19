@@ -39,5 +39,3 @@ func _on_collision_detection_area_exited(_area: Area2D) -> void:
 	test_sprite.color = Color.RED
 	switched_off.emit()
 	SignalBus.vibration_created.emit(global_position, 1)
-
-

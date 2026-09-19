@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://di6isxcg2rl0h" path="res://main/environment/decorations/wall_torch.gd" id="1_7pbok"]
 [ext_resource type="Texture2D" uid="uid://0xxj0u2aaykw" path="res://import/environment/props/wall_torch_base_texture.png" id="1_wyfjk"]
 [ext_resource type="Texture2D" uid="uid://c7goehckixrfo" path="res://import/environment/effects/fire_spritesheet.png" id="2_7pbok"]
-[ext_resource type="Texture2D" uid="uid://ckx82akkmouqi" path="res://import/environment/light/128x128_test_light_texture.png" id="4_7pbok"]
+[ext_resource type="Texture2D" uid="uid://c0q27sng3qdlo" path="res://import/environment/light/128x128 textures (41).png" id="4_7pbok"]
 
 [sub_resource type="Animation" id="Animation_wyfjk"]
 resource_name = "Default"
