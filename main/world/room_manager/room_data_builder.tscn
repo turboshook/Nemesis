@@ -17,6 +17,14 @@
 [ext_resource type="PackedScene" uid="uid://b7p6yx22x6fxt" path="res://main/room/test/test_room_7.tscn" id="10_mgtj4"]
 [ext_resource type="PackedScene" uid="uid://c7wpriypwbss" path="res://main/room/test/test_room_8.tscn" id="11_uhgg2"]
 [ext_resource type="PackedScene" uid="uid://c8kc6tgvpyph" path="res://main/room/test/test_room_9.tscn" id="12_7cvnd"]
+[ext_resource type="PackedScene" uid="uid://bepnp688d42ra" path="res://main/room/entrance_hall.tscn" id="18_setit"]
+[ext_resource type="PackedScene" uid="uid://cwckehe48bf0w" path="res://main/room/gate_puzzle.tscn" id="19_kdh6o"]
+[ext_resource type="PackedScene" uid="uid://dtmrllc2hfeml" path="res://main/room/crossroads0.tscn" id="20_y15ov"]
+[ext_resource type="PackedScene" uid="uid://bvgji06jwr86x" path="res://main/room/idol_chamber.tscn" id="21_yl4pk"]
+[ext_resource type="PackedScene" uid="uid://c3jn1p8f1ksm7" path="res://main/room/idol_chamber_entrance.tscn" id="22_qdrv8"]
+[ext_resource type="PackedScene" uid="uid://k857ce40ajbt" path="res://main/room/escape_info_room.tscn" id="23_yl4pk"]
+[ext_resource type="PackedScene" uid="uid://db1dpnbbn3om5" path="res://main/room/monster_zone_0_0.tscn" id="24_qdrv8"]
+[ext_resource type="PackedScene" uid="uid://dpjldeffg2nqh" path="res://main/room/altar_room.tscn" id="25_qdrv8"]
 
 [node name="RoomDataBuilder" type="Node" unique_id=331587680]
 script = ExtResource("1_34pbr")
@@ -69,3 +77,27 @@ position = Vector2(1600, 552)
 
 [node name="TestRoom9" parent="." unique_id=250754106 instance=ExtResource("12_7cvnd")]
 position = Vector2(1600, 368)
+
+[node name="EntranceHall" parent="." unique_id=1201887792 instance=ExtResource("18_setit")]
+position = Vector2(2240, 2576)
+
+[node name="GatePuzzle" parent="." unique_id=1230185345 instance=ExtResource("19_kdh6o")]
+position = Vector2(2560, 2576)
+
+[node name="Crossroads0" parent="." unique_id=449177045 instance=ExtResource("20_y15ov")]
+position = Vector2(2880, 2576)
+
+[node name="IdolChamber" parent="." unique_id=201407166 instance=ExtResource("21_yl4pk")]
+position = Vector2(3520, 2576)
+
+[node name="IdolChamberEntrance" parent="." unique_id=701957054 instance=ExtResource("22_qdrv8")]
+position = Vector2(3200, 2576)
+
+[node name="AltarRoom" parent="." unique_id=1021141334 instance=ExtResource("25_qdrv8")]
+position = Vector2(3840, 2576)
+
+[node name="EscapeInfoRoom" parent="." unique_id=1692200448 instance=ExtResource("23_yl4pk")]
+position = Vector2(2880, 2392)
+
+[node name="MonsterZone00" parent="." unique_id=450697039 instance=ExtResource("24_qdrv8")]
+position = Vector2(3200, 2392)

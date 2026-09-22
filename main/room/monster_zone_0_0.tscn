@@ -1,0 +1,48 @@
+[gd_scene format=4 uid="uid://db1dpnbbn3om5"]
+
+[ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_87eg2"]
+[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_maind"]
+[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_budqr"]
+[ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="4_maind"]
+
+[node name="MonsterZone00" type="Node2D" unique_id=450697039]
+script = ExtResource("1_87eg2")
+metadata/_custom_type_script = "uid://cysy4s858ldmw"
+
+[node name="RoomGuide" type="Control" parent="." unique_id=328161099]
+z_index = -1
+custom_minimum_size = Vector2(320, 184)
+layout_mode = 3
+anchors_preset = 0
+metadata/_edit_lock_ = true
+
+[node name="BackgroundGrid" type="TextureRect" parent="RoomGuide" unique_id=706576933]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_maind")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="ScreenGrid" type="TextureRect" parent="RoomGuide" unique_id=1320682252]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("3_budqr")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Utils" type="Node2D" parent="." unique_id=839078176]
+metadata/_edit_lock_ = true
+
+[node name="Environment" type="Node2D" parent="." unique_id=949691432]
+metadata/_edit_lock_ = true
+
+[node name="TestWallTileMap" parent="Environment" unique_id=1891051260 instance=ExtResource("4_maind")]
+tile_map_data = PackedByteArray("AAAAABUAAAAAAAEAAAAAABQAAAAAAAEAAAAAABMAAAAAAAEAAAAAAAsAAAAAAAEAAAAAAAoAAAAAAAEAAAAAAAkAAAAAAAEAAAAAAAgAAAAAAAAAAAAAAAMAAAAAAAIAAAAAAAIAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAAAAAAAAAAAAAABABYAAAACAAIAAAAAABYAAAAAAAIAAAABAAAAAAACAAAAAAABABUAAAACAAEAAAABABMAAAABAAEAAAABAAsAAAACAAEAAAABAAoAAAAFAAEAAAABAAkAAAABAAEAAAABAAgAAAABAAAAAAABAAMAAAACAAIAAAABAAIAAAACAAEAAAABAAEAAAACAAEAAAABABQAAAAFAAEAAAAAAAwAAAAAAAEAAAAAAA0AAAAAAAIAAAABAA0AAAACAAIAAAABAAwAAAACAAEAAAAAABIAAAAAAAAAAAABABIAAAABAAAAAAACABIAAAABAAAAAAADABIAAAABAAAAAAAEABIAAAABAAAAAAAFABIAAAACAAAAAAAFABMAAAACAAIAAAAEABMAAAABAAIAAAADABMAAAABAAIAAAACABMAAAAFAAEAAAACABQAAAACAAIAAAALAAsAAAAAAAIAAAALAAoAAAAAAAAAAAACAAgAAAABAAAAAAACAAkAAAAFAAEAAAADAAkAAAABAAIAAAADAAgAAAABAAAAAAACAAoAAAACAAIAAAAEAAkAAAABAAIAAAAEAAgAAAABAAAAAAAFAAkAAAACAAIAAAAFAAgAAAACAAAAAAAMAAoAAAABAAAAAAAMAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAACAAIAAAAPAAoAAAACAAAAAAAOAAoAAAABAAAAAAANAAoAAAABAAAAAAANABEAAAABAAAAAAAOABEAAAABAAAAAAAPABEAAAABAAAAAAAQABEAAAABAAAAAAANABIAAAABAAIAAAAOABIAAAABAAIAAAAPABIAAAABAAIAAAAQABIAAAABAAIAAAARABIAAAABAAIAAAASABIAAAABAAIAAAATABIAAAABAAIAAAAUABIAAAACAAIAAAAUABEAAAACAAAAAAATABEAAAABAAAAAAASABEAAAABAAAAAAARABEAAAABAAAAAAAMABEAAAAAAAAAAAAMABIAAAAAAAIAAAA=")
+
+[node name="Entities" type="Node2D" parent="." unique_id=2009150431]
+metadata/_edit_lock_ = true
+
+[node name="InstanceContainer" type="Node2D" parent="." unique_id=1348621348]
+metadata/_edit_lock_ = true

@@ -27,6 +27,6 @@ func _consume() -> void:
 	await get_tree().create_timer(0.5).timeout
 	state_parent.z_index = 1
 	create_tween().tween_property(
-		state_parent, "global_position", state_parent.global_position + Vector2(0.0, 24.0), 2.0
+		state_parent, "global_position", state_parent.global_position + Vector2(0.0, 24.0), 1.5
 	)
 

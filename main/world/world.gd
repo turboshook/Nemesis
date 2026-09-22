@@ -45,6 +45,10 @@ func _ready() -> void:
 		# SIGNALS #
 	room_manager.current_room_changed.connect(_on_current_room_changed)
 	SignalBus.player_reached_checkpoint.connect(_on_player_reached_checkpoint)
+	
+	DevUtils.init_command("darkness", _dev_utils_darkness, [DevUtils.ArgTypes.INT])
+	DevUtils.init_command("rooms", _dev_utils_get_room_keys)
+	DevUtils.init_command("goto", _dev_utils_goto, [DevUtils.ArgTypes.STRING])
 
 func _on_current_room_changed(new_room: Room) -> void:
 	var room_pixel_rect: Rect2i = new_room.get_visible_pixel_rect() 
@@ -76,4 +80,51 @@ func _on_player_died() -> void:
 	player.body.scale.x = _player_respawn_data.body_scale_x
 	player.reset_physics_interpolation()
 	player.set_dead(false)
+	await get_tree().create_timer(1.0).timeout
 	screen_transition_manager.screen_fade_in(0.5)
+
+func _dev_utils_darkness(level: int) -> void:
+	level = clamp(level, 0, WORLD_DARKNESS_VALUES.size() - 1)
+	world_darkness.color = WORLD_DARKNESS_VALUES[level]
+
+func _dev_utils_get_room_keys() -> String:
+	var return_string: String = ""
+	for key: String in room_manager.get_room_data().rooms.keys():
+		return_string += str("\n", key)
+	return return_string
+
+func _dev_utils_goto(target_room_key: String) -> String:
+	if room_manager.get_current_room().name == target_room_key:
+		return str(target_room_key, " is current room.")
+	var room_data: Dictionary = room_manager.get_room_data()
+	if not room_data.rooms.has(target_room_key): 
+		return str("Invalid room key ", target_room_key)
+	var new_room: Room = room_manager.get_node_or_null(target_room_key)
+	if not new_room: 
+		new_room = room_manager.instantiate_room(target_room_key)
+	var go_to_global_position: Vector2 = Vector2.ZERO
+	var return_string: String = str("Going to ", target_room_key)
+	var go_to_marker: Marker2D = new_room.utils.get_node_or_null("GoToMarker")
+	if not go_to_marker:
+		var room_rect: Rect2 = new_room.get_visible_pixel_rect()
+		go_to_global_position = Vector2(
+			room_rect.position.x + (room_rect.size.x / 2.0),
+			room_rect.position.y + (room_rect.size.y / 2.0)
+		)
+		return_string += str("\nNo GoToMarker found under ", target_room_key, " Utils node, moving Player to room geometric center.")
+	else: go_to_global_position = go_to_marker.global_position
+	player.global_position = go_to_global_position
+	player.reset_physics_interpolation()
+	return return_string
+
+
+
+
+
+
+
+
+
+
+
+

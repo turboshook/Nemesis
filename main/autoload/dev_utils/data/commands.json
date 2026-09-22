@@ -42,6 +42,19 @@
 			"explain_text": "Closes the game directly through the SceneTree by calling get_tree().quit(). Not recommended for use with debug exports."
 		}
 	},
+	"World": {
+		"darkness": {
+			"arg_count": 1,
+			"explain_text": "Accepts one int argument between 0 and 3 and changes the WorldDarkness CanvasModulate to the selected value. 0 is full bright and 3 is full dark."
+		},
+		"rooms": {
+			"explain_text": "Returns a list of valid room keys."
+		},
+		"goto": {
+			"arg_count": 1,
+			"explain_text": "Takes one string argument corresponding to a valid Room scene's room key. The Player is then teleported to that room and all typical adjacent room updates are handled. If there is no Marker2D scene named 'GoToMarker' under the target Room's Utils child node, then the Player will be teleported to the geometric center of the room." 
+		}
+	},
 	"Player": {
 		"kill": {
 			"explain_text": "Forces the player into the Dead state."

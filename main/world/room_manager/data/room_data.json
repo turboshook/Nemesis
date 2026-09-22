@@ -99,6 +99,78 @@
 				"TestRoom7",
 				"TestRoom8"
 			]
+		},
+		"EntranceHall": {
+			"scene_file_path": "res://main/room/entrance_hall.tscn",
+			"global_position": "Vector2(2240, 2576)",
+			"rect": "Rect2i(7, 14, 1, 1)",
+			"adjacent_rooms": [
+				"GatePuzzle"
+			]
+		},
+		"GatePuzzle": {
+			"scene_file_path": "res://main/room/gate_puzzle.tscn",
+			"global_position": "Vector2(2560, 2576)",
+			"rect": "Rect2i(8, 14, 1, 1)",
+			"adjacent_rooms": [
+				"Crossroads0",
+				"EntranceHall"
+			]
+		},
+		"Crossroads0": {
+			"scene_file_path": "res://main/room/crossroads0.tscn",
+			"global_position": "Vector2(2880, 2576)",
+			"rect": "Rect2i(9, 14, 1, 1)",
+			"adjacent_rooms": [
+				"IdolChamberEntrance",
+				"GatePuzzle",
+				"EscapeInfoRoom"
+			]
+		},
+		"IdolChamber": {
+			"scene_file_path": "res://main/room/idol_chamber.tscn",
+			"global_position": "Vector2(3520, 2576)",
+			"rect": "Rect2i(11, 14, 1, 1)",
+			"adjacent_rooms": [
+				"AltarRoom",
+				"IdolChamberEntrance"
+			]
+		},
+		"IdolChamberEntrance": {
+			"scene_file_path": "res://main/room/idol_chamber_entrance.tscn",
+			"global_position": "Vector2(3200, 2576)",
+			"rect": "Rect2i(10, 14, 1, 1)",
+			"adjacent_rooms": [
+				"IdolChamber",
+				"Crossroads0",
+				"MonsterZone00"
+			]
+		},
+		"AltarRoom": {
+			"scene_file_path": "res://main/room/altar_room.tscn",
+			"global_position": "Vector2(3840, 2576)",
+			"rect": "Rect2i(12, 14, 1, 1)",
+			"adjacent_rooms": [
+				"IdolChamber"
+			]
+		},
+		"EscapeInfoRoom": {
+			"scene_file_path": "res://main/room/escape_info_room.tscn",
+			"global_position": "Vector2(2880, 2392)",
+			"rect": "Rect2i(9, 13, 1, 1)",
+			"adjacent_rooms": [
+				"MonsterZone00",
+				"Crossroads0"
+			]
+		},
+		"MonsterZone00": {
+			"scene_file_path": "res://main/room/monster_zone_0_0.tscn",
+			"global_position": "Vector2(3200, 2392)",
+			"rect": "Rect2i(10, 13, 1, 1)",
+			"adjacent_rooms": [
+				"EscapeInfoRoom",
+				"IdolChamberEntrance"
+			]
 		}
 	}
 }

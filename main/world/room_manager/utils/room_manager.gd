@@ -65,7 +65,7 @@ func free_all_rooms() -> void:
 	for room: Room in get_children(): room.queue_free()
 
 func _on_player_entered_room(new_room: Room) -> void:
-	# sync with physics thread here to avoid downstream deferred calls
+	# sync with physics thread here to avoid cascading deferred calls downstream
 	await get_tree().physics_frame 
 	# new_room is current_room when RoomManager is first activated
 	# _current_room is invalid when all rooms have been freed, likely to 
@@ -89,6 +89,11 @@ func _add_adjacent_rooms() -> void:
 		if room_exists: continue
 		instantiate_room(adjacent_room_key)
 
+# NOTE: This return value only exists to facilitate the DevUtils 'goto' command
+# REASON: presently can only add rooms via this function or Player detection, but
+# _current_room is only updated via player collision. A higher-order object (like
+# World) cannot immediately access _current_room after instantiating one. Maybe
+# this is okay? idk
 func instantiate_room(room_key: String) -> Room:
 	if not _room_data.rooms.keys().has(room_key):
 		printerr("RoomManager @ _instantiate_room(): Provided room key does not correspond to a key in room data.")
