@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://8k08ntfjlr"]
+
+[ext_resource type="Script" uid="uid://bnqyim76f3k24" path="res://main/world/utils/player_check_point.gd" id="1_blrmv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3qv6"]
+size = Vector2(32, 32)
+
+[node name="PlayerCheckPoint" type="Area2D" unique_id=328420185]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_blrmv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=362680097]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_i3qv6")
+metadata/_edit_lock_ = true

@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://7wxmd8cqfba5"]
 
-[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/environment/screen_guide.png" id="1_1hku8"]
+[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="1_1hku8"]
 [ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_gqsuj"]
-[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/environment/screen_guide_background_tile.png" id="2_en16b"]
+[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_en16b"]
 [ext_resource type="Script" uid="uid://bkqgx3kcyhx8k" path="res://main/world/room_manager/utils/world_handler_data.gd" id="2_gjfc8"]
 [ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="3_en16b"]
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="6_4ns48"]

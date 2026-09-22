@@ -11,6 +11,7 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 		"position": Vector2(0.0, -6.0)
 	}
 }
+const LIGHT_FLICKER_PERIOD: float = 3.0
 
 @export var world_camera: WorldCamera
 
@@ -53,10 +54,13 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 var horizontal_input: float = 0.0
 var throw_charge_time: float = 0.0
 var _light_flicker_time: float = 0.0
-const LIGHT_FLICKER_PERIOD: float = 3.0
+var _dead: bool = false
 
 var current_climb_surface: Area2D
 var current_interactable: InteractableArea2D
+
+@warning_ignore("unused_signal")
+signal died # this is emitted in FSMState Died enter()
 
 func _ready() -> void:
 	
@@ -66,6 +70,8 @@ func _ready() -> void:
 	climb_surface_detection.area_exited.connect(_on_climb_surface_detection_area_exited)
 	interactable_area_detection.area_entered.connect(_on_interactable_area_entered)
 	interactable_area_detection.area_exited.connect(_on_interactable_area_exited)
+	
+	DevUtils.init_command("kill", set_dead.bind(true))
 	
 	DevUtils.init_metric("player_state", func(): return finite_state_machine.current_state.name)
 	DevUtils.init_metric("player_velocity", func(): return velocity)
@@ -146,7 +152,11 @@ func disable_ledge_detection(disable_time: float) -> void:
 	front_ledge_ray_cast.enabled = true
 
 func attempt_ignore_platforms() -> void:
+	print()
+	print(platform_ray_cast_left.get_collider())
+	print(platform_ray_cast_right.get_collider())
 	if not platform_ray_cast_left.is_colliding() and not platform_ray_cast_right.is_colliding():
+		print("cond1")
 		return
 	var platforms: Array[StaticBody2D] = []
 	for raycast: RayCast2D in [platform_ray_cast_left, platform_ray_cast_right]:
@@ -155,9 +165,11 @@ func attempt_ignore_platforms() -> void:
 		if not collider is StaticBody2D: continue
 		if not collider.has_meta("platform"): continue
 		platforms.append(collider)
+		print("adding exception with ", collider)
 		add_collision_exception_with(collider)
+	print(platforms)
 	if platforms.size() == 0: return
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.25).timeout
 	for platform: StaticBody2D in platforms:
 		remove_collision_exception_with(platform)
 
@@ -202,3 +214,11 @@ func get_aim_direction() -> Vector2:
 	elif directional_input.y > 0.0:
 		return Vector2.DOWN
 	else: return (Vector2(4.0 * body.scale.x, -1.0)).normalized()
+
+func set_dead(set_value: bool) -> void:
+	_dead = set_value
+	if _dead: finite_state_machine.change_state("Dead")
+	else: finite_state_machine.change_state("Idle")
+
+func is_dead() -> bool: 
+	return _dead

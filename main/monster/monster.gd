@@ -20,6 +20,9 @@ const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 	# BODY #
 @onready var eye_sprite: Sprite2D = $Body/EyeSprite
 @onready var eye_light: PointLight2D = $Body/EyeLight
+@onready var grab_light_pivot: Node2D = $Body/GrabLightPivot
+@onready var grab_light: PointLight2D = $Body/GrabLightPivot/GrabLight
+@onready var grab_ray_cast: RayCast2D = $Body/GrabLightPivot/GrabRayCast
 
 	# IK Utils #
 @onready var ik_targets: Array[Node] = $IKTargets.get_children()
@@ -37,6 +40,7 @@ const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 
 var _navigation_test_refresh_buffer: float = 0.0
 var _ik_data: Dictionary = {}
+var _previous_global_position: Vector2 = Vector2.ZERO
 var _paused: bool = false
 
 	# State Variables #
@@ -82,7 +86,8 @@ func _ready() -> void:
 	SignalBus.vibration_created.connect(_on_vibration_detected)
 
 func _process(delta: float) -> void:
-	_update_ik_targets(delta)
+	_update_ik_targets()
+	_previous_global_position = global_position
 	
 	_animate_buffer_time += delta
 	if _animate_buffer_time >= _target_animate_buffer_time:
@@ -98,8 +103,7 @@ func _process(delta: float) -> void:
 	
 	state_name_label.text = finite_state_machine.current_state.name
 
-@warning_ignore("unused_parameter")
-func _update_ik_targets(delta: float) -> void:
+func _update_ik_targets() -> void:
 	for i: int in _ik_data.keys():
 		var ik_instance: Dictionary = _ik_data[i]
 		var global_boundary_rect: Rect2 = Rect2(
@@ -107,7 +111,7 @@ func _update_ik_targets(delta: float) -> void:
 			ik_instance.bounding_box.shape.size
 		)
 		if not global_boundary_rect.has_point(ik_instance.marker.global_position): 
-			var back_direction: Vector2 = -global_position.direction_to(global_position + velocity)
+			var back_direction: Vector2 = global_position.direction_to(_previous_global_position)
 			var step_target: Vector2 = global_boundary_rect.get_center() - ((global_boundary_rect.size / 2.0) * back_direction)
 			create_tween().tween_property(ik_instance.marker, "global_position", step_target, ik_instance.tween_time)
 
@@ -115,6 +119,9 @@ func _physics_process(delta: float) -> void:
 	finite_state_machine.physics_process(delta)
 	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME: return
 	_navigation_test_refresh_buffer = min(_navigation_test_refresh_buffer + delta, NAVIGATION_TEST_REFRESH_TIME)
+
+func can_see_player() -> bool:
+	return chase_player_detector.can_see_player() and not player_reference.is_dead()
 
 func set_paused(set_value: bool) -> void:
 	_paused = set_value

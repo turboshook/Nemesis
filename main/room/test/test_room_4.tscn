@@ -74,26 +74,14 @@ position = Vector2(224, 96)
 [node name="Platform" parent="Environment" unique_id=953757525 instance=ExtResource("8_fxbgm")]
 position = Vector2(176, 96)
 
-[node name="Platform2" parent="Environment" unique_id=955261724 instance=ExtResource("8_fxbgm")]
-position = Vector2(184, 96)
-
 [node name="Platform5" parent="Environment" unique_id=1701868057 instance=ExtResource("8_fxbgm")]
 position = Vector2(192, 96)
-
-[node name="Platform6" parent="Environment" unique_id=465715658 instance=ExtResource("8_fxbgm")]
-position = Vector2(200, 96)
 
 [node name="Platform3" parent="Environment" unique_id=146274319 instance=ExtResource("8_fxbgm")]
 position = Vector2(272, 96)
 
-[node name="Platform4" parent="Environment" unique_id=241642236 instance=ExtResource("8_fxbgm")]
-position = Vector2(280, 96)
-
 [node name="Platform7" parent="Environment" unique_id=307453840 instance=ExtResource("8_fxbgm")]
 position = Vector2(288, 96)
-
-[node name="Platform8" parent="Environment" unique_id=1175103277 instance=ExtResource("8_fxbgm")]
-position = Vector2(296, 96)
 
 [node name="WallTorch2" parent="Environment" unique_id=542458245 instance=ExtResource("9_vg3oe")]
 position = Vector2(288, 80)

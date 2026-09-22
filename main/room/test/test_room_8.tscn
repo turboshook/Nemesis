@@ -83,19 +83,10 @@ position = Vector2(152, 40)
 [node name="Platform" parent="Environment" unique_id=953757525 instance=ExtResource("6_7xdvu")]
 position = Vector2(256, 104)
 
-[node name="Platform4" parent="Environment" unique_id=1465706385 instance=ExtResource("6_7xdvu")]
-position = Vector2(264, 104)
-
-[node name="Platform5" parent="Environment" unique_id=1156045188 instance=ExtResource("6_7xdvu")]
-position = Vector2(280, 104)
-
-[node name="Platform6" parent="Environment" unique_id=146041644 instance=ExtResource("6_7xdvu")]
-position = Vector2(296, 104)
-
-[node name="Platform2" parent="Environment" unique_id=341471279 instance=ExtResource("6_7xdvu")]
+[node name="Platform2" parent="Environment" unique_id=1917847440 instance=ExtResource("6_7xdvu")]
 position = Vector2(272, 104)
 
-[node name="Platform3" parent="Environment" unique_id=67583536 instance=ExtResource("6_7xdvu")]
+[node name="Platform3" parent="Environment" unique_id=1379525874 instance=ExtResource("6_7xdvu")]
 position = Vector2(288, 104)
 
 [node name="Gate" parent="Environment" unique_id=1805668096 node_paths=PackedStringArray("_switch") instance=ExtResource("7_2k7k0")]

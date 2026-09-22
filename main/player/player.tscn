@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://b2yywoggtco6y" path="res://import/entity/human_body_spritesheet.png" id="17_8ifdq"]
 [ext_resource type="Script" uid="uid://b4vjrucoi3iu8" path="res://main/player/states/charge_throw_release.gd" id="17_ehs28"]
 [ext_resource type="Texture2D" uid="uid://bjnemrsjn2ig6" path="res://import/entity/human_back_arm_spritesheet.png" id="17_own1o"]
+[ext_resource type="Script" uid="uid://bih802klamgo7" path="res://main/player/states/dead.gd" id="18_upuc5"]
 [ext_resource type="Texture2D" uid="uid://c0q27sng3qdlo" path="res://import/environment/light/128x128 textures (41).png" id="19_d8v3v"]
 [ext_resource type="Texture2D" uid="uid://0aunyo7y3aim" path="res://import/entity/human_front_arm_spritesheet.png" id="19_ebh7k"]
 
@@ -335,6 +336,84 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [15, 16, 17]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackArmCarrySprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FrontArmCarrySprite:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CharacterBodyPickUpManager2D/HeldBodyAnchor:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(7, -12)]
+}
+
+[sub_resource type="Animation" id="Animation_n73aq"]
+resource_name = "Grabbed"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackArmSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [15, 16, 17, 16, 17, 16]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BodySprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [15, 16, 17, 16, 17, 16]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FrontArmSprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [15, 16, 17, 16, 17, 16]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -1138,6 +1217,7 @@ _data = {
 &"ClimbStart": SubResource("Animation_a5k27"),
 &"Crouch": SubResource("Animation_qv5of"),
 &"Fall": SubResource("Animation_ehs28"),
+&"Grabbed": SubResource("Animation_n73aq"),
 &"HardLand": SubResource("Animation_uno4r"),
 &"Idle": SubResource("Animation_ebh7k"),
 &"Interact": SubResource("Animation_jtpgu"),
@@ -1232,6 +1312,10 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("17_ehs28")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
+[node name="Dead" type="Node" parent="FiniteStateMachine" unique_id=1379193660]
+script = ExtResource("18_upuc5")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
 [node name="SFX" type="Node" parent="." unique_id=433680936]
 
 [node name="FootstepSound" type="AudioStreamPlayer" parent="SFX" unique_id=1719730639]
@@ -1253,7 +1337,6 @@ stream = ExtResource("15_eoovf")
 bus = &"SFX"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]
-visible = false
 position = Vector2(0, -11)
 shape = SubResource("RectangleShape2D_a8keb")
 metadata/_edit_lock_ = true
@@ -1281,10 +1364,12 @@ texture = ExtResource("17_own1o")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
+frame = 15
 metadata/_edit_lock_ = true
 
 [node name="BackArmCarrySprite" type="Sprite2D" parent="Body" unique_id=332054208]
 visible = false
+position = Vector2(1, 0)
 texture = ExtResource("17_own1o")
 offset = Vector2(0, -12)
 hframes = 15
@@ -1297,6 +1382,7 @@ texture = ExtResource("17_8ifdq")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
+frame = 15
 metadata/_edit_lock_ = true
 
 [node name="FrontArmSprite" type="Sprite2D" parent="Body" unique_id=1985484314]
@@ -1304,10 +1390,12 @@ texture = ExtResource("19_ebh7k")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
+frame = 15
 metadata/_edit_lock_ = true
 
 [node name="FrontArmCarrySprite" type="Sprite2D" parent="Body" unique_id=629761692]
 visible = false
+position = Vector2(1, 0)
 texture = ExtResource("19_ebh7k")
 offset = Vector2(0, -12)
 hframes = 15
@@ -1351,7 +1439,7 @@ shape = SubResource("RectangleShape2D_hsbjm")
 metadata/_edit_lock_ = true
 
 [node name="HeldBodyAnchor" type="Marker2D" parent="Body/CharacterBodyPickUpManager2D" unique_id=1732492694]
-position = Vector2(6, -12)
+position = Vector2(7, -12)
 metadata/_edit_lock_ = true
 
 [node name="InteractableAreaDetection" type="Area2D" parent="Body" unique_id=573786481]
@@ -1380,16 +1468,15 @@ target_position = Vector2(0, -12)
 metadata/_edit_lock_ = true
 
 [node name="PlatformDetection" type="Node2D" parent="." unique_id=162467589]
-visible = false
 metadata/_edit_lock_ = true
 
 [node name="PlatformRayCastLeft" type="RayCast2D" parent="PlatformDetection" unique_id=1658970210]
-position = Vector2(-6, -2)
+position = Vector2(-4, -2)
 target_position = Vector2(0, 4)
 metadata/_edit_lock_ = true
 
 [node name="PlatformRayCastRight" type="RayCast2D" parent="PlatformDetection" unique_id=1635494235]
-position = Vector2(6, -2)
+position = Vector2(4, -2)
 target_position = Vector2(0, 4)
 metadata/_edit_lock_ = true
 

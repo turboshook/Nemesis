@@ -41,5 +41,10 @@
 		"quit": {
 			"explain_text": "Closes the game directly through the SceneTree by calling get_tree().quit(). Not recommended for use with debug exports."
 		}
+	},
+	"Player": {
+		"kill": {
+			"explain_text": "Forces the player into the Dead state."
+		}
 	}
 }

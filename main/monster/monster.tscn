@@ -9,11 +9,13 @@
 [ext_resource type="Script" uid="uid://c447ol2e0xfuc" path="res://main/monster/states/chase.gd" id="7_hlkui"]
 [ext_resource type="Script" uid="uid://b7udh8r41no4" path="res://main/monster/states/investigate.gd" id="8_g61v0"]
 [ext_resource type="Script" uid="uid://c0g113mvg24dj" path="res://main/monster/states/attack.gd" id="9_g61v0"]
+[ext_resource type="Script" uid="uid://bnbq6byfjcj6i" path="res://main/monster/states/consume.gd" id="10_wppmn"]
 [ext_resource type="Script" uid="uid://dnysmema7yf3l" path="res://main/components/player_detector/player_detector_2d.gd" id="11_urlqt"]
 [ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="12_12e6v"]
 [ext_resource type="Texture2D" uid="uid://7sjkq2w6v3kk" path="res://import/environment/light/32x32 textures (52).png" id="12_d7dit"]
 [ext_resource type="AudioStream" uid="uid://c1fl11ss53jau" path="res://import/audio/sfx/nemesis_loop.wav" id="12_iy5dw"]
 [ext_resource type="FontFile" uid="uid://brewsh53b57c8" path="res://import/ui/font/pixel-operator/PixelOperatorMono.ttf" id="12_n80o0"]
+[ext_resource type="Texture2D" uid="uid://uqrugvmma656" path="res://import/environment/light/grab_light_texture.png" id="13_2k5yw"]
 [ext_resource type="AudioStream" uid="uid://c2gipiwrfk7yg" path="res://import/audio/sfx/nemesis_legs_loop.ogg" id="13_12e6v"]
 [ext_resource type="AudioStream" uid="uid://uqgtmv2fg150" path="res://import/audio/sfx/nemesis_chitter_loop.ogg" id="14_iy5dw"]
 
@@ -69,7 +71,7 @@ size = Vector2(48, 48)
 radius = 80.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ow3n4"]
-radius = 36.0
+radius = 40.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g61v0"]
 atlas = ExtResource("12_12e6v")
@@ -359,6 +361,10 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 script = ExtResource("9_g61v0")
 metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
+[node name="Consume" type="Node" parent="FiniteStateMachine/Attack" unique_id=206033905]
+script = ExtResource("10_wppmn")
+metadata/_custom_type_script = "uid://bjqmijn23yfk7"
+
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1011943603]
 path_desired_distance = 4.0
 debug_use_custom = true
@@ -372,6 +378,7 @@ libraries/ = SubResource("AnimationLibrary_wppmn")
 autoplay = &"Tongue"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151077962]
+visible = false
 shape = SubResource("RectangleShape2D_ow3n4")
 metadata/_edit_lock_ = true
 
@@ -387,7 +394,7 @@ metadata/_edit_lock_ = true
 shape = SubResource("CircleShape2D_urlqt")
 
 [node name="AttackPlayerDetector" type="Area2D" parent="." unique_id=1577844718]
-visible = false
+position = Vector2(8, -1)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("11_urlqt")
@@ -528,6 +535,7 @@ offset = Vector2(7, 2)
 metadata/_edit_lock_ = true
 
 [node name="TongueSprite" type="Sprite2D" parent="Body" unique_id=109212572]
+z_index = -1
 position = Vector2(0, 19)
 texture = SubResource("AtlasTexture_hsbjm")
 hframes = 3
@@ -555,6 +563,20 @@ position = Vector2(7, -1)
 blend_mode = 2
 texture = ExtResource("12_d7dit")
 metadata/_edit_lock_ = true
+
+[node name="GrabLightPivot" type="Node2D" parent="Body" unique_id=1806850743]
+position = Vector2(8, -1)
+
+[node name="GrabLight" type="PointLight2D" parent="Body/GrabLightPivot" unique_id=827590540]
+enabled = false
+color = Color(0.84705883, 0.105882354, 0.17254902, 1)
+texture = ExtResource("13_2k5yw")
+offset = Vector2(32, 0)
+metadata/_edit_lock_ = true
+
+[node name="GrabRayCast" type="RayCast2D" parent="Body/GrabLightPivot" unique_id=1731189515]
+target_position = Vector2(48, 0)
+collision_mask = 2
 
 [node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=1487176654]
 visible = false

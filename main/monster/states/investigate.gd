@@ -31,7 +31,7 @@ func physics_process(delta: float) -> String:
 	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * (state_parent.move_speed_ratio * 0.8))
 	state_parent.move_and_slide()
 	
-	if state_parent.chase_player_detector.can_see_player(): return "Chase"
+	if state_parent.can_see_player(): return "Chase"
 	
 	return ""
 

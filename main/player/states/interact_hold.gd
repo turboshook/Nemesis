@@ -11,9 +11,6 @@ func physics_process(delta: float) -> String:
 	if not Input.is_action_pressed("action_1"): return "Idle"
 	return ""
 
-func input(event: InputEvent) -> String:
-	return ""
-
 func exit() -> void:
 	# accounts for edge case where the Player and holdable InteractableArea2D   
 	# have become physically separated mid-interaction
