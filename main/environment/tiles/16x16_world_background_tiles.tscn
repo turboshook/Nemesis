@@ -8,11 +8,23 @@ texture = ExtResource("1_5obpl")
 16:1/0 = 0
 17:1/0 = 0
 17:0/0 = 0
+16:2/0 = 0
+16:3/0 = 0
+17:3/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+18:3/0 = 0
+19:3/0 = 0
+19:2/0 = 0
+19:1/0 = 0
+19:0/0 = 0
+18:0/0 = 0
+18:1/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_3t5bj"]
 sources/0 = SubResource("TileSetAtlasSource_qmrxo")
 
 [node name="16x16WorldBackgroundTiles" type="TileMapLayer" unique_id=1138625770]
-z_index = -1
+z_index = -3
 tile_set = SubResource("TileSet_3t5bj")
 metadata/_edit_lock_ = true

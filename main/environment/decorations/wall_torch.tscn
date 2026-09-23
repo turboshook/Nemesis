@@ -48,6 +48,7 @@ _data = {
 }
 
 [node name="WallTorch" type="Node2D" unique_id=709042941]
+z_index = -2
 script = ExtResource("1_7pbok")
 
 [node name="BaseTexture" type="Sprite2D" parent="." unique_id=2053800976]

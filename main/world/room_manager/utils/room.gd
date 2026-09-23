@@ -42,7 +42,7 @@ func _ready() -> void:
 		room_guide_scene.name = "RoomGuide"
 		room_guide_scene.set_meta("_edit_lock_", true)
 		room_guide_scene.custom_minimum_size = _config.grid_unit_pixel_size
-		room_guide_scene.z_index = -1
+		room_guide_scene.z_index = -10
 		var background_grid: TextureRect = TextureRect.new()
 		room_guide_scene.add_child(background_grid)
 		background_grid.owner = self
@@ -93,6 +93,8 @@ func _ready() -> void:
 	environment = get_node("Environment")
 	entities = get_node("Entities")
 	instance_container = get_node("InstanceContainer")
+	
+	if not Engine.is_editor_hint(): _room_guide.z_index = -10
 
 func _update_template_guide() -> void:
 	# dumb errors being thrown when editing, this check makes them go away

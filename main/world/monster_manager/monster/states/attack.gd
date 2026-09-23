@@ -20,10 +20,11 @@ func exit() -> void:
 	_grabbed_player = false
 
 func _attack() -> void:
-	var aim_position: Vector2 = state_parent.player_reference.global_position + state_parent.PLAYER_BODY_CENTER_OFFSET
+	
 	await create_tween().tween_property(
 		state_parent.eye_light, "energy", 5.0, 0.5
 	).finished
+	var aim_position: Vector2 = state_parent.player_reference.global_position + state_parent.PLAYER_BODY_CENTER_OFFSET
 	state_parent.grab_light_pivot.look_at(aim_position)
 	state_parent.grab_light_pivot.reset_physics_interpolation()
 	state_parent.grab_light.enabled = true

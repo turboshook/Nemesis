@@ -1375,7 +1375,7 @@ frame = 32
 metadata/_edit_lock_ = true
 
 [node name="LedgeDetection" type="Node2D" parent="Body" unique_id=296227244]
-position = Vector2(6, -16)
+position = Vector2(7, -16)
 
 [node name="FrontLedgeRayCast" type="RayCast2D" parent="Body/LedgeDetection" unique_id=727707997]
 position = Vector2(-4, 0)

@@ -24,10 +24,10 @@ size = Vector2(640, 368)
 size = Vector2(320, 184)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3xjto"]
-size = Vector2(640, 184)
+size = Vector2(624, 168)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
-size = Vector2(640, 368)
+size = Vector2(624, 352)
 
 [node name="MonsterManager" type="Node2D" unique_id=1566836254]
 script = ExtResource("1_h064x")
@@ -103,7 +103,6 @@ patrol_markers_container = NodePath("MonsterZone0PatrolMarkers")
 metadata/_custom_type_script = "uid://blgryrlrpi0d0"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/MonsterZone0" unique_id=388109159]
-visible = false
 position = Vector2(3520, 2484)
 shape = SubResource("RectangleShape2D_3xjto")
 metadata/_edit_lock_ = true
@@ -129,7 +128,6 @@ patrol_markers_container = NodePath("MonsterZone1PatrolMarkers")
 metadata/_custom_type_script = "uid://blgryrlrpi0d0"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/MonsterZone1" unique_id=1428077304]
-visible = false
 position = Vector2(3520, 2208)
 shape = SubResource("RectangleShape2D_hsbjm")
 metadata/_edit_lock_ = true

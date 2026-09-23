@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-const PLAYER_BODY_CENTER_OFFSET: Vector2 = Vector2(0.0, -12.0)
+const PLAYER_BODY_CENTER_OFFSET: Vector2 = Vector2(0.0, -16.0)
 const NAVIGATION_TEST_REFRESH_TIME: float = 0.25
 const DEFAULT_COLOR: Color = Color("e5e5e5")
 const CHASE_COLOR: Color = Color("d81b2c")

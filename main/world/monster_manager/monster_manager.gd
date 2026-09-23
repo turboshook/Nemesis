@@ -23,6 +23,8 @@ func _ready() -> void:
 func _on_monster_zone_player_entered(entered_zone: MonsterZone) -> void:
 	
 	_current_zone = entered_zone
+	_current_zone.collision_shape.shape.size += Vector2(8.0, 8.0)
+	_current_zone.collision_shape.position -= Vector2(4.0, 4.0)
 	var zone_data: Dictionary = _current_zone.get_zone_data()
 	
 	var selected_position: Vector2
@@ -56,6 +58,8 @@ func _on_monster_zone_player_entered(entered_zone: MonsterZone) -> void:
 @warning_ignore("unused_parameter")
 func _on_monster_zone_player_exited(exited_zone: MonsterZone) -> void:
 	
+	_current_zone.collision_shape.shape.size -= Vector2(8.0, 8.0)
+	_current_zone.collision_shape.position += Vector2(4.0, 4.0)
 	_current_zone = null
 	
 	monster.global_position = Vector2.ZERO
