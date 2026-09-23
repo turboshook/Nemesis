@@ -4,6 +4,9 @@ var _idle_time: float = 0.0
 
 func enter() -> void:
 	_idle_time = 0.0
+	create_tween().tween_property(
+		state_parent.eye_light, "scale", Vector2.ZERO, 0.5
+	)
 	state_parent.eye_sprite.self_modulate = state_parent.DEFAULT_COLOR
 	state_parent.eye_light.color = state_parent.DEFAULT_COLOR
 

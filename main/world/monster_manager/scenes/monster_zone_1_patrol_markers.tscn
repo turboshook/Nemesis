@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bwmyabt53h3fs"]
+
+[node name="MonsterZone1PatrolMarkers" type="Node2D" unique_id=865878153]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=212783097]
+position = Vector2(3544, 2080)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1700340194]
+position = Vector2(3304, 2256)
+
+[node name="Marker2D3" type="Marker2D" parent="." unique_id=1239987188]
+position = Vector2(3768, 2296)

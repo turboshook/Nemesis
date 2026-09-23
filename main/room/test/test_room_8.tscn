@@ -91,6 +91,7 @@ position = Vector2(288, 104)
 
 [node name="Gate" parent="Environment" unique_id=1805668096 node_paths=PackedStringArray("_switch") instance=ExtResource("7_2k7k0")]
 position = Vector2(120, 48)
+_is_event = true
 _switch = NodePath("../ToggleSwitch")
 
 [node name="Gate2" parent="Environment" unique_id=1745174766 node_paths=PackedStringArray("_switch") instance=ExtResource("7_2k7k0")]

@@ -1333,7 +1333,6 @@ current = true
 metadata/_edit_lock_ = true
 
 [node name="Body" type="Node2D" parent="." unique_id=527928413]
-position = Vector2(0.75918007, 0)
 metadata/_edit_lock_ = true
 
 [node name="BackArmSprite" type="Sprite2D" parent="Body" unique_id=1611724711]
@@ -1341,12 +1340,10 @@ texture = ExtResource("17_own1o")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 15
 metadata/_edit_lock_ = true
 
 [node name="BackArmCarrySprite" type="Sprite2D" parent="Body" unique_id=332054208]
 visible = false
-position = Vector2(1, 0)
 texture = ExtResource("17_own1o")
 offset = Vector2(0, -12)
 hframes = 15
@@ -1359,7 +1356,6 @@ texture = ExtResource("17_8ifdq")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 15
 metadata/_edit_lock_ = true
 
 [node name="FrontArmSprite" type="Sprite2D" parent="Body" unique_id=1985484314]
@@ -1367,12 +1363,10 @@ texture = ExtResource("19_ebh7k")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 15
 metadata/_edit_lock_ = true
 
 [node name="FrontArmCarrySprite" type="Sprite2D" parent="Body" unique_id=629761692]
 visible = false
-position = Vector2(1, 0)
 texture = ExtResource("19_ebh7k")
 offset = Vector2(0, -12)
 hframes = 15
@@ -1381,8 +1375,7 @@ frame = 32
 metadata/_edit_lock_ = true
 
 [node name="LedgeDetection" type="Node2D" parent="Body" unique_id=296227244]
-visible = false
-position = Vector2(7, -16)
+position = Vector2(6, -16)
 
 [node name="FrontLedgeRayCast" type="RayCast2D" parent="Body/LedgeDetection" unique_id=727707997]
 position = Vector2(-4, 0)
@@ -1416,7 +1409,7 @@ shape = SubResource("RectangleShape2D_hsbjm")
 metadata/_edit_lock_ = true
 
 [node name="HeldBodyAnchor" type="Marker2D" parent="Body/CharacterBodyPickUpManager2D" unique_id=1732492694]
-position = Vector2(7, -12)
+position = Vector2(6, -12)
 metadata/_edit_lock_ = true
 
 [node name="InteractableAreaDetection" type="Area2D" parent="Body" unique_id=573786481]
@@ -1448,12 +1441,12 @@ metadata/_edit_lock_ = true
 metadata/_edit_lock_ = true
 
 [node name="PlatformRayCastLeft" type="RayCast2D" parent="PlatformDetection" unique_id=1658970210]
-position = Vector2(-4, -2)
+position = Vector2(-6, -2)
 target_position = Vector2(0, 4)
 metadata/_edit_lock_ = true
 
 [node name="PlatformRayCastRight" type="RayCast2D" parent="PlatformDetection" unique_id=1635494235]
-position = Vector2(4, -2)
+position = Vector2(6, -2)
 target_position = Vector2(0, 4)
 metadata/_edit_lock_ = true
 

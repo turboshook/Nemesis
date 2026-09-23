@@ -26,6 +26,7 @@ buses/default_bus_layout="uid://ohhpk6ee2ea6"
 Global="*res://main/autoload/global.gd"
 DevUtils="*uid://ckbfm4fm7sftb"
 AudioManager="*res://main/autoload/audio_manager/audio_manager.tscn"
+Events="*uid://cpy2kltrpdpt5"
 SignalBus="*uid://d3wqmigx1f2v"
 
 [display]

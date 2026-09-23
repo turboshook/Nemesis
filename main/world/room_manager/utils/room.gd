@@ -119,6 +119,7 @@ func initialize() -> void:
 	_player_detector.set_collision_mask_value(1, false)
 	_player_detector.set_collision_mask_value(_config.player_collision_layer, true)
 	_player_detector.body_entered.connect(_on_body_entered)
+	collision_shape.visible = false
 	
 	event_handler = RoomEventHandler.new()
 	# TODO validate key

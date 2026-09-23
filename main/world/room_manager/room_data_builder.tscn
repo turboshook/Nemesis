@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://7wxmd8cqfba5" path="res://main/room/test/test_room_0.tscn" id="2_hyvy6"]
 [ext_resource type="NavigationPolygon" uid="uid://twra2oaci5t7" path="res://main/world/monster_manager/resources/test_monster_navigation_polygon_0.tres" id="2_ldulc"]
 [ext_resource type="PackedScene" uid="uid://jmm5tfkockd" path="res://main/room/test/test_room_1.tscn" id="3_t4se1"]
+[ext_resource type="NavigationPolygon" uid="uid://ou04nd3c6epm" path="res://main/world/monster_manager/resources/monster_zone_0_navigation_region.tres" id="4_4ibiv"]
 [ext_resource type="PackedScene" uid="uid://ddfkrysskiun5" path="res://main/room/test/test_room_2.tscn" id="4_43232"]
 [ext_resource type="PackedScene" uid="uid://ddwfwuoe3th2v" path="res://main/world/monster_manager/scenes/zone_0_init_markers.tscn" id="4_dhymt"]
 [ext_resource type="PackedScene" uid="uid://cjsucfp85foss" path="res://main/room/test/test_room_3.tscn" id="5_8utr3"]
@@ -12,11 +13,17 @@
 [ext_resource type="PackedScene" uid="uid://bbhchi6nd6fc1" path="res://main/world/monster_manager/scenes/zone_1_init_markers.tscn" id="6_7m1dx"]
 [ext_resource type="PackedScene" uid="uid://cajkj68hxybov" path="res://main/room/test/test_room_4.tscn" id="7_c7o0p"]
 [ext_resource type="PackedScene" uid="uid://cp65beqsh5i06" path="res://main/world/monster_manager/scenes/zone_1_patrol_markers.tscn" id="7_setit"]
+[ext_resource type="PackedScene" uid="uid://dytp3c6fhyc2n" path="res://main/room/monster_zone_0_1.tscn" id="8_138im"]
 [ext_resource type="PackedScene" uid="uid://cp1b7utwkks4v" path="res://main/room/test/test_room_5.tscn" id="8_q7jmq"]
+[ext_resource type="PackedScene" uid="uid://ca4safwd5f21d" path="res://main/world/monster_manager/scenes/monster_zone_0_init_markers.tscn" id="9_pepor"]
 [ext_resource type="PackedScene" uid="uid://cup4fj0t12amw" path="res://main/room/test/test_room_6.tscn" id="9_qqag7"]
+[ext_resource type="PackedScene" uid="uid://dej3ahex6sk5a" path="res://main/world/monster_manager/scenes/monster_zone_0_patrol_markers.tscn" id="10_0q2qh"]
 [ext_resource type="PackedScene" uid="uid://b7p6yx22x6fxt" path="res://main/room/test/test_room_7.tscn" id="10_mgtj4"]
+[ext_resource type="NavigationPolygon" uid="uid://cj8le3jojktt3" path="res://main/world/monster_manager/resources/monster_zone_1_navigation_region.tres" id="11_apbqx"]
 [ext_resource type="PackedScene" uid="uid://c7wpriypwbss" path="res://main/room/test/test_room_8.tscn" id="11_uhgg2"]
 [ext_resource type="PackedScene" uid="uid://c8kc6tgvpyph" path="res://main/room/test/test_room_9.tscn" id="12_7cvnd"]
+[ext_resource type="PackedScene" uid="uid://ba0fl04y4fo3t" path="res://main/world/monster_manager/scenes/monster_zone_1_init_markers.tscn" id="12_omgil"]
+[ext_resource type="PackedScene" uid="uid://bwmyabt53h3fs" path="res://main/world/monster_manager/scenes/monster_zone_1_patrol_markers.tscn" id="13_xh2t5"]
 [ext_resource type="PackedScene" uid="uid://bepnp688d42ra" path="res://main/room/entrance_hall.tscn" id="18_setit"]
 [ext_resource type="PackedScene" uid="uid://cwckehe48bf0w" path="res://main/room/gate_puzzle.tscn" id="19_kdh6o"]
 [ext_resource type="PackedScene" uid="uid://dtmrllc2hfeml" path="res://main/room/crossroads0.tscn" id="20_y15ov"]
@@ -25,6 +32,14 @@
 [ext_resource type="PackedScene" uid="uid://k857ce40ajbt" path="res://main/room/escape_info_room.tscn" id="23_yl4pk"]
 [ext_resource type="PackedScene" uid="uid://db1dpnbbn3om5" path="res://main/room/monster_zone_0_0.tscn" id="24_qdrv8"]
 [ext_resource type="PackedScene" uid="uid://dpjldeffg2nqh" path="res://main/room/altar_room.tscn" id="25_qdrv8"]
+[ext_resource type="PackedScene" uid="uid://dle8i6f5vrcg7" path="res://main/room/monster_zone_1_0.tscn" id="30_wx4wg"]
+[ext_resource type="PackedScene" uid="uid://bkuby3ey5rb10" path="res://main/room/monster_zone_1_1.tscn" id="31_nqdyp"]
+[ext_resource type="PackedScene" uid="uid://0ej1x55krppe" path="res://main/room/monster_zone_1_2.tscn" id="32_2yapo"]
+[ext_resource type="PackedScene" uid="uid://0818q6jj4t8g" path="res://main/room/monster_zone_1_3.tscn" id="33_1ft86"]
+[ext_resource type="PackedScene" uid="uid://cuimjg8c53oxm" path="res://main/room/timer_gate_puzzle.tscn" id="34_nqdyp"]
+[ext_resource type="PackedScene" uid="uid://c4ngq67wfvi" path="res://main/room/stair_chamber.tscn" id="35_2yapo"]
+[ext_resource type="PackedScene" uid="uid://74o2qssq07qg" path="res://main/room/backtrack_helper.tscn" id="36_1ft86"]
+[ext_resource type="PackedScene" uid="uid://bwda10txalnqf" path="res://main/room/junction.tscn" id="37_dmy8x"]
 
 [node name="RoomDataBuilder" type="Node" unique_id=331587680]
 script = ExtResource("1_34pbr")
@@ -36,17 +51,31 @@ metadata/_custom_type_script = "uid://vufvr2c3v6ak"
 navigation_polygon = ExtResource("2_ldulc")
 metadata/_edit_lock_ = true
 
+[node name="TestZone0InitMarkers" parent="Utils/NavigationRegion2D0" unique_id=1111842387 instance=ExtResource("4_dhymt")]
+
+[node name="TestZone0PatrolMarkers" parent="Utils/NavigationRegion2D0" unique_id=1561645822 instance=ExtResource("5_fv5jd")]
+
 [node name="NavigationRegion2D1" type="NavigationRegion2D" parent="Utils" unique_id=1365810334]
 navigation_polygon = ExtResource("2_7cvnd")
 metadata/_edit_lock_ = true
 
-[node name="Zone0InitMarkers" parent="Utils" unique_id=1111842387 instance=ExtResource("4_dhymt")]
+[node name="TestZone1InitMarkers" parent="Utils/NavigationRegion2D1" unique_id=1526541746 instance=ExtResource("6_7m1dx")]
 
-[node name="Zone0PatrolMarkers" parent="Utils" unique_id=1561645822 instance=ExtResource("5_fv5jd")]
+[node name="TestZone1PatrolMarkers" parent="Utils/NavigationRegion2D1" unique_id=7076768 instance=ExtResource("7_setit")]
 
-[node name="Zone1InitMarkers" parent="Utils" unique_id=1526541746 instance=ExtResource("6_7m1dx")]
+[node name="MonsterZone0" type="NavigationRegion2D" parent="Utils" unique_id=2048800062]
+navigation_polygon = ExtResource("4_4ibiv")
 
-[node name="Zone1PatrolMarkers" parent="Utils" unique_id=7076768 instance=ExtResource("7_setit")]
+[node name="MonsterZone0InitMarkers" parent="Utils/MonsterZone0" unique_id=533626589 instance=ExtResource("9_pepor")]
+
+[node name="MonsterZone0PatrolMarkers" parent="Utils/MonsterZone0" unique_id=654889122 instance=ExtResource("10_0q2qh")]
+
+[node name="MonsterZone1" type="NavigationRegion2D" parent="Utils" unique_id=271790987]
+navigation_polygon = ExtResource("11_apbqx")
+
+[node name="MonsterZone1InitMarkers" parent="Utils/MonsterZone1" unique_id=355779704 instance=ExtResource("12_omgil")]
+
+[node name="MonsterZone1PatrolMarkers" parent="Utils/MonsterZone1" unique_id=865878153 instance=ExtResource("13_xh2t5")]
 
 [node name="TestRoom0" parent="." unique_id=907306703 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_hyvy6")]
 position = Vector2(320, 368)
@@ -99,5 +128,35 @@ position = Vector2(3840, 2576)
 [node name="EscapeInfoRoom" parent="." unique_id=1692200448 instance=ExtResource("23_yl4pk")]
 position = Vector2(2880, 2392)
 
-[node name="MonsterZone00" parent="." unique_id=450697039 instance=ExtResource("24_qdrv8")]
+[node name="MonsterZone00" parent="." unique_id=450697039 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("24_qdrv8")]
 position = Vector2(3200, 2392)
+
+[node name="MonsterZone01" parent="." unique_id=1974595030 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("8_138im")]
+position = Vector2(3520, 2392)
+
+[node name="MonsterZone10" parent="." unique_id=869790629 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("30_wx4wg")]
+position = Vector2(3200, 2208)
+
+[node name="MonsterZone11" parent="." unique_id=1309817983 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("31_nqdyp")]
+position = Vector2(3520, 2208)
+
+[node name="MonsterZone12" parent="." unique_id=21776667 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("32_2yapo")]
+position = Vector2(3520, 2024)
+
+[node name="MonsterZone13" parent="." unique_id=944159418 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("33_1ft86")]
+position = Vector2(3200, 2024)
+
+[node name="TimerGatePuzzle" parent="." unique_id=321330934 instance=ExtResource("34_nqdyp")]
+position = Vector2(3840, 2208)
+
+[node name="StairChamber" parent="." unique_id=1568220874 instance=ExtResource("35_2yapo")]
+position = Vector2(3840, 2024)
+
+[node name="BacktrackHelper" parent="." unique_id=1780749751 instance=ExtResource("36_1ft86")]
+position = Vector2(2880, 2208)
+
+[node name="Junction" parent="." unique_id=1754580340 instance=ExtResource("37_dmy8x")]
+position = Vector2(2880, 2024)
+
+[editable path="Utils/NavigationRegion2D0/TestZone0InitMarkers"]
+[editable path="Utils/NavigationRegion2D0/TestZone0PatrolMarkers"]

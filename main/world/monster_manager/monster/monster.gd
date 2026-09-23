@@ -8,6 +8,10 @@ const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 
 @export_category("Dependencies")
 @export var player_reference: Player
+@export_category("Config")
+@export_range(0.05, 4.0, 0.05) var patrol_speed_ratio: float = 1.0
+@export_range(0.05, 4.0, 0.05) var investigate_speed_ratio: float = 1.0
+@export_range(0.05, 4.0, 0.05) var chase_speed_ratio: float = 1.0
 
 	# UTILS #
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
@@ -36,8 +40,6 @@ const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 	# TEST #
 @onready var state_name_label: Label = $StateNameLabel
 
-@export_range(0.05, 4.0, 0.05) var move_speed_ratio: float = 1.0
-
 var _navigation_test_refresh_buffer: float = 0.0
 var _ik_data: Dictionary = {}
 var _previous_global_position: Vector2 = Vector2.ZERO
@@ -51,7 +53,7 @@ var detected_vibration_priority: int = 0
 	# Process Control Variables #
 var _animate_buffer_time: float = 0.0
 var _target_animate_buffer_time: float = 0.0
-var _light_flicker_time: float = 0.0
+#var _light_flicker_time: float = 0.0
 
 	# MonsterManager Injections #
 var zone_rect: Rect2 = Rect2(0.0, 0.0, 0.0, 0.0)
@@ -76,9 +78,9 @@ func _ready() -> void:
 		ik_instance_dictionary["bounding_box"] = bounding_boxes[i]
 		_ik_data[i] = ik_instance_dictionary
 	_ik_data[0]["tween_time"] = 0.1
-	_ik_data[1]["tween_time"] = 0.1
+	_ik_data[1]["tween_time"] = 0.05
 	_ik_data[2]["tween_time"] = 0.05
-	_ik_data[3]["tween_time"] = 0.025
+	_ik_data[3]["tween_time"] = 0.1
 	_ik_data[4]["tween_time"] = 0.1
 	_ik_data[5]["tween_time"] = 0.05
 	_ik_data[6]["tween_time"] = 0.025
@@ -95,11 +97,11 @@ func _process(delta: float) -> void:
 		_target_animate_buffer_time = randf_range(1.0, 3.0)
 		_animate_buffer_time = 0.0
 	
-	_light_flicker_time += delta
-	var sine_value: float = sin(_light_flicker_time * TAU / 1.0)
-	var target_scale: float = lerp(0.9, 1.0, (sine_value + 1.0) * 0.5)
-	eye_light.scale = Vector2.ONE * target_scale
-	if _light_flicker_time >= 1.0: _light_flicker_time -= 1.0
+	#_light_flicker_time += delta
+	#var sine_value: float = sin(_light_flicker_time * TAU / 1.0)
+	#var target_scale: float = lerp(0.9, 1.0, (sine_value + 1.0) * 0.5)
+	#eye_light.scale = Vector2.ONE * target_scale
+	#if _light_flicker_time >= 1.0: _light_flicker_time -= 1.0
 	
 	state_name_label.text = finite_state_machine.current_state.name
 

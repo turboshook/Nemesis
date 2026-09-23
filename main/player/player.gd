@@ -3,11 +3,11 @@ class_name Player
 
 const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 	"default": {
-		"size": Vector2(12.0, 24.0),
-		"position": Vector2(0.0, -12.0)
+		"size": Vector2(10.0, 22.0),
+		"position": Vector2(0.0, -11.0)
 	},
 	"sneak": {
-		"size": Vector2(12.0, 12.0),
+		"size": Vector2(10.0, 12.0),
 		"position": Vector2(0.0, -6.0)
 	}
 }
@@ -152,11 +152,7 @@ func disable_ledge_detection(disable_time: float) -> void:
 	front_ledge_ray_cast.enabled = true
 
 func attempt_ignore_platforms() -> void:
-	print()
-	print(platform_ray_cast_left.get_collider())
-	print(platform_ray_cast_right.get_collider())
 	if not platform_ray_cast_left.is_colliding() and not platform_ray_cast_right.is_colliding():
-		print("cond1")
 		return
 	var platforms: Array[StaticBody2D] = []
 	for raycast: RayCast2D in [platform_ray_cast_left, platform_ray_cast_right]:
@@ -165,9 +161,7 @@ func attempt_ignore_platforms() -> void:
 		if not collider is StaticBody2D: continue
 		if not collider.has_meta("platform"): continue
 		platforms.append(collider)
-		print("adding exception with ", collider)
 		add_collision_exception_with(collider)
-	print(platforms)
 	if platforms.size() == 0: return
 	await get_tree().create_timer(0.25).timeout
 	for platform: StaticBody2D in platforms:

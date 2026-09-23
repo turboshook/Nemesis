@@ -1,39 +1,53 @@
 extends Node2D
 
-@export var _start_closed: bool = true
-@export var _open_upward: bool = true
+@export_category("Behavior")
+@export var _start_open: bool = false
+@export var _open_upward: bool = false
+@export_category("Event")
+@export var _is_event: bool = false
 @export_category("Toggle Sources")
 @export var _switch: InteractableSwitch
 
 @onready var collision: CollisionShape2D = $StaticBody2D/CollisionShape2D
 @onready var gate_sprite: Sprite2D = $GateMask/GateSprite
+@onready var _event_key: String = str(
+		get_parent().get_parent().name, "/", get_parent().name, "/", name
+	)
 
 var _closed: bool = true
 
 func _ready() -> void:
+	if _is_event:
+		if Events.is_event_activated(_event_key):
+			if _start_open: close(true)
+			else: open(true)
 	if _switch:
 		_switch.switched_on.connect(open)
 		_switch.switched_off.connect(close)
-	if not _start_closed: open()
+	if _start_open: open()
 
-func open() -> void:
+func open(instant: bool = false) -> void:
 	var gate_target_position: Vector2 = Vector2(0.0, -32.0) * [-1, 1][int(_open_upward)]
-	var gate_tween: Tween = create_tween()
-	gate_tween.tween_property(
-		gate_sprite, "position", gate_target_position, 0.25
-	)
 	collision.set_disabled.call_deferred(true)
 	_closed = false
-	SignalBus.vibration_created.emit(global_position, 2)
+	if _is_event: Events.activate_event(_event_key)
+	if not instant:
+		create_tween().tween_property(
+			gate_sprite, "position", gate_target_position, 0.25
+		)
+		SignalBus.vibration_created.emit(global_position, 2)
+	else: gate_sprite.position = gate_target_position
 
-func close() -> void:
-	var gate_tween: Tween = create_tween()
-	gate_tween.tween_property(
-		gate_sprite, "position", Vector2.ZERO, 0.25
-	)
+func close(instant: bool = false) -> void:
 	collision.set_disabled.call_deferred(false)
 	_closed = true
-	SignalBus.vibration_created.emit(global_position, 2)
+	if _is_event: Events.activate_event(_event_key)
+	if not instant:
+		create_tween().tween_property(
+			gate_sprite, "position", Vector2.ZERO, 0.25
+		)
+		SignalBus.vibration_created.emit(global_position, 2)
+	else: gate_sprite.position = Vector2.ZERO
 
 func is_closed() -> bool:
 	return _closed

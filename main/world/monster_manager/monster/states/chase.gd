@@ -4,6 +4,9 @@ var _watch_time: float
 var _navigation_refresh_buffer: float = 0.0
 
 func enter() -> void:
+	create_tween().tween_property(
+		state_parent.eye_light, "scale", Vector2.ONE, 0.5
+	)
 	state_parent.eye_sprite.self_modulate = state_parent.CHASE_COLOR
 	state_parent.eye_light.color = state_parent.CHASE_COLOR
 	state_parent.navigation_agent.set_target_position(
@@ -28,7 +31,7 @@ func physics_process(delta: float) -> String:
 	var direction: Vector2 = (
 		state_parent.next_navigation_position - state_parent.global_position
 	).normalized()
-	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * state_parent.move_speed_ratio)
+	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * state_parent.chase_speed_ratio)
 	state_parent.move_and_slide()
 	
 	_navigation_refresh_buffer += delta

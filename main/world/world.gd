@@ -48,6 +48,7 @@ func _ready() -> void:
 	
 	DevUtils.init_command("darkness", _dev_utils_darkness, [DevUtils.ArgTypes.INT])
 	DevUtils.init_command("rooms", _dev_utils_get_room_keys)
+	DevUtils.init_command("currentroom", func(): return room_manager.get_current_room().name)
 	DevUtils.init_command("goto", _dev_utils_goto, [DevUtils.ArgTypes.STRING])
 
 func _on_current_room_changed(new_room: Room) -> void:

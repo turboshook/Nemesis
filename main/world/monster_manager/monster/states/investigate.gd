@@ -3,6 +3,9 @@ extends FSMState
 var _navigation_finished_buffer: float = 0.0
 
 func enter() -> void:
+	create_tween().tween_property(
+		state_parent.eye_light, "scale", Vector2.ONE, 0.5
+	)
 	state_parent.chitter_loop.play(randf_range(0.0, state_parent.chitter_loop.stream.get_length()))
 	state_parent.legs_loop.play(randf_range(0.0, state_parent.legs_loop.stream.get_length()))
 	state_parent.navigation_agent.target_position = state_parent.detected_vibration_position
@@ -28,7 +31,7 @@ func physics_process(delta: float) -> String:
 	var direction: Vector2 = (
 		state_parent.next_navigation_position - state_parent.global_position
 	).normalized()
-	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * (state_parent.move_speed_ratio * 0.8))
+	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * state_parent.investigate_speed_ratio)
 	state_parent.move_and_slide()
 	
 	if state_parent.can_see_player(): return "Chase"

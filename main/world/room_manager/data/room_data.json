@@ -133,7 +133,8 @@
 			"rect": "Rect2i(11, 14, 1, 1)",
 			"adjacent_rooms": [
 				"AltarRoom",
-				"IdolChamberEntrance"
+				"IdolChamberEntrance",
+				"MonsterZone01"
 			]
 		},
 		"IdolChamberEntrance": {
@@ -160,7 +161,8 @@
 			"rect": "Rect2i(9, 13, 1, 1)",
 			"adjacent_rooms": [
 				"MonsterZone00",
-				"Crossroads0"
+				"Crossroads0",
+				"BacktrackHelper"
 			]
 		},
 		"MonsterZone00": {
@@ -168,8 +170,99 @@
 			"global_position": "Vector2(3200, 2392)",
 			"rect": "Rect2i(10, 13, 1, 1)",
 			"adjacent_rooms": [
+				"MonsterZone01",
 				"EscapeInfoRoom",
-				"IdolChamberEntrance"
+				"IdolChamberEntrance",
+				"MonsterZone10"
+			]
+		},
+		"MonsterZone01": {
+			"scene_file_path": "res://main/room/monster_zone_0_1.tscn",
+			"global_position": "Vector2(3520, 2392)",
+			"rect": "Rect2i(11, 13, 1, 1)",
+			"adjacent_rooms": [
+				"MonsterZone00",
+				"IdolChamber",
+				"MonsterZone11"
+			]
+		},
+		"MonsterZone10": {
+			"scene_file_path": "res://main/room/monster_zone_1_0.tscn",
+			"global_position": "Vector2(3200, 2208)",
+			"rect": "Rect2i(10, 12, 1, 1)",
+			"adjacent_rooms": [
+				"MonsterZone11",
+				"BacktrackHelper",
+				"MonsterZone00",
+				"MonsterZone13"
+			]
+		},
+		"MonsterZone11": {
+			"scene_file_path": "res://main/room/monster_zone_1_1.tscn",
+			"global_position": "Vector2(3520, 2208)",
+			"rect": "Rect2i(11, 12, 1, 1)",
+			"adjacent_rooms": [
+				"TimerGatePuzzle",
+				"MonsterZone10",
+				"MonsterZone01",
+				"MonsterZone12"
+			]
+		},
+		"MonsterZone12": {
+			"scene_file_path": "res://main/room/monster_zone_1_2.tscn",
+			"global_position": "Vector2(3520, 2024)",
+			"rect": "Rect2i(11, 11, 1, 1)",
+			"adjacent_rooms": [
+				"StairChamber",
+				"MonsterZone13",
+				"MonsterZone11"
+			]
+		},
+		"MonsterZone13": {
+			"scene_file_path": "res://main/room/monster_zone_1_3.tscn",
+			"global_position": "Vector2(3200, 2024)",
+			"rect": "Rect2i(10, 11, 1, 1)",
+			"adjacent_rooms": [
+				"MonsterZone12",
+				"Junction",
+				"MonsterZone10"
+			]
+		},
+		"TimerGatePuzzle": {
+			"scene_file_path": "res://main/room/timer_gate_puzzle.tscn",
+			"global_position": "Vector2(3840, 2208)",
+			"rect": "Rect2i(12, 12, 1, 1)",
+			"adjacent_rooms": [
+				"MonsterZone11",
+				"StairChamber"
+			]
+		},
+		"StairChamber": {
+			"scene_file_path": "res://main/room/stair_chamber.tscn",
+			"global_position": "Vector2(3840, 2024)",
+			"rect": "Rect2i(12, 11, 1, 1)",
+			"adjacent_rooms": [
+				"MonsterZone12",
+				"TimerGatePuzzle"
+			]
+		},
+		"BacktrackHelper": {
+			"scene_file_path": "res://main/room/backtrack_helper.tscn",
+			"global_position": "Vector2(2880, 2208)",
+			"rect": "Rect2i(9, 12, 1, 1)",
+			"adjacent_rooms": [
+				"MonsterZone10",
+				"EscapeInfoRoom",
+				"Junction"
+			]
+		},
+		"Junction": {
+			"scene_file_path": "res://main/room/junction.tscn",
+			"global_position": "Vector2(2880, 2024)",
+			"rect": "Rect2i(9, 11, 1, 1)",
+			"adjacent_rooms": [
+				"MonsterZone13",
+				"BacktrackHelper"
 			]
 		}
 	}

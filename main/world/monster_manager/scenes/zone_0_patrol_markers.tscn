@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://v4ryjvaidg5p"]
 
-[node name="Zone0PatrolMarkers" type="Node2D" unique_id=1561645822]
+[node name="TestZone0PatrolMarkers" type="Node2D" unique_id=1561645822]
 metadata/_edit_lock_ = true
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=594565468]

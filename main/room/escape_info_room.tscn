@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://k857ce40ajbt"]
 
 [ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_77rxm"]
+[ext_resource type="Script" uid="uid://bkqgx3kcyhx8k" path="res://main/world/room_manager/utils/world_handler_data.gd" id="2_bgg3m"]
 [ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_r387a"]
 [ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_pw4jg"]
 [ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="4_r387a"]
@@ -8,8 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://b04sy0fw34nn5" path="res://main/environment/gate/gate.tscn" id="5_pw4jg"]
 [ext_resource type="PackedScene" uid="uid://daejssgtqhj78" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.tscn" id="7_qh5gd"]
 
+[sub_resource type="Resource" id="Resource_sgvk2"]
+script = ExtResource("2_bgg3m")
+light_level = 1
+metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
+
 [node name="EscapeInfoRoom" type="Node2D" unique_id=1692200448]
 script = ExtResource("1_77rxm")
+world_handler_data = SubResource("Resource_sgvk2")
 metadata/_custom_type_script = "uid://cysy4s858ldmw"
 
 [node name="RoomGuide" type="Control" parent="." unique_id=148311745]
@@ -38,6 +45,9 @@ metadata/_edit_lock_ = true
 [node name="Utils" type="Node2D" parent="." unique_id=1236478163]
 metadata/_edit_lock_ = true
 
+[node name="GoToMarker" type="Marker2D" parent="Utils" unique_id=178490638]
+position = Vector2(176, 144)
+
 [node name="Environment" type="Node2D" parent="." unique_id=660576604]
 metadata/_edit_lock_ = true
 
@@ -46,6 +56,7 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAE
 
 [node name="Gate" parent="Environment" unique_id=1805668096 node_paths=PackedStringArray("_switch") instance=ExtResource("5_pw4jg")]
 position = Vector2(64, 96)
+_is_event = true
 _switch = NodePath("../ToggleSwitch")
 
 [node name="Ladder" parent="Environment" unique_id=275022745 instance=ExtResource("5_6qo77")]

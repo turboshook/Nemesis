@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://piysbpwmbs40"]
 
-[ext_resource type="Script" uid="uid://bm72dqrawjcx7" path="res://main/monster/monster.gd" id="1_ow3n4"]
+[ext_resource type="Script" uid="uid://bm72dqrawjcx7" path="res://main/world/monster_manager/monster/monster.gd" id="1_ow3n4"]
 [ext_resource type="Script" uid="uid://s621448ounyu" path="res://main/components/finite_state_machine/finite_state_machine.gd" id="2_fbt0t"]
-[ext_resource type="Script" uid="uid://dv5q0ejjbylg3" path="res://main/monster/states/idle.gd" id="3_fbt0t"]
-[ext_resource type="Script" uid="uid://dmhmk0d573ow3" path="res://main/monster/states/pause.gd" id="3_hw8wx"]
-[ext_resource type="Script" uid="uid://chu31ncr6pcx6" path="res://main/monster/states/go_to.gd" id="4_14dsf"]
-[ext_resource type="Script" uid="uid://dovh2fpurcroi" path="res://main/monster/states/patrol.gd" id="6_i00i6"]
-[ext_resource type="Script" uid="uid://c447ol2e0xfuc" path="res://main/monster/states/chase.gd" id="7_hlkui"]
-[ext_resource type="Script" uid="uid://b7udh8r41no4" path="res://main/monster/states/investigate.gd" id="8_g61v0"]
-[ext_resource type="Script" uid="uid://c0g113mvg24dj" path="res://main/monster/states/attack.gd" id="9_g61v0"]
-[ext_resource type="Script" uid="uid://bnbq6byfjcj6i" path="res://main/monster/states/consume.gd" id="10_wppmn"]
+[ext_resource type="Script" uid="uid://dv5q0ejjbylg3" path="res://main/world/monster_manager/monster/states/idle.gd" id="3_fbt0t"]
+[ext_resource type="Script" uid="uid://dmhmk0d573ow3" path="res://main/world/monster_manager/monster/states/pause.gd" id="3_hw8wx"]
+[ext_resource type="Script" uid="uid://chu31ncr6pcx6" path="res://main/world/monster_manager/monster/states/go_to.gd" id="4_14dsf"]
+[ext_resource type="Script" uid="uid://dovh2fpurcroi" path="res://main/world/monster_manager/monster/states/patrol.gd" id="6_i00i6"]
+[ext_resource type="Script" uid="uid://c447ol2e0xfuc" path="res://main/world/monster_manager/monster/states/chase.gd" id="7_hlkui"]
+[ext_resource type="Script" uid="uid://b7udh8r41no4" path="res://main/world/monster_manager/monster/states/investigate.gd" id="8_g61v0"]
+[ext_resource type="Script" uid="uid://c0g113mvg24dj" path="res://main/world/monster_manager/monster/states/attack.gd" id="9_g61v0"]
+[ext_resource type="Script" uid="uid://bnbq6byfjcj6i" path="res://main/world/monster_manager/monster/states/consume.gd" id="10_wppmn"]
 [ext_resource type="Script" uid="uid://dnysmema7yf3l" path="res://main/components/player_detector/player_detector_2d.gd" id="11_urlqt"]
 [ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="12_12e6v"]
 [ext_resource type="Texture2D" uid="uid://7sjkq2w6v3kk" path="res://import/environment/light/32x32 textures (52).png" id="12_d7dit"]
@@ -65,7 +65,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ow3n4"]
-size = Vector2(48, 48)
+size = Vector2(40, 40)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_urlqt"]
 radius = 80.0
@@ -300,7 +300,7 @@ modifications/6 = SubResource("SkeletonModification2DCCDIK_2k5yw")
 size = Vector2(18.5, 17)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iy5dw"]
-size = Vector2(13, 9)
+size = Vector2(12, 9)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g61v0"]
 size = Vector2(8, 11)
@@ -328,6 +328,9 @@ font_size = 8
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_ow3n4")
+patrol_speed_ratio = 0.6000000000000001
+investigate_speed_ratio = 0.9
+chase_speed_ratio = 1.1
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=1411125290]
 script = ExtResource("2_fbt0t")
@@ -378,7 +381,6 @@ libraries/ = SubResource("AnimationLibrary_wppmn")
 autoplay = &"Tongue"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151077962]
-visible = false
 shape = SubResource("RectangleShape2D_ow3n4")
 metadata/_edit_lock_ = true
 
@@ -429,7 +431,7 @@ metadata/_edit_lock_ = true
 [node name="Leg1" type="Sprite2D" parent="LegSprites" unique_id=387228025]
 z_index = 1
 position = Vector2(-8, -3)
-rotation = -2.6707342
+rotation = -2.5862498
 scale = Vector2(0.99993837, 0.99993837)
 texture = SubResource("AtlasTexture_n80o0")
 offset = Vector2(6, -2)
@@ -439,9 +441,9 @@ metadata/_edit_lock_ = true
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg1" unique_id=1368538279]
 show_behind_parent = true
 z_index = -1
-position = Vector2(10, 5.722046e-06)
-rotation = -1.1269182
-scale = Vector2(0.9996227, 0.9996227)
+position = Vector2(10.000004, 7.1525574e-06)
+rotation = -1.3795934
+scale = Vector2(0.9996222, 0.9996222)
 texture = SubResource("AtlasTexture_55ra1")
 offset = Vector2(7, -2)
 flip_v = true
@@ -560,6 +562,7 @@ metadata/_edit_lock_ = true
 
 [node name="EyeLight" type="PointLight2D" parent="Body" unique_id=1737004042]
 position = Vector2(7, -1)
+scale = Vector2(1e-05, 1e-05)
 blend_mode = 2
 texture = ExtResource("12_d7dit")
 metadata/_edit_lock_ = true
@@ -792,7 +795,7 @@ metadata/_edit_lock_ = true
 position = Vector2(-26, -9)
 
 [node name="IKTarget1" type="Marker2D" parent="IKTargets" unique_id=94097961]
-position = Vector2(-28, 1)
+position = Vector2(-26, 2)
 
 [node name="IKTarget2" type="Marker2D" parent="IKTargets" unique_id=2047947602]
 position = Vector2(-22, 12)
@@ -819,7 +822,7 @@ disabled = true
 metadata/_edit_lock_ = true
 
 [node name="IKTargetBoundingBox1" type="CollisionShape2D" parent="IKTargetBoundingBoxContainer" unique_id=1967699145]
-position = Vector2(-26, 1.5)
+position = Vector2(-24, 1.5)
 shape = SubResource("RectangleShape2D_iy5dw")
 disabled = true
 metadata/_edit_lock_ = true
