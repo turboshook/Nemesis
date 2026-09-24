@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://uqrugvmma656" path="res://import/environment/light/grab_light_texture.png" id="13_2k5yw"]
 [ext_resource type="AudioStream" uid="uid://c2gipiwrfk7yg" path="res://import/audio/sfx/nemesis_legs_loop.ogg" id="13_12e6v"]
 [ext_resource type="AudioStream" uid="uid://uqgtmv2fg150" path="res://import/audio/sfx/nemesis_chitter_loop.ogg" id="14_iy5dw"]
+[ext_resource type="AudioStream" uid="uid://dg4vlski2r17h" path="res://import/audio/sfx/red_eye_stinger.wav" id="18_povif"]
 
 [sub_resource type="Animation" id="Animation_d7dit"]
 resource_name = "Mouth"
@@ -515,8 +516,8 @@ metadata/_edit_lock_ = true
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg5" unique_id=550384303]
 show_behind_parent = true
 position = Vector2(18.000002, -6.914139e-06)
-rotation = 1.5560846
-scale = Vector2(0.99938345, 0.99938345)
+rotation = 1.5560844
+scale = Vector2(0.99938357, 0.99938357)
 texture = SubResource("AtlasTexture_urlqt")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
@@ -878,6 +879,12 @@ metadata/_edit_lock_ = true
 stream = ExtResource("13_12e6v")
 volume_db = 12.0
 max_distance = 320.0
+bus = &"SFX"
+metadata/_edit_lock_ = true
+
+[node name="ChaseSting" type="AudioStreamPlayer2D" parent="." unique_id=1497614032]
+stream = ExtResource("18_povif")
+volume_db = 24.0
 bus = &"SFX"
 metadata/_edit_lock_ = true
 

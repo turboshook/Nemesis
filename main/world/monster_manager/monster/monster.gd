@@ -36,6 +36,7 @@ const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 @onready var passive_loop: AudioStreamPlayer2D = $PassiveLoop
 @onready var chitter_loop: AudioStreamPlayer2D = $ChitterLoop
 @onready var legs_loop: AudioStreamPlayer2D = $LegsLoop
+@onready var chase_sting: AudioStreamPlayer2D = $ChaseSting
 
 	# TEST #
 @onready var state_name_label: Label = $StateNameLabel

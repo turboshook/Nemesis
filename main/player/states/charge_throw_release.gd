@@ -8,6 +8,7 @@ func enter() -> void:
 	if _aim_direction.x == 0.0:
 		state_parent.animations.play("ThrowUp")
 	else: state_parent.animations.play("ThrowForward")
+	state_parent.throw_sound.play()
 
 func physics_process(delta: float) -> String:
 	state_parent.apply_move_friction(delta)

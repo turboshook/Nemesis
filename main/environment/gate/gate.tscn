@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bxqfjjql7ouj" path="res://main/environment/gate/gate.gd" id="1_ggmvg"]
 [ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="2_ggmvg"]
+[ext_resource type="AudioStream" uid="uid://c41g8rvqieadb" path="res://import/audio/sfx/door_open.wav" id="3_ua1ib"]
+[ext_resource type="AudioStream" uid="uid://bbaebhb5awcm4" path="res://import/audio/sfx/door_close.wav" id="4_d8j8r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
 size = Vector2(8, 32)
@@ -30,3 +32,16 @@ metadata/_edit_lock_ = true
 [node name="GateSprite" type="Sprite2D" parent="GateMask" unique_id=1148661673]
 texture = SubResource("AtlasTexture_cjxik")
 offset = Vector2(4, -16)
+metadata/_edit_lock_ = true
+
+[node name="OpenSound" type="AudioStreamPlayer2D" parent="." unique_id=1841667888]
+stream = ExtResource("3_ua1ib")
+volume_db = 16.0
+bus = &"SFX"
+metadata/_edit_lock_ = true
+
+[node name="CloseSound" type="AudioStreamPlayer2D" parent="." unique_id=1833642071]
+stream = ExtResource("4_d8j8r")
+volume_db = 20.0
+bus = &"SFX"
+metadata/_edit_lock_ = true

@@ -14,6 +14,7 @@ func enter() -> void:
 	)
 	state_parent.chitter_loop.play(randf_range(0.0, state_parent.chitter_loop.stream.get_length()))
 	state_parent.legs_loop.play(randf_range(0.0, state_parent.legs_loop.stream.get_length()))
+	state_parent.chase_sting.play()
 	_watch_time = 0.0
 	_navigation_refresh_buffer = 0.0
 

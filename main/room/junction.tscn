@@ -10,7 +10,6 @@
 
 [sub_resource type="Resource" id="Resource_ylewq"]
 script = ExtResource("2_slccb")
-light_level = 1
 metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
 
 [sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
@@ -76,11 +75,11 @@ position = Vector2(56, 136)
 position = Vector2(56, 128)
 
 [node name="Label" type="Label" parent="Environment" unique_id=640798849]
-offset_left = 72.0
+offset_left = 64.0
 offset_top = 48.0
-offset_right = 248.0
-offset_bottom = 89.0
-text = "Imagine about that much map content again but harder and then an end screen."
+offset_right = 256.0
+offset_bottom = 96.0
+text = "Imagine about that much map content again but more difficult and then an end screen."
 label_settings = SubResource("LabelSettings_hsbjm")
 horizontal_alignment = 1
 vertical_alignment = 1

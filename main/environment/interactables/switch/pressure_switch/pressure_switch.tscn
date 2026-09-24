@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b74itf0i7t3f4" path="res://main/environment/interactables/switch/pressure_switch/pressure_switch.gd" id="1_lg6yq"]
 [ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="2_ghun4"]
+[ext_resource type="AudioStream" uid="uid://1mk4xed8ahaj" path="res://import/audio/sfx/button_click.wav" id="3_33cwj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_khktk"]
 size = Vector2(12, 2)
@@ -15,6 +16,7 @@ light_mode = 1
 
 [node name="PressureSwitch" type="Node2D" unique_id=1638829770]
 script = ExtResource("1_lg6yq")
+signal_delay = 0.1
 
 [node name="CollisionDetection" type="Area2D" parent="." unique_id=659942240]
 collision_layer = 0
@@ -43,4 +45,10 @@ texture = SubResource("AtlasTexture_qsk37")
 offset = Vector2(0, -4)
 hframes = 2
 frame = 1
+metadata/_edit_lock_ = true
+
+[node name="PressSound" type="AudioStreamPlayer2D" parent="." unique_id=436864892]
+stream = ExtResource("3_33cwj")
+volume_db = -4.0
+bus = &"SFX"
 metadata/_edit_lock_ = true

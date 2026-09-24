@@ -27,6 +27,8 @@
 [ext_resource type="Script" uid="uid://bih802klamgo7" path="res://main/player/states/dead.gd" id="18_upuc5"]
 [ext_resource type="Texture2D" uid="uid://c0q27sng3qdlo" path="res://import/environment/light/128x128 textures (41).png" id="19_d8v3v"]
 [ext_resource type="Texture2D" uid="uid://0aunyo7y3aim" path="res://import/entity/human_front_arm_spritesheet.png" id="19_ebh7k"]
+[ext_resource type="AudioStream" uid="uid://b0gl2mfowrjir" path="res://import/audio/sfx/throw.wav" id="23_vwihn"]
+[ext_resource type="AudioStream" uid="uid://bdtspijqfph7d" path="res://import/audio/sfx/sneaking_loop.wav" id="24_uno4r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(10, 22)
@@ -1310,6 +1312,16 @@ bus = &"SFX"
 
 [node name="LandSound" type="AudioStreamPlayer" parent="SFX" unique_id=821120439]
 stream = ExtResource("15_eoovf")
+bus = &"SFX"
+
+[node name="ThrowSound" type="AudioStreamPlayer" parent="SFX" unique_id=1025288764]
+stream = ExtResource("23_vwihn")
+volume_db = 4.0
+bus = &"SFX"
+
+[node name="SneakLoopSound" type="AudioStreamPlayer" parent="SFX" unique_id=503128662]
+stream = ExtResource("24_uno4r")
+volume_db = 20.0
 bus = &"SFX"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]

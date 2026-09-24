@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://o0dtvubixsng" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.gd" id="1_qgdwj"]
 [ext_resource type="Script" uid="uid://dyu7r6bym27r8" path="res://main/components/interact/interactable_area_2d.gd" id="2_x4ffd"]
 [ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="3_x4ffd"]
+[ext_resource type="AudioStream" uid="uid://1mk4xed8ahaj" path="res://import/audio/sfx/button_click.wav" id="4_16igf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b87tm"]
 size = Vector2(8, 8)
@@ -55,4 +56,10 @@ offset = Vector2(4, -4)
 hframes = 3
 vframes = 2
 frame = 5
+metadata/_edit_lock_ = true
+
+[node name="SwitchSound" type="AudioStreamPlayer2D" parent="." unique_id=601345238]
+stream = ExtResource("4_16igf")
+volume_db = -4.0
+bus = &"SFX"
 metadata/_edit_lock_ = true

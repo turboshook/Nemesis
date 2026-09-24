@@ -7,6 +7,7 @@ class_name ToggleSwitch
 @onready var handle_sprite: Sprite2D = $HandleSprite
 @onready var base_sprite: Sprite2D = $BaseSprite
 @onready var highlight_sprite: Sprite2D = $HighlightSprite
+@onready var switch_sound: AudioStreamPlayer2D = $SwitchSound
 
 var _on: bool = false
 
@@ -22,6 +23,7 @@ func _toggle_state() -> void:
 	create_tween().tween_property(handle_sprite, "rotation_degrees", handle_rotate_target, 0.25)
 	highlight_sprite.modulate = ON_COLOR if _on else OFF_COLOR
 	SignalBus.vibration_created.emit(global_position, 1)
+	switch_sound.play(0.16)
 	if signal_delay != 0.0:
 		await get_tree().create_timer(signal_delay).timeout
 	if _on: switched_on.emit()

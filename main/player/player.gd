@@ -22,6 +22,8 @@ const LIGHT_FLICKER_PERIOD: float = 3.0
 @onready var jump_sound: AudioStreamPlayer = $SFX/JumpSound
 @onready var ledge_grab_sound: AudioStreamPlayer = $SFX/LedgeGrabSound
 @onready var land_sound: AudioStreamPlayer = $SFX/LandSound
+@onready var throw_sound: AudioStreamPlayer = $SFX/ThrowSound
+@onready var sneak_loop_sound: AudioStreamPlayer = $SFX/SneakLoopSound
 
 	# NON-SCALE ADJUSTED #
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D

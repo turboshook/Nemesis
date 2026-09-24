@@ -13,6 +13,8 @@ extends Node2D
 @onready var _event_key: String = str(
 		get_parent().get_parent().name, "/", get_parent().name, "/", name
 	)
+@onready var open_sound: AudioStreamPlayer2D = $OpenSound
+@onready var close_sound: AudioStreamPlayer2D = $CloseSound
 
 var _closed: bool = true
 
@@ -35,7 +37,8 @@ func open(instant: bool = false) -> void:
 		create_tween().tween_property(
 			gate_sprite, "position", gate_target_position, 0.25
 		)
-		SignalBus.vibration_created.emit(global_position, 2)
+		open_sound.play(0.4)
+		SignalBus.vibration_created.emit(global_position - Vector2(0.0, 16.0), 2)
 	else: gate_sprite.position = gate_target_position
 
 func close(instant: bool = false) -> void:
@@ -46,7 +49,8 @@ func close(instant: bool = false) -> void:
 		create_tween().tween_property(
 			gate_sprite, "position", Vector2.ZERO, 0.25
 		)
-		SignalBus.vibration_created.emit(global_position, 2)
+		close_sound.play(0.15)
+		SignalBus.vibration_created.emit(global_position - Vector2(0.0, 16.0), 2)
 	else: gate_sprite.position = Vector2.ZERO
 
 func is_closed() -> bool:
