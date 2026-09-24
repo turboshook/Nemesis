@@ -10,7 +10,7 @@ func enter() -> void:
 	state_parent.eye_sprite.self_modulate = state_parent.CHASE_COLOR
 	state_parent.eye_light.color = state_parent.CHASE_COLOR
 	state_parent.navigation_agent.set_target_position(
-		state_parent.player_reference.global_position - state_parent.PLAYER_BODY_CENTER_OFFSET
+		state_parent.player_reference.global_position + state_parent.PLAYER_BODY_CENTER_OFFSET
 	)
 	state_parent.chitter_loop.play(randf_range(0.0, state_parent.chitter_loop.stream.get_length()))
 	state_parent.legs_loop.play(randf_range(0.0, state_parent.legs_loop.stream.get_length()))
@@ -38,9 +38,9 @@ func physics_process(delta: float) -> String:
 	_navigation_refresh_buffer += delta
 	if _navigation_refresh_buffer < 0.25: return "" 
 	_navigation_refresh_buffer -= 0.25
-	if state_parent.global_position.distance_to(state_parent.player_reference.global_position) >= 120.0: return "" 
+	if state_parent.global_position.distance_to(state_parent.player_reference.global_position + state_parent.PLAYER_BODY_CENTER_OFFSET) >= 144.0: return "" 
 	state_parent.navigation_agent.set_target_position(
-		state_parent.player_reference.global_position - state_parent.PLAYER_BODY_CENTER_OFFSET
+		state_parent.player_reference.global_position + state_parent.PLAYER_BODY_CENTER_OFFSET
 	)
 	return ""
 
