@@ -139,26 +139,3 @@ func _on_vibration_detected(vibration_position: Vector2, vibration_priority: int
 	if vibration_priority < detected_vibration_priority: return
 	detected_vibration_position = vibration_position
 	detected_vibration_priority = vibration_priority
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

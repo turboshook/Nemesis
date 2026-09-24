@@ -1,6 +1,7 @@
 extends FSMState
 
 var _navigation_finished_buffer: float = 0.0
+var _wait_target: float = 0.0
 
 func enter() -> void:
 	create_tween().tween_property(
@@ -11,6 +12,7 @@ func enter() -> void:
 	state_parent.navigation_agent.target_position = state_parent.detected_vibration_position
 	state_parent.detected_vibration_position = state_parent.NO_VIBRATION_POSITION
 	_navigation_finished_buffer = 0.0
+	_wait_target = randf_range(3.0, 6.0)
 
 func physics_process(delta: float) -> String:
 	
@@ -40,6 +42,3 @@ func physics_process(delta: float) -> String:
 
 func exit() -> void:
 	state_parent.detected_vibration_priority = 0
-
-
-

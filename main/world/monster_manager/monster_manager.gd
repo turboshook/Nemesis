@@ -53,13 +53,18 @@ func _on_monster_zone_player_entered(entered_zone: MonsterZone) -> void:
 	monster.reset_physics_interpolation()
 	monster.set_paused(false)
 	
-	_start_audio_loop()
+	if not nemesis_room_audio.is_playing(): _start_audio_loop()
 
 @warning_ignore("unused_parameter")
 func _on_monster_zone_player_exited(exited_zone: MonsterZone) -> void:
 	
-	_current_zone.collision_shape.shape.size -= Vector2(8.0, 8.0)
-	_current_zone.collision_shape.position += Vector2(4.0, 4.0)
+	exited_zone.collision_shape.shape.size -= Vector2(8.0, 8.0)
+	exited_zone.collision_shape.position += Vector2(4.0, 4.0)
+	
+	# return if the Player is in another zone 
+	for zone: MonsterZone in monster_zone_container.get_children():
+		if zone.get_overlapping_bodies().size() > 0: return
+	
 	_current_zone = null
 	
 	monster.global_position = Vector2.ZERO
@@ -80,6 +85,3 @@ func _stop_audio_loop() -> void:
 	).finished
 	nemesis_room_audio.stop()
 	monster.passive_loop.stop()
-
-
-
