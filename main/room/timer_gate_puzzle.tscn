@@ -25,7 +25,7 @@ world_handler_data = SubResource("Resource_fqgf4")
 metadata/_custom_type_script = "uid://cysy4s858ldmw"
 
 [node name="RoomGuide" type="Control" parent="." unique_id=1642844919]
-z_index = -1
+z_index = -10
 custom_minimum_size = Vector2(320, 184)
 layout_mode = 3
 anchors_preset = 0

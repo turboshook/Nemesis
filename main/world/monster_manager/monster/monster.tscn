@@ -67,8 +67,9 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ow3n4"]
 size = Vector2(40, 40)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_urlqt"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t5smc"]
 radius = 80.0
+height = 288.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ow3n4"]
 radius = 40.0
@@ -380,6 +381,7 @@ libraries/ = SubResource("AnimationLibrary_wppmn")
 autoplay = &"Tongue"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=151077962]
+visible = false
 shape = SubResource("RectangleShape2D_ow3n4")
 metadata/_edit_lock_ = true
 
@@ -392,9 +394,11 @@ metadata/_custom_type_script = "uid://dnysmema7yf3l"
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChasePlayerDetector" unique_id=1966541401]
-shape = SubResource("CircleShape2D_urlqt")
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_t5smc")
 
 [node name="AttackPlayerDetector" type="Area2D" parent="." unique_id=1577844718]
+visible = false
 position = Vector2(8, -1)
 collision_layer = 0
 collision_mask = 2
@@ -511,8 +515,8 @@ metadata/_edit_lock_ = true
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg5" unique_id=550384303]
 show_behind_parent = true
 position = Vector2(18.000002, -6.914139e-06)
-rotation = 1.5560844
-scale = Vector2(0.99938357, 0.99938357)
+rotation = 1.5560846
+scale = Vector2(0.99938345, 0.99938345)
 texture = SubResource("AtlasTexture_urlqt")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true

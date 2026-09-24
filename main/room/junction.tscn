@@ -6,11 +6,16 @@
 [ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_tjlqv"]
 [ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="4_3fw2q"]
 [ext_resource type="PackedScene" uid="uid://ba7br88hrtbef" path="res://main/environment/ladder.tscn" id="5_tjlqv"]
+[ext_resource type="FontFile" uid="uid://dtvjrgs4r87jq" path="res://import/ui/font/pixel-operator/PixelOperatorMono8.ttf" id="7_1i80w"]
 
 [sub_resource type="Resource" id="Resource_ylewq"]
 script = ExtResource("2_slccb")
 light_level = 1
 metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
+
+[sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
+font = ExtResource("7_1i80w")
+font_size = 8
 
 [node name="Junction" type="Node2D" unique_id=1754580340]
 script = ExtResource("1_cgah6")
@@ -69,6 +74,17 @@ position = Vector2(56, 136)
 
 [node name="Ladder7" parent="Environment" unique_id=1316968421 instance=ExtResource("5_tjlqv")]
 position = Vector2(56, 128)
+
+[node name="Label" type="Label" parent="Environment" unique_id=640798849]
+offset_left = 72.0
+offset_top = 48.0
+offset_right = 248.0
+offset_bottom = 89.0
+text = "Imagine about that much map content again but harder and then an end screen."
+label_settings = SubResource("LabelSettings_hsbjm")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Entities" type="Node2D" parent="." unique_id=885929141]
 metadata/_edit_lock_ = true
