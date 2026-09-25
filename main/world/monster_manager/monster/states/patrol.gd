@@ -1,9 +1,8 @@
 extends FSMState
 
 func enter() -> void:
-	if state_parent.patrol_positions.size() == 0: return
 	state_parent.navigation_agent.set_target_position(
-		state_parent.patrol_positions.pick_random()
+		state_parent.get_next_patrol_position()
 	)
 	state_parent.chitter_loop.play(randf_range(0.0, state_parent.chitter_loop.stream.get_length()))
 	state_parent.legs_loop.play(randf_range(0.0, state_parent.legs_loop.stream.get_length()))

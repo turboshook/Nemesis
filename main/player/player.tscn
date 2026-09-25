@@ -1321,7 +1321,7 @@ bus = &"SFX"
 
 [node name="SneakLoopSound" type="AudioStreamPlayer" parent="SFX" unique_id=503128662]
 stream = ExtResource("24_uno4r")
-volume_db = 20.0
+volume_db = 14.0
 bus = &"SFX"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]

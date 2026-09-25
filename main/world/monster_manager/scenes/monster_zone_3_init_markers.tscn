@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqs3txnqkiymf"]
+
+[node name="MonsterZone3InitMarkers" type="Node2D" unique_id=942899490]
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=468587635]
+position = Vector2(3540, 1636)

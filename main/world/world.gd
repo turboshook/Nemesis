@@ -8,12 +8,14 @@ const WORLD_DARKNESS_VALUES: Array[Color] = [
 ]
 
 @onready var screen_transition_manager: ScreenTransitionManager = $ScreenTransitionManager
+@onready var game_end_screen: Control = $ScreenTransitionManager/GameEndScreen
 @onready var world_darkness: CanvasModulate = $WorldDarkness
 @onready var dust_particles: CPUParticles2D = $DustParticles
 @onready var room_manager: RoomManager = $RoomManager
 @onready var monster_manager: MonsterManager = $MonsterManager
-@onready var world_camera: WorldCamera = $WorldCamera
 @onready var player: Player = $Player
+@onready var world_camera: WorldCamera = $WorldCamera
+@onready var game_end_player_detector: PlayerDetector2D = $GameEndPlayerDetector
 
 var _player_respawn_data: Dictionary = {
 }
@@ -45,6 +47,9 @@ func _ready() -> void:
 		# SIGNALS #
 	room_manager.current_room_changed.connect(_on_current_room_changed)
 	SignalBus.player_reached_checkpoint.connect(_on_player_reached_checkpoint)
+	game_end_player_detector.body_entered.connect(_on_game_end_player_detector_body_entered)
+	
+	AudioManager.play_bgm(0.0)
 	
 	DevUtils.init_command("darkness", _dev_utils_darkness, [DevUtils.ArgTypes.INT])
 	DevUtils.init_command("rooms", _dev_utils_get_room_keys)
@@ -83,6 +88,23 @@ func _on_player_died() -> void:
 	player.set_dead(false)
 	await get_tree().create_timer(1.0).timeout
 	screen_transition_manager.screen_fade_in(0.5)
+
+func _on_game_end_player_detector_body_entered(_body: Node2D) -> void:
+	AudioManager.stop_bgm(0.0)
+	player.set_physics_process(false)
+	monster_manager.monster.set_process(false)
+	monster_manager.monster.set_physics_process(false)
+	monster_manager.monster.continuous_animations.stop()
+	monster_manager.monster.passive_loop.stop()
+	monster_manager.monster.chitter_loop.stop()
+	monster_manager.monster.legs_loop.stop()
+	await game_end_screen.play_animation()
+	await screen_transition_manager.screen_fade_out(3.0).finished
+	await create_tween().tween_property(
+		monster_manager.nemesis_room_audio, "volume_linear", 0.0, 1.0
+	).finished
+	monster_manager.nemesis_room_audio.stop()
+	#get_tree().reload_current_scene()
 
 func _dev_utils_darkness(level: int) -> void:
 	level = clamp(level, 0, WORLD_DARKNESS_VALUES.size() - 1)

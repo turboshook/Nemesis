@@ -330,8 +330,8 @@ font_size = 8
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_ow3n4")
-patrol_speed_ratio = 0.75
-chase_speed_ratio = 1.1
+patrol_speed_ratio = 0.7000000000000001
+investigate_speed_ratio = 0.9
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=1411125290]
 script = ExtResource("2_fbt0t")
@@ -387,6 +387,7 @@ shape = SubResource("RectangleShape2D_ow3n4")
 metadata/_edit_lock_ = true
 
 [node name="ChasePlayerDetector" type="Area2D" parent="." unique_id=817497653]
+visible = false
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("11_urlqt")
@@ -399,6 +400,7 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_t5smc")
 
 [node name="AttackPlayerDetector" type="Area2D" parent="." unique_id=1577844718]
+visible = false
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("11_urlqt")
@@ -472,8 +474,8 @@ flip_v = true
 
 [node name="Leg3" type="Sprite2D" parent="LegSprites" unique_id=1737726004]
 position = Vector2(-14, 11)
-rotation = -2.951885
-scale = Vector2(0.99989325, 0.99989325)
+rotation = -2.9518867
+scale = Vector2(0.9998926, 0.9998926)
 texture = SubResource("AtlasTexture_wppmn")
 offset = Vector2(7, -2)
 flip_v = true
@@ -481,8 +483,8 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg3" unique_id=2146708066]
 show_behind_parent = true
-position = Vector2(11.999993, -9.536743e-07)
-rotation = -1.2158693
+position = Vector2(11.999989, 9.536743e-07)
+rotation = -1.2158663
 scale = Vector2(0.9999909, 0.9999909)
 texture = SubResource("AtlasTexture_tuc1c")
 offset = Vector2(7, -2)
@@ -591,8 +593,8 @@ modification_stack = SubResource("SkeletonModificationStack2D_84cwt")
 [node name="Leg0" type="Bone2D" parent="Skeleton2D" unique_id=1316740009]
 visible = false
 position = Vector2(-9, -12)
-rotation = -2.583692
-scale = Vector2(0.9999868, 0.9999868)
+rotation = -2.2455838
+scale = Vector2(0.99998677, 0.99998677)
 rest = Transform2D(-0.6247231, -0.7808294, 0.7808294, -0.6247231, -9, -12)
 metadata/_local_pose_override_enabled_ = true
 
@@ -600,9 +602,9 @@ metadata/_local_pose_override_enabled_ = true
 remote_path = NodePath("../../../LegSprites/Leg0")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg0" unique_id=2115616573]
-position = Vector2(18, 0)
-rotation = -1.7768854
-scale = Vector2(0.99999803, 0.99999803)
+position = Vector2(17.999998, -6.67572e-06)
+rotation = -2.1413648
+scale = Vector2(0.9999982, 0.9999982)
 rest = Transform2D(-0.54010963, -0.84159255, 0.84159255, -0.54010963, 17.999998, -6.67572e-06)
 auto_calculate_length_and_angle = false
 length = 20.0
@@ -624,19 +626,19 @@ metadata/_edit_lock_ = true
 [node name="Leg1" type="Bone2D" parent="Skeleton2D" unique_id=110400030]
 visible = false
 position = Vector2(-8, -3)
-rotation = -2.3440151
-scale = Vector2(0.99993867, 0.99993867)
-rest = Transform2D(-0.89112425, -0.4536236, 0.4536236, -0.89112425, -8, -3)
+rotation = -2.5862498
+scale = Vector2(0.99993837, 0.99993837)
+rest = Transform2D(-0.8496674, -0.5272021, 0.5272021, -0.8496674, -8, -3)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg1" unique_id=173093687]
 remote_path = NodePath("../../../LegSprites/Leg1")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg1" unique_id=1973074336]
-position = Vector2(10, 0)
-rotation = -1.5079898
-scale = Vector2(0.99962217, 0.99962217)
-rest = Transform2D(0.42928293, -0.9027523, 0.9027523, 0.42928293, 9.999999, 5.9604645e-06)
+position = Vector2(10.000004, 7.1525574e-06)
+rotation = -1.3795933
+scale = Vector2(0.9996222, 0.9996222)
+rest = Transform2D(0.18996839, -0.98140544, 0.98140544, 0.18996839, 10.000004, 7.1525574e-06)
 metadata/_edit_lock_ = true
 metadata/_local_pose_override_enabled_ = true
 
@@ -654,8 +656,8 @@ metadata/_edit_lock_ = true
 [node name="Leg2" type="Bone2D" parent="Skeleton2D" unique_id=201712267]
 visible = false
 position = Vector2(-11, 5)
-rotation = -2.989659
-scale = Vector2(0.9999078, 0.9999078)
+rotation = -2.7119179
+scale = Vector2(0.9999077, 0.9999077)
 rest = Transform2D(-0.9090174, -0.4165367, 0.4165367, -0.9090174, -11, 5)
 metadata/_local_pose_override_enabled_ = true
 
@@ -663,9 +665,9 @@ metadata/_local_pose_override_enabled_ = true
 remote_path = NodePath("../../../LegSprites/Leg2")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg2" unique_id=555721299]
-position = Vector2(12, 0)
-rotation = -1.8290848
-scale = Vector2(0.99999183, 0.99999183)
+position = Vector2(11.999995, 1.9073486e-06)
+rotation = -1.9928205
+scale = Vector2(0.9999915, 0.9999915)
 rest = Transform2D(-0.40960437, -0.9122539, 0.9122539, -0.40960437, 11.999995, 1.9073486e-06)
 metadata/_local_pose_override_enabled_ = true
 
@@ -682,8 +684,8 @@ bone_angle = 0.0
 [node name="Leg3" type="Bone2D" parent="Skeleton2D" unique_id=308369823]
 visible = false
 position = Vector2(-14, 11)
-rotation = 2.9051123
-scale = Vector2(0.99989396, 0.99989396)
+rotation = -2.951885
+scale = Vector2(0.99989325, 0.99989325)
 rest = Transform2D(-0.9819546, -0.18855162, 0.18855162, -0.9819546, -14, 11)
 metadata/_local_pose_override_enabled_ = true
 
@@ -691,9 +693,9 @@ metadata/_local_pose_override_enabled_ = true
 remote_path = NodePath("../../../LegSprites/Leg3")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg3" unique_id=2060766708]
-position = Vector2(11.999998, 9.536743e-07)
-rotation = -0.97722083
-scale = Vector2(0.99999094, 0.99999094)
+position = Vector2(11.999994, -9.536743e-07)
+rotation = -1.2158693
+scale = Vector2(0.9999909, 0.9999909)
 rest = Transform2D(0.34751877, -0.9376633, 0.9376633, 0.34751877, 11.999994, -9.536743e-07)
 metadata/_local_pose_override_enabled_ = true
 
@@ -710,8 +712,8 @@ bone_angle = 0.0
 [node name="Leg4" type="Bone2D" parent="Skeleton2D" unique_id=563405098]
 visible = false
 position = Vector2(11, -11)
-rotation = -0.64122146
-scale = Vector2(0.999958, 0.999958)
+rotation = -0.7288437
+scale = Vector2(0.9999579, 0.9999579)
 rest = Transform2D(0.7459136, -0.6659795, 0.6659795, 0.7459136, 11, -11)
 metadata/_local_pose_override_enabled_ = true
 
@@ -719,9 +721,9 @@ metadata/_local_pose_override_enabled_ = true
 remote_path = NodePath("../../../LegSprites/Leg4")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg4" unique_id=1815073111]
-position = Vector2(18, 0)
-rotation = 2.0702481
-scale = Vector2(0.99999815, 0.99999815)
+position = Vector2(17.999996, 2.3841858e-06)
+rotation = 2.2586584
+scale = Vector2(0.9999979, 0.9999979)
 rest = Transform2D(-0.63488555, 0.7726035, -0.7726035, -0.63488555, 17.999996, 2.3841858e-06)
 metadata/_local_pose_override_enabled_ = true
 
@@ -738,8 +740,8 @@ bone_angle = 0.0
 [node name="Leg5" type="Bone2D" parent="Skeleton2D" unique_id=983285380]
 visible = false
 position = Vector2(10, -3)
-rotation = 0.41911882
-scale = Vector2(0.9999033, 0.9999033)
+rotation = -0.41896743
+scale = Vector2(0.99990314, 0.99990314)
 rest = Transform2D(0.91342103, -0.406778, 0.406778, 0.91342103, 10, -3)
 metadata/_local_pose_override_enabled_ = true
 
@@ -747,9 +749,9 @@ metadata/_local_pose_override_enabled_ = true
 remote_path = NodePath("../../../LegSprites/Leg5")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg5" unique_id=345811757]
-position = Vector2(18, 0)
-rotation = 1.7066662
-scale = Vector2(0.99938244, 0.99938244)
+position = Vector2(18.000002, -6.914139e-06)
+rotation = 1.5560846
+scale = Vector2(0.9993833, 0.9993833)
 rest = Transform2D(0.014702094, 0.9992753, -0.9992753, 0.014702094, 18.000002, -6.914139e-06)
 metadata/_edit_lock_ = true
 metadata/_local_pose_override_enabled_ = true
@@ -767,18 +769,19 @@ metadata/_edit_lock_ = true
 
 [node name="Leg6" type="Bone2D" parent="Skeleton2D" unique_id=238854282]
 position = Vector2(12, 9)
-rotation = -0.66231674
-scale = Vector2(0.9999514, 0.9999514)
-rest = Transform2D(0.96966136, -0.24423052, 0.24423052, 0.96966136, 12, 9)
+rotation = -0.24675435
+scale = Vector2(0.9999509, 0.9999509)
+rest = Transform2D(0.96966267, -0.24424592, 0.24424592, 0.96966267, 12, 9)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg6" unique_id=1566706090]
 remote_path = NodePath("../../../LegSprites/Leg6")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg6" unique_id=772204144]
-position = Vector2(12, 0)
-scale = Vector2(1.0000052, 1.0000052)
-rest = Transform2D(0.14595248, 0.9892888, -0.9892888, 0.14595248, 12.000126, -9.536743e-06)
+position = Vector2(11.999987, 2.193451e-05)
+rotation = 1.4243308
+scale = Vector2(1.0000032, 1.0000032)
+rest = Transform2D(0.14594287, 0.98929626, -0.98929626, 0.14594287, 11.999987, 2.193451e-05)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg6/LegSegment" unique_id=573264744]

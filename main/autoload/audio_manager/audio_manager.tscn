@@ -8,5 +8,4 @@ script = ExtResource("1_cshc2")
 
 [node name="BGMStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=908107898]
 stream = ExtResource("2_l6lus")
-autoplay = true
 bus = &"Music"

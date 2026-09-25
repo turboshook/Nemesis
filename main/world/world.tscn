@@ -3,16 +3,21 @@
 [ext_resource type="Script" uid="uid://yejrv1lwe7cg" path="res://main/world/world.gd" id="1_3xpkk"]
 [ext_resource type="PackedScene" uid="uid://bw7a10r803psb" path="res://main/player/player.tscn" id="2_76wn5"]
 [ext_resource type="Script" uid="uid://cl7cd73bbbynn" path="res://main/world/room_manager/utils/room_manager.gd" id="2_276oa"]
+[ext_resource type="PackedScene" uid="uid://765ixrt6hd4c" path="res://main/ui/game_end_screen/game_end_screen.tscn" id="3_4ttqp"]
 [ext_resource type="Script" uid="uid://bomnn6bsusg33" path="res://main/world/utils/world_camera.gd" id="3_276oa"]
-[ext_resource type="PackedScene" uid="uid://bepnp688d42ra" path="res://main/room/entrance_hall.tscn" id="5_s4xge"]
+[ext_resource type="PackedScene" uid="uid://bepnp688d42ra" path="res://main/world/room/entrance_hall.tscn" id="5_s4xge"]
 [ext_resource type="PackedScene" uid="uid://roblogg7o3fv" path="res://main/world/monster_manager/monster_manager.tscn" id="6_54tnd"]
 [ext_resource type="PackedScene" uid="uid://xvnybqw7ocxv" path="res://main/world/utils/dust_particles.tscn" id="7_1cwov"]
 [ext_resource type="PackedScene" uid="uid://cf2u4q6uej65i" path="res://main/utils/screen_transition_manager/screen_transition_manager.tscn" id="8_s4xge"]
+[ext_resource type="Script" uid="uid://dnysmema7yf3l" path="res://main/components/player_detector/player_detector_2d.gd" id="9_cqqpl"]
 
 [node name="World" type="Node2D" unique_id=387835026]
 script = ExtResource("1_3xpkk")
 
 [node name="ScreenTransitionManager" parent="." unique_id=442945439 instance=ExtResource("8_s4xge")]
+
+[node name="GameEndScreen" parent="ScreenTransitionManager" unique_id=174488491 instance=ExtResource("3_4ttqp")]
+z_index = -1
 
 [node name="WorldDarkness" type="CanvasModulate" parent="." unique_id=1773361761]
 
@@ -35,3 +40,15 @@ world_camera = NodePath("../WorldCamera")
 process_callback = 0
 script = ExtResource("3_276oa")
 metadata/_custom_type_script = "uid://bomnn6bsusg33"
+
+[node name="GameEndPlayerDetector" type="Area2D" parent="." unique_id=1882156773]
+position = Vector2(4752, 1520)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_cqqpl")
+supplement_with_ray_cast = false
+metadata/_custom_type_script = "uid://dnysmema7yf3l"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GameEndPlayerDetector" unique_id=656376110]
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 72, -64, 72, -64, 56, -16, 56)
+metadata/_edit_lock_ = true

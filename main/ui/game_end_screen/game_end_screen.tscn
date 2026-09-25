@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://765ixrt6hd4c"]
+
+[ext_resource type="Script" uid="uid://dbaqwkctenhah" path="res://main/ui/game_end_screen/game_end_screen.gd" id="1_oadpk"]
+[ext_resource type="Shader" uid="uid://qegq04myo8tt" path="res://main/shaders/canvas_item/rgb_invert.gdshader" id="2_v2qne"]
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="4_qnu4q"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aa78m"]
+shader = ExtResource("2_v2qne")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa78m"]
+atlas = ExtResource("4_qnu4q")
+region = Rect2(0, 256, 304, 64)
+
+[node name="GameEndScreen" type="Control" unique_id=174488491]
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 320.0
+offset_bottom = 180.0
+script = ExtResource("1_oadpk")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1337973598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+metadata/_edit_lock_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=661945353]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="TextureRect" parent="CenterContainer" unique_id=9118035]
+visible = false
+material = SubResource("ShaderMaterial_aa78m")
+layout_mode = 2
+texture = SubResource("AtlasTexture_aa78m")
+stretch_mode = 2

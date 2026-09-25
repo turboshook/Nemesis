@@ -58,7 +58,8 @@ var _target_animate_buffer_time: float = 0.0
 
 	# MonsterManager Injections #
 var zone_rect: Rect2 = Rect2(0.0, 0.0, 0.0, 0.0)
-var patrol_positions: Array[Vector2] = []
+var _patrol_positions: Array[Vector2] = []
+var _patrol_index: int = 0
 
 func _ready() -> void:
 	
@@ -98,12 +99,6 @@ func _process(delta: float) -> void:
 		_target_animate_buffer_time = randf_range(1.0, 3.0)
 		_animate_buffer_time = 0.0
 	
-	#_light_flicker_time += delta
-	#var sine_value: float = sin(_light_flicker_time * TAU / 1.0)
-	#var target_scale: float = lerp(0.9, 1.0, (sine_value + 1.0) * 0.5)
-	#eye_light.scale = Vector2.ONE * target_scale
-	#if _light_flicker_time >= 1.0: _light_flicker_time -= 1.0
-	
 	state_name_label.text = finite_state_machine.current_state.name
 
 func _update_ik_targets() -> void:
@@ -123,19 +118,32 @@ func _physics_process(delta: float) -> void:
 	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME: return
 	_navigation_test_refresh_buffer = min(_navigation_test_refresh_buffer + delta, NAVIGATION_TEST_REFRESH_TIME)
 
+func set_patrol_positions(patrol_positions: Array[Vector2]) -> void:
+	_patrol_positions = patrol_positions
+	_patrol_index = 0
+
+func get_next_patrol_position() -> Vector2:
+	if _patrol_positions.size() == 0: return global_position
+	if _patrol_index >= _patrol_positions.size() - 1:
+		_patrol_index = 0
+	else: _patrol_index += 1
+	return _patrol_positions[_patrol_index]
+
 func can_see_player() -> bool:
 	return chase_player_detector.can_see_player() and not player_reference.is_dead()
 
 func set_paused(set_value: bool) -> void:
 	_paused = set_value
-	if _paused: finite_state_machine.change_state("Pause")
+	for i: int in range(ik_targets.size()):
+		var marker: Marker2D = ik_targets[i]
+		marker.position = _ik_data[i]["marker_initial_position"]
+	if not _paused: return 
+	finite_state_machine.change_state("Pause")
 
 func is_paused() -> bool:
 	return _paused
 
-@warning_ignore("unused_parameter")
 func _on_vibration_detected(vibration_position: Vector2, vibration_priority: int) -> void:
-	# check vibration strength somehow
 	if not zone_rect.has_point(vibration_position): return
 	if vibration_priority < detected_vibration_priority: return
 	detected_vibration_position = vibration_position

@@ -1,0 +1,97 @@
+[gd_scene format=4 uid="uid://n7ngq00k0hn6"]
+
+[ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_hbjtw"]
+[ext_resource type="Script" uid="uid://bkqgx3kcyhx8k" path="res://main/world/room_manager/utils/world_handler_data.gd" id="2_3iq5g"]
+[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_gkgh8"]
+[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_unkld"]
+[ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="4_gkgh8"]
+[ext_resource type="PackedScene" uid="uid://b04sy0fw34nn5" path="res://main/environment/gate/gate.tscn" id="5_vhdeq"]
+[ext_resource type="PackedScene" uid="uid://400xc4mc0cwp" path="res://main/environment/interactables/switch/hold_switch/hold_switch.tscn" id="6_s4bmp"]
+[ext_resource type="PackedScene" uid="uid://ba7br88hrtbef" path="res://main/environment/ladder.tscn" id="7_s4bmp"]
+[ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="8_y8e18"]
+
+[sub_resource type="Resource" id="Resource_yidkg"]
+script = ExtResource("2_3iq5g")
+light_level = 3
+metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
+
+[node name="StressGate" type="Node2D" unique_id=692428300]
+script = ExtResource("1_hbjtw")
+world_handler_data = SubResource("Resource_yidkg")
+metadata/_custom_type_script = "uid://cysy4s858ldmw"
+
+[node name="RoomGuide" type="Control" parent="." unique_id=1562435718]
+z_index = -10
+custom_minimum_size = Vector2(320, 184)
+layout_mode = 3
+anchors_preset = 0
+metadata/_edit_lock_ = true
+
+[node name="BackgroundGrid" type="TextureRect" parent="RoomGuide" unique_id=1630456009]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_gkgh8")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="ScreenGrid" type="TextureRect" parent="RoomGuide" unique_id=1510903774]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("3_unkld")
+stretch_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="Utils" type="Node2D" parent="." unique_id=2105536253]
+metadata/_edit_lock_ = true
+
+[node name="Environment" type="Node2D" parent="." unique_id=1955982169]
+metadata/_edit_lock_ = true
+
+[node name="TestWallTileMap" parent="Environment" unique_id=1891051260 instance=ExtResource("4_gkgh8")]
+tile_map_data = PackedByteArray("AAAAAAsAAAAAAAAAAAAAAAwAAAAAAAEAAAAAAA0AAAAAAAEAAAAAAA4AAAAAAAEAAAAAAA8AAAAAAAEAAAAAABAAAAAAAAEAAAAAABEAAAAAAAEAAAAAABIAAAAAAAEAAAAAABMAAAAAAAEAAAAAABQAAAAAAAEAAAAAABUAAAAAAAEAAAAnAAAAAAACAAAAAAAmAAAAAAAAAAAAAAAnABYAAAACAAIAAAAnABUAAAACAAEAAAAnABQAAAACAAAAAAAnAA8AAAACAAIAAAAnAA4AAAACAAEAAAAnAA0AAAACAAEAAAAnAAwAAAACAAEAAAAnAAsAAAACAAEAAAAnAAoAAAACAAEAAAAnAAkAAAACAAEAAAAnAAgAAAACAAEAAAAnAAcAAAACAAEAAAAnAAYAAAACAAEAAAAnAAUAAAACAAEAAAAnAAQAAAACAAEAAAAnAAMAAAACAAEAAAAnAAIAAAACAAEAAAAnAAEAAAACAAEAAAAAABYAAAAAAAIAAAABABYAAAABAAIAAAACABYAAAABAAIAAAADABYAAAABAAIAAAAEABYAAAABAAIAAAAFABYAAAABAAIAAAAGABYAAAABAAIAAAAHABYAAAABAAIAAAAIABYAAAABAAIAAAAJABYAAAABAAIAAAAKABYAAAABAAIAAAALABYAAAACAAIAAAAOABYAAAAAAAIAAAAPABYAAAABAAIAAAAQABYAAAABAAIAAAARABYAAAABAAIAAAASABYAAAABAAIAAAATABYAAAABAAIAAAAUABYAAAABAAIAAAAVABYAAAABAAIAAAAWABYAAAABAAIAAAAXABYAAAABAAIAAAAYABYAAAABAAIAAAAZABYAAAABAAIAAAAaABYAAAABAAIAAAAbABYAAAABAAIAAAAcABYAAAABAAIAAAAdABYAAAABAAIAAAAeABYAAAABAAIAAAAfABYAAAABAAIAAAAgABYAAAABAAIAAAAhABYAAAABAAIAAAAiABYAAAABAAIAAAAjABYAAAABAAIAAAAkABYAAAABAAIAAAAlABYAAAABAAIAAAAmABYAAAABAAIAAAAmABUAAAABAAEAAAAlABUAAAABAAEAAAAkABUAAAABAAEAAAAjABUAAAABAAEAAAAiABUAAAABAAEAAAAhABUAAAABAAEAAAAgABUAAAABAAEAAAAfABUAAAABAAEAAAAeABUAAAABAAEAAAAdABUAAAABAAEAAAAcABUAAAABAAEAAAAbABUAAAABAAEAAAAaABUAAAABAAEAAAAZABUAAAABAAEAAAAYABUAAAABAAEAAAAXABUAAAABAAEAAAAWABUAAAABAAEAAAAVABUAAAABAAEAAAAUABUAAAABAAEAAAATABUAAAABAAEAAAASABUAAAABAAEAAAARABUAAAABAAEAAAAQABUAAAABAAEAAAAPABUAAAABAAEAAAAOABUAAAAAAAEAAAALABUAAAACAAEAAAAKABUAAAABAAEAAAAJABUAAAABAAEAAAAIABUAAAABAAEAAAAHABUAAAABAAEAAAAGABUAAAABAAEAAAAFABUAAAABAAEAAAAEABUAAAABAAEAAAADABUAAAABAAEAAAACABUAAAABAAEAAAABABUAAAABAAEAAAABABQAAAAFAAIAAAACABQAAAABAAAAAAADABQAAAABAAAAAAAEABQAAAABAAAAAAAFABQAAAABAAAAAAAGABQAAAABAAAAAAAHABQAAAABAAAAAAAIABQAAAABAAAAAAAJABQAAAABAAAAAAAKABQAAAABAAAAAAALABQAAAACAAAAAAAOABQAAAAAAAAAAAAPABQAAAABAAAAAAAQABQAAAABAAAAAAARABQAAAABAAAAAAASABQAAAABAAAAAAATABQAAAABAAAAAAAUABQAAAABAAAAAAAVABQAAAABAAAAAAAWABQAAAABAAAAAAAXABQAAAABAAAAAAAYABQAAAABAAAAAAAZABQAAAABAAAAAAAaABQAAAABAAAAAAAbABQAAAABAAAAAAAcABQAAAABAAAAAAAdABQAAAABAAAAAAAeABQAAAABAAAAAAAfABQAAAABAAAAAAAgABQAAAABAAAAAAAhABQAAAABAAAAAAAiABQAAAABAAAAAAAjABQAAAABAAAAAAAkABQAAAABAAAAAAAlABQAAAABAAAAAAAmABQAAAABAAAAAAAmAAEAAAAAAAEAAAAmAAIAAAAAAAEAAAAmAAMAAAAAAAEAAAAmAAQAAAAAAAEAAAAmAAUAAAAAAAEAAAAmAAYAAAAAAAEAAAAmAAcAAAAAAAEAAAAmAAgAAAAAAAEAAAAmAAkAAAAAAAEAAAAmAAoAAAAAAAEAAAAmAAsAAAAAAAEAAAAmAAwAAAAAAAEAAAAmAA0AAAAAAAEAAAAmAA4AAAAAAAEAAAAmAA8AAAAAAAIAAAABAAsAAAACAAAAAAABAAwAAAACAAEAAAABAA0AAAACAAEAAAABAA4AAAACAAEAAAABAA8AAAACAAEAAAABABAAAAACAAEAAAABABEAAAACAAEAAAABABIAAAACAAEAAAABABMAAAACAAEAAAA=")
+
+[node name="Gate" parent="Environment" unique_id=1805668096 node_paths=PackedStringArray("_switch") instance=ExtResource("5_vhdeq")]
+position = Vector2(304, 160)
+_switch = NodePath("../HoldSwitch")
+
+[node name="HoldSwitch" parent="Environment" unique_id=1183254928 instance=ExtResource("6_s4bmp")]
+position = Vector2(224, 152)
+_energy_build_time = 7.0
+
+[node name="Ladder" parent="Environment" unique_id=275022745 instance=ExtResource("7_s4bmp")]
+position = Vector2(96, 176)
+
+[node name="Ladder2" parent="Environment" unique_id=445064546 instance=ExtResource("7_s4bmp")]
+position = Vector2(96, 168)
+
+[node name="Ladder3" parent="Environment" unique_id=1247019176 instance=ExtResource("7_s4bmp")]
+position = Vector2(96, 160)
+
+[node name="Ladder4" parent="Environment" unique_id=472085000 instance=ExtResource("7_s4bmp")]
+position = Vector2(96, 152)
+
+[node name="Ladder5" parent="Environment" unique_id=1230070550 instance=ExtResource("7_s4bmp")]
+position = Vector2(96, 144)
+
+[node name="WallTorch" parent="Environment" unique_id=709042941 instance=ExtResource("8_y8e18")]
+position = Vector2(192, 64)
+
+[node name="WallTorch4" parent="Environment" unique_id=1122980633 instance=ExtResource("8_y8e18")]
+position = Vector2(256, 64)
+
+[node name="WallTorch5" parent="Environment" unique_id=834831650 instance=ExtResource("8_y8e18")]
+position = Vector2(288, 136)
+
+[node name="WallTorch2" parent="Environment" unique_id=689735041 instance=ExtResource("8_y8e18")]
+position = Vector2(128, 64)
+
+[node name="WallTorch3" parent="Environment" unique_id=314391425 instance=ExtResource("8_y8e18")]
+position = Vector2(64, 64)
+
+[node name="Entities" type="Node2D" parent="." unique_id=1765092110]
+metadata/_edit_lock_ = true
+
+[node name="InstanceContainer" type="Node2D" parent="." unique_id=1331897221]
+metadata/_edit_lock_ = true

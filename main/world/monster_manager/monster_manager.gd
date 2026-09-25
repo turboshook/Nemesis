@@ -48,7 +48,7 @@ func _on_monster_zone_player_entered(entered_zone: MonsterZone) -> void:
 	
 	# give zone-specific data to monster scene
 	monster.global_position = selected_position
-	monster.patrol_positions = zone_data.patrol_positions
+	monster.set_patrol_positions(zone_data.patrol_positions)
 	monster.zone_rect = zone_data.rect
 	monster.reset_physics_interpolation()
 	monster.set_paused(false)

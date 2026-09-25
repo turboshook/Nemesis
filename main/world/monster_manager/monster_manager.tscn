@@ -10,12 +10,20 @@
 [ext_resource type="PackedScene" uid="uid://v4ryjvaidg5p" path="res://main/world/monster_manager/scenes/zone_0_patrol_markers.tscn" id="9_wkrmf"]
 [ext_resource type="PackedScene" uid="uid://bbhchi6nd6fc1" path="res://main/world/monster_manager/scenes/zone_1_init_markers.tscn" id="10_feqyq"]
 [ext_resource type="PackedScene" uid="uid://cp65beqsh5i06" path="res://main/world/monster_manager/scenes/zone_1_patrol_markers.tscn" id="11_iwkui"]
-[ext_resource type="NavigationPolygon" uid="uid://ou04nd3c6epm" path="res://main/world/monster_manager/resources/monster_zone_0_navigation_region.tres" id="11_sgvk2"]
+[ext_resource type="NavigationPolygon" uid="uid://ou04nd3c6epm" path="res://main/world/monster_manager/resources/monster_zone_0_navigation_polygon.tres" id="11_sgvk2"]
 [ext_resource type="PackedScene" uid="uid://ca4safwd5f21d" path="res://main/world/monster_manager/scenes/monster_zone_0_init_markers.tscn" id="11_uhfya"]
 [ext_resource type="PackedScene" uid="uid://dej3ahex6sk5a" path="res://main/world/monster_manager/scenes/monster_zone_0_patrol_markers.tscn" id="12_sgvk2"]
-[ext_resource type="NavigationPolygon" uid="uid://cj8le3jojktt3" path="res://main/world/monster_manager/resources/monster_zone_1_navigation_region.tres" id="14_sgvk2"]
+[ext_resource type="NavigationPolygon" uid="uid://cj8le3jojktt3" path="res://main/world/monster_manager/resources/monster_zone_1_navigation_polygon.tres" id="14_sgvk2"]
 [ext_resource type="PackedScene" uid="uid://ba0fl04y4fo3t" path="res://main/world/monster_manager/scenes/monster_zone_1_init_markers.tscn" id="15_tybbw"]
 [ext_resource type="PackedScene" uid="uid://bwmyabt53h3fs" path="res://main/world/monster_manager/scenes/monster_zone_1_patrol_markers.tscn" id="16_yh875"]
+[ext_resource type="NavigationPolygon" uid="uid://f2c86pckd4c7" path="res://main/world/monster_manager/resources/monster_zone_2_navigation_polygon.tres" id="17_h3j78"]
+[ext_resource type="PackedScene" uid="uid://c4tp80kwoh84x" path="res://main/world/monster_manager/scenes/monster_zone_2_init_markers.tscn" id="17_k6vfm"]
+[ext_resource type="PackedScene" uid="uid://bibt783k8d15v" path="res://main/world/monster_manager/scenes/monster_zone_2_patrol_markers.tscn" id="18_h3j78"]
+[ext_resource type="PackedScene" uid="uid://bqs3txnqkiymf" path="res://main/world/monster_manager/scenes/monster_zone_3_init_markers.tscn" id="20_anoq3"]
+[ext_resource type="NavigationPolygon" uid="uid://ba571ab17fgje" path="res://main/world/monster_manager/resources/monster_zone_3_navigation_polygon.tres" id="20_x4nkp"]
+[ext_resource type="NavigationPolygon" uid="uid://jcstr0ilu0ip" path="res://main/world/monster_manager/resources/monster_zone_4_navigation_polygon.tres" id="22_76yqp"]
+[ext_resource type="PackedScene" uid="uid://drbkkylxpgchb" path="res://main/world/monster_manager/scenes/monster_zone_4_init_markers.tscn" id="22_0743t"]
+[ext_resource type="PackedScene" uid="uid://dc67unekrfhl7" path="res://main/world/monster_manager/scenes/monster_zone_4_patrol_markers.tscn" id="23_76yqp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dhymt"]
 size = Vector2(640, 368)
@@ -28,6 +36,15 @@ size = Vector2(624, 168)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
 size = Vector2(624, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anoq3"]
+size = Vector2(624, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rh7pc"]
+size = Vector2(632, 168)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wyfqb"]
+size = Vector2(320, 184)
 
 [node name="MonsterManager" type="Node2D" unique_id=1566836254]
 script = ExtResource("1_h064x")
@@ -139,3 +156,78 @@ metadata/_edit_lock_ = true
 [node name="MonsterZone1InitMarkers" parent="MonsterZoneContainer/MonsterZone1" unique_id=355779704 instance=ExtResource("15_tybbw")]
 
 [node name="MonsterZone1PatrolMarkers" parent="MonsterZoneContainer/MonsterZone1" unique_id=865878153 instance=ExtResource("16_yh875")]
+
+[node name="MonsterZone2" type="Area2D" parent="MonsterZoneContainer" unique_id=782828853 node_paths=PackedStringArray("collision_shape", "navigation_region", "init_markers_container", "patrol_markers_container")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_fd6y0")
+collision_shape = NodePath("CollisionShape2D")
+navigation_region = NodePath("NavigationRegion2D")
+init_markers_container = NodePath("MonsterZone2InitMarkers")
+patrol_markers_container = NodePath("MonsterZone2PatrolMarkers")
+metadata/_custom_type_script = "uid://blgryrlrpi0d0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/MonsterZone2" unique_id=71940060]
+position = Vector2(3520, 1840)
+shape = SubResource("RectangleShape2D_anoq3")
+metadata/_edit_lock_ = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="MonsterZoneContainer/MonsterZone2" unique_id=1524464215]
+navigation_polygon = ExtResource("17_h3j78")
+metadata/_edit_lock_ = true
+
+[node name="MonsterZone2InitMarkers" parent="MonsterZoneContainer/MonsterZone2" unique_id=721479436 instance=ExtResource("17_k6vfm")]
+metadata/_edit_lock_ = true
+
+[node name="MonsterZone2PatrolMarkers" parent="MonsterZoneContainer/MonsterZone2" unique_id=1281771449 instance=ExtResource("18_h3j78")]
+metadata/_edit_lock_ = true
+
+[node name="MonsterZone3" type="Area2D" parent="MonsterZoneContainer" unique_id=1888194699 node_paths=PackedStringArray("collision_shape", "navigation_region", "init_markers_container", "patrol_markers_container")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_fd6y0")
+collision_shape = NodePath("CollisionShape2D")
+navigation_region = NodePath("NavigationRegion2D")
+init_markers_container = NodePath("MonsterZone3InitMarkers")
+patrol_markers_container = NodePath("MonsterZone3PatrolMarkers")
+metadata/_custom_type_script = "uid://blgryrlrpi0d0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/MonsterZone3" unique_id=1303916918]
+position = Vector2(3844, 1564)
+shape = SubResource("RectangleShape2D_rh7pc")
+metadata/_edit_lock_ = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="MonsterZoneContainer/MonsterZone3" unique_id=1096246673]
+navigation_polygon = ExtResource("20_x4nkp")
+metadata/_edit_lock_ = true
+
+[node name="MonsterZone3InitMarkers" parent="MonsterZoneContainer/MonsterZone3" unique_id=942899490 instance=ExtResource("20_anoq3")]
+metadata/_edit_lock_ = true
+
+[node name="MonsterZone3PatrolMarkers" type="Node2D" parent="MonsterZoneContainer/MonsterZone3" unique_id=53689541]
+metadata/_edit_lock_ = true
+
+[node name="MonsterZone4" type="Area2D" parent="MonsterZoneContainer" unique_id=1319939441 node_paths=PackedStringArray("collision_shape", "navigation_region", "init_markers_container", "patrol_markers_container")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("7_fd6y0")
+collision_shape = NodePath("CollisionShape2D")
+navigation_region = NodePath("NavigationRegion2D")
+init_markers_container = NodePath("MonsterZone4InitMarkers")
+patrol_markers_container = NodePath("MonsterZone4PatrolMarkers")
+metadata/_custom_type_script = "uid://blgryrlrpi0d0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/MonsterZone4" unique_id=1143102464]
+position = Vector2(4640, 1564)
+shape = SubResource("RectangleShape2D_wyfqb")
+metadata/_edit_lock_ = true
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="MonsterZoneContainer/MonsterZone4" unique_id=1966180662]
+navigation_polygon = ExtResource("22_76yqp")
+metadata/_edit_lock_ = true
+
+[node name="MonsterZone4InitMarkers" parent="MonsterZoneContainer/MonsterZone4" unique_id=1623861981 instance=ExtResource("22_0743t")]
+metadata/_edit_lock_ = true
+
+[node name="MonsterZone4PatrolMarkers" parent="MonsterZoneContainer/MonsterZone4" unique_id=379872534 instance=ExtResource("23_76yqp")]
+metadata/_edit_lock_ = true

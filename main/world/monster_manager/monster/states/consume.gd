@@ -23,7 +23,7 @@ func _consume() -> void:
 	)
 	await create_tween().tween_property(
 		state_parent.player_reference, "global_position", state_parent.global_position + Vector2(0.0, 16.0), 1.0
-	).finished
+	).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT).finished
 	await get_tree().create_timer(0.5).timeout
 	state_parent.z_index = 1
 	create_tween().tween_property(

@@ -22,6 +22,8 @@ func physics_process(delta: float) -> String:
 		state_parent.detected_vibration_position = state_parent.NO_VIBRATION_POSITION
 		_navigation_finished_buffer = 0.0
 	
+	if state_parent.can_see_player(): return "Chase"
+	
 	if state_parent.navigation_agent.is_navigation_finished(): 
 		state_parent.chitter_loop.stop()
 		state_parent.legs_loop.stop()
@@ -35,8 +37,6 @@ func physics_process(delta: float) -> String:
 	).normalized()
 	state_parent.set_velocity(direction * Global.PlayerConstants.BASE_MOVE_SPEED * state_parent.investigate_speed_ratio)
 	state_parent.move_and_slide()
-	
-	if state_parent.can_see_player(): return "Chase"
 	
 	return ""
 

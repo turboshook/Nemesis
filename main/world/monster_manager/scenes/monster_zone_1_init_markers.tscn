@@ -2,11 +2,8 @@
 
 [node name="MonsterZone1InitMarkers" type="Node2D" unique_id=355779704]
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=742958937]
-position = Vector2(3544, 2088)
-
-[node name="Marker2D2" type="Marker2D" parent="." unique_id=371706355]
+[node name="Marker2D" type="Marker2D" parent="." unique_id=371706355]
 position = Vector2(3288, 2240)
 
-[node name="Marker2D3" type="Marker2D" parent="." unique_id=1108566136]
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1108566136]
 position = Vector2(3760, 2240)

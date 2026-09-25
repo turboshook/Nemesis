@@ -9,13 +9,10 @@ func _ready() -> void:
 		if !(child is SoundQueue) and !(child is SoundPool): continue
 		_sounds[child.name] = child
 
-func play_bgm(bgm_stream: AudioStream) -> void:
-	if _bgm_stream_player.is_playing():
-		stop_bgm()
-		await get_tree().create_timer(0.25).timeout
-	_bgm_stream_player.stream = bgm_stream
+func play_bgm(fade_in_time: float = 0.25) -> void:
+	_bgm_stream_player.volume_linear = 0.0
 	_bgm_stream_player.play()
-	_bgm_stream_player.volume_linear = 0.2 # temp
+	create_tween().tween_property(_bgm_stream_player, "volume_linear", 1.0, fade_in_time)
 
 func stop_bgm(fade_out_time: float = 0.25) -> void:
 	if not _bgm_stream_player.is_playing(): return
