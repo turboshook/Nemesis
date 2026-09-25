@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="2_ggmvg"]
 [ext_resource type="AudioStream" uid="uid://c41g8rvqieadb" path="res://import/audio/sfx/door_open.wav" id="3_ua1ib"]
 [ext_resource type="AudioStream" uid="uid://bbaebhb5awcm4" path="res://import/audio/sfx/door_close.wav" id="4_d8j8r"]
+[ext_resource type="Script" uid="uid://dnysmema7yf3l" path="res://main/components/player_detector/player_detector_2d.gd" id="5_d8j8r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
 size = Vector2(8, 32)
@@ -11,6 +12,9 @@ size = Vector2(8, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_cjxik"]
 atlas = ExtResource("2_ggmvg")
 region = Rect2(72, 72, 8, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3qv6"]
+size = Vector2(8, 32)
 
 [node name="Gate" type="Node2D" unique_id=1805668096]
 script = ExtResource("1_ggmvg")
@@ -44,4 +48,17 @@ metadata/_edit_lock_ = true
 stream = ExtResource("4_d8j8r")
 volume_db = 20.0
 bus = &"SFX"
+metadata/_edit_lock_ = true
+
+[node name="PlayerDetector2D" type="Area2D" parent="." unique_id=1360819163]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("5_d8j8r")
+supplement_with_ray_cast = false
+metadata/_custom_type_script = "uid://dnysmema7yf3l"
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector2D" unique_id=781725300]
+position = Vector2(4, -16)
+shape = SubResource("RectangleShape2D_i3qv6")
 metadata/_edit_lock_ = true

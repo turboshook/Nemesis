@@ -15,6 +15,7 @@ extends Node2D
 	)
 @onready var open_sound: AudioStreamPlayer2D = $OpenSound
 @onready var close_sound: AudioStreamPlayer2D = $CloseSound
+@onready var player_detector_2d: PlayerDetector2D = $PlayerDetector2D
 
 var _closed: bool = true
 
@@ -42,6 +43,8 @@ func open(instant: bool = false) -> void:
 	else: gate_sprite.position = gate_target_position
 
 func close(instant: bool = false) -> void:
+	if player_detector_2d.can_see_player(): 
+		await player_detector_2d.body_exited
 	collision.set_disabled.call_deferred(false)
 	_closed = true
 	if _is_event: Events.activate_event(_event_key)
