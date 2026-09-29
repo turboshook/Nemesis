@@ -9,6 +9,7 @@ const WORLD_DARKNESS_VALUES: Array[Color] = [
 
 @onready var screen_transition_manager: ScreenTransitionManager = $ScreenTransitionManager
 @onready var game_end_screen: Control = $ScreenTransitionManager/GameEndScreen
+@onready var world_text_viewer: WorldTextViewer = $ScreenTransitionManager/WorldTextViewer
 @onready var world_darkness: CanvasModulate = $WorldDarkness
 @onready var dust_particles: CPUParticles2D = $DustParticles
 @onready var room_manager: RoomManager = $RoomManager

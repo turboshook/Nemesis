@@ -14,6 +14,7 @@ const COLLISION_SHAPE_PROPERTIES: Dictionary = {
 const LIGHT_FLICKER_PERIOD: float = 3.0
 
 @export var world_camera: WorldCamera
+@export var world_text_viewer: WorldTextViewer
 
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cl7cd73bbbynn" path="res://main/world/room_manager/utils/room_manager.gd" id="2_276oa"]
 [ext_resource type="PackedScene" uid="uid://765ixrt6hd4c" path="res://main/ui/game_end_screen/game_end_screen.tscn" id="3_4ttqp"]
 [ext_resource type="Script" uid="uid://bomnn6bsusg33" path="res://main/world/utils/world_camera.gd" id="3_276oa"]
+[ext_resource type="PackedScene" uid="uid://bdfjgt5vxwjmn" path="res://main/world/utils/world_text_viewer.tscn" id="4_5f05i"]
 [ext_resource type="PackedScene" uid="uid://bepnp688d42ra" path="res://main/world/room/entrance_hall.tscn" id="5_s4xge"]
 [ext_resource type="PackedScene" uid="uid://roblogg7o3fv" path="res://main/world/monster_manager/monster_manager.tscn" id="6_54tnd"]
 [ext_resource type="PackedScene" uid="uid://xvnybqw7ocxv" path="res://main/world/utils/dust_particles.tscn" id="7_1cwov"]
@@ -19,6 +20,8 @@ script = ExtResource("1_3xpkk")
 [node name="GameEndScreen" parent="ScreenTransitionManager" unique_id=174488491 instance=ExtResource("3_4ttqp")]
 z_index = -1
 
+[node name="WorldTextViewer" parent="ScreenTransitionManager" unique_id=1143025889 instance=ExtResource("4_5f05i")]
+
 [node name="WorldDarkness" type="CanvasModulate" parent="." unique_id=1773361761]
 
 [node name="DustParticles" parent="." unique_id=763635910 instance=ExtResource("7_1cwov")]
@@ -32,9 +35,10 @@ metadata/_custom_type_script = "uid://cl7cd73bbbynn"
 [node name="MonsterManager" parent="." unique_id=1566836254 node_paths=PackedStringArray("_player_reference") instance=ExtResource("6_54tnd")]
 _player_reference = NodePath("../Player")
 
-[node name="Player" parent="." unique_id=160720079 node_paths=PackedStringArray("world_camera") instance=ExtResource("2_76wn5")]
+[node name="Player" parent="." unique_id=160720079 node_paths=PackedStringArray("world_camera", "world_text_viewer") instance=ExtResource("2_76wn5")]
 position = Vector2(160, 120)
 world_camera = NodePath("../WorldCamera")
+world_text_viewer = NodePath("../ScreenTransitionManager/WorldTextViewer")
 
 [node name="WorldCamera" type="Camera2D" parent="." unique_id=1406264120]
 process_callback = 0
