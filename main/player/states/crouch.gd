@@ -14,5 +14,7 @@ func physics_process(_delta: float) -> String:
 	return "Sneak"
 
 func input(event: InputEvent) -> String:
+	if event.is_action_pressed("action_0"):
+		state_parent.attempt_ignore_platforms()
 	if event.is_action_released("input_down"): return "Stand"
 	return ""

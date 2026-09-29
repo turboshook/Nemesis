@@ -13,7 +13,7 @@ var _room_guide: Control
 		grid_size = new_value
 		if Engine.is_editor_hint(): _update_template_guide()
 @export var world_handler_data: WorldHandlerData
-var _event_handler_key: String = "" # TODO refactor this to just drag a script in? # un exporting until I have a use case
+@export var event_script: GDScript
 @export_group("Visibility Padding")
 @export var _top_padding: int = 0
 @export var _left_padding: int = 0
@@ -124,13 +124,7 @@ func initialize() -> void:
 	collision_shape.visible = false
 	
 	event_handler = RoomEventHandler.new()
-	# TODO validate key
-	if _event_handler_key != "":
-		var script_path: String = str(
-			"res://game/world/room_manager/room_event_handlers/",
-			_event_handler_key, ".gd"
-		)
-		event_handler.set_script(load(script_path))
+	if event_script: event_handler.set_script(event_script)
 	event_handler.initialize(self)
 
 func get_visible_pixel_rect() -> Rect2i:

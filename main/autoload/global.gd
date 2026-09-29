@@ -17,3 +17,7 @@ class PlayerConstants:
 	const SHORT_HOP_VELOCITY: float = JUMP_VELOCITY * 0.4
 	const MAX_THROW_FORCE: float = 250.0
 	const MAX_THROW_CHARGE_TIME: float = 0.6
+
+enum EventKeys {
+	ALTAR_LIT
+}

@@ -24,10 +24,10 @@ func _ready() -> void:
 		if Events.is_event_activated(_event_key):
 			if _start_open: close(true)
 			else: open(true)
+	if _start_open: open(true)
 	if _switch:
 		_switch.switched_on.connect(open)
 		_switch.switched_off.connect(close)
-	if _start_open: open()
 
 func open(instant: bool = false) -> void:
 	var gate_target_position: Vector2 = Vector2(0.0, -32.0) * [-1, 1][int(_open_upward)]
