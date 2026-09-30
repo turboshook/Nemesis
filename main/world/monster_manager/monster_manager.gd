@@ -8,6 +8,7 @@ class_name MonsterManager
 @onready var monster_zone_container: Node2D = $MonsterZoneContainer
 
 var _current_zone: MonsterZone
+var _volume_tween: Tween
 
 func _ready() -> void:
 	
@@ -53,7 +54,8 @@ func _on_monster_zone_player_entered(entered_zone: MonsterZone) -> void:
 	monster.reset_physics_interpolation()
 	monster.set_paused(false)
 	
-	if not nemesis_room_audio.is_playing(): _start_audio_loop()
+	_start_audio_loop()
+	#if not nemesis_room_audio.is_playing(): _start_audio_loop()
 
 @warning_ignore("unused_parameter")
 func _on_monster_zone_player_exited(exited_zone: MonsterZone) -> void:
@@ -74,13 +76,20 @@ func _on_monster_zone_player_exited(exited_zone: MonsterZone) -> void:
 	_stop_audio_loop()
 
 func _start_audio_loop() -> void:
-	nemesis_room_audio.volume_linear = 0.0
-	nemesis_room_audio.play()
-	create_tween().tween_property(nemesis_room_audio, "volume_linear", 1.0, 2.0)
-	monster.passive_loop.play()
+	if is_instance_valid(_volume_tween): 
+		if _volume_tween.is_running(): _volume_tween.kill()
+	if not nemesis_room_audio.is_playing():
+		nemesis_room_audio.volume_linear = 0.0
+		nemesis_room_audio.play()
+		monster.passive_loop.play()
+	_volume_tween = create_tween()
+	_volume_tween.tween_property(nemesis_room_audio, "volume_linear", 1.0, 2.0)
 
 func _stop_audio_loop() -> void:
-	await create_tween().tween_property(
+	if is_instance_valid(_volume_tween): 
+		if _volume_tween.is_running(): _volume_tween.kill()
+	_volume_tween = create_tween()
+	await _volume_tween.tween_property(
 		nemesis_room_audio, "volume_linear", 0.0, nemesis_room_audio.volume_linear/1.0
 	).finished
 	nemesis_room_audio.stop()

@@ -51,7 +51,6 @@ script = ExtResource("1_h064x")
 
 [node name="NemesisRoomAudio" type="AudioStreamPlayer" parent="." unique_id=737040596]
 stream = ExtResource("2_atbfl")
-volume_db = -8.0
 bus = &"Music"
 
 [node name="Monster" parent="." unique_id=1909702884 instance=ExtResource("2_3bmae")]

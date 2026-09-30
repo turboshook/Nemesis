@@ -142,6 +142,9 @@ func can_stand() -> bool:
 	return not sneak_ray_cast_left.is_colliding() and not sneak_ray_cast_right.is_colliding()
 
 func ledge_detected() -> bool:
+	front_ledge_ray_cast.force_raycast_update()
+	# ^ addresses Player being able to turn around on the same frame as they  
+	# grab a ledge, putting them inside the wall
 	if not front_ledge_ray_cast.is_colliding(): return false
 	if front_ledge_ray_cast.get_collider().has_meta("platform"): return false
 	if not (not internal_ledge_collision_detector.is_colliding() and top_ledge_ray_cast.is_colliding()): 
