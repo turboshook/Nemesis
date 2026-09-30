@@ -23,6 +23,7 @@
 [ext_resource type="NavigationPolygon" uid="uid://ba571ab17fgje" path="res://main/world/monster_manager/resources/monster_zone_3_navigation_polygon.tres" id="20_x4nkp"]
 [ext_resource type="NavigationPolygon" uid="uid://jcstr0ilu0ip" path="res://main/world/monster_manager/resources/monster_zone_4_navigation_polygon.tres" id="22_76yqp"]
 [ext_resource type="PackedScene" uid="uid://drbkkylxpgchb" path="res://main/world/monster_manager/scenes/monster_zone_4_init_markers.tscn" id="22_0743t"]
+[ext_resource type="PackedScene" uid="uid://bbgvxuenr7wan" path="res://main/world/monster_manager/scenes/monster_zone_3_patrol_markers.tscn" id="22_wyfqb"]
 [ext_resource type="PackedScene" uid="uid://dc67unekrfhl7" path="res://main/world/monster_manager/scenes/monster_zone_4_patrol_markers.tscn" id="23_76yqp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dhymt"]
@@ -41,10 +42,10 @@ size = Vector2(624, 352)
 size = Vector2(624, 352)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rh7pc"]
-size = Vector2(632, 168)
+size = Vector2(304, 352)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wyfqb"]
-size = Vector2(320, 184)
+size = Vector2(304, 352)
 
 [node name="MonsterManager" type="Node2D" unique_id=1566836254]
 script = ExtResource("1_h064x")
@@ -192,7 +193,7 @@ patrol_markers_container = NodePath("MonsterZone3PatrolMarkers")
 metadata/_custom_type_script = "uid://blgryrlrpi0d0"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/MonsterZone3" unique_id=1303916918]
-position = Vector2(3844, 1564)
+position = Vector2(4320, 1656)
 shape = SubResource("RectangleShape2D_rh7pc")
 metadata/_edit_lock_ = true
 
@@ -203,8 +204,7 @@ metadata/_edit_lock_ = true
 [node name="MonsterZone3InitMarkers" parent="MonsterZoneContainer/MonsterZone3" unique_id=942899490 instance=ExtResource("20_anoq3")]
 metadata/_edit_lock_ = true
 
-[node name="MonsterZone3PatrolMarkers" type="Node2D" parent="MonsterZoneContainer/MonsterZone3" unique_id=53689541]
-metadata/_edit_lock_ = true
+[node name="MonsterZone3PatrolMarkers" parent="MonsterZoneContainer/MonsterZone3" unique_id=189171866 instance=ExtResource("22_wyfqb")]
 
 [node name="MonsterZone4" type="Area2D" parent="MonsterZoneContainer" unique_id=1319939441 node_paths=PackedStringArray("collision_shape", "navigation_region", "init_markers_container", "patrol_markers_container")]
 collision_layer = 0
@@ -217,7 +217,7 @@ patrol_markers_container = NodePath("MonsterZone4PatrolMarkers")
 metadata/_custom_type_script = "uid://blgryrlrpi0d0"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MonsterZoneContainer/MonsterZone4" unique_id=1143102464]
-position = Vector2(4640, 1564)
+position = Vector2(4640, 1656)
 shape = SubResource("RectangleShape2D_wyfqb")
 metadata/_edit_lock_ = true
 

@@ -11,7 +11,8 @@ func enter() -> void:
 func physics_process(_delta: float) -> String:
 	if not _attack_finished: return ""
 	if _grabbed_player: return "Attack/Consume"
-	elif state_parent.global_position.distance_to(state_parent.player_reference.global_position) < 120.0: return "Chase" 
+	#elif state_parent.global_position.distance_to(state_parent.player_reference.global_position) < 120.0: return "Chase" 
+	elif state_parent.can_see_player(): return "Chase" 
 	return "Idle"
 
 func exit() -> void:

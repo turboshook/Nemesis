@@ -10,8 +10,10 @@ class_name HoldSwitch
 @onready var crank_loop_sound: AudioStreamPlayer2D = $CrankLoopSound
 
 var _current_energy: float = 0.0
+var _paused: bool = false
 
 func _physics_process(delta: float) -> void:
+	if _paused: return
 	if interactable_area.is_interaction_held() and _current_energy < 1.0: 
 		update_energy(delta/_energy_build_time)
 		SignalBus.vibration_created.emit(global_position, 1)
@@ -46,3 +48,7 @@ func update_energy(amount: float) -> void:
 
 func get_current_energy() -> float:
 	return _current_energy
+
+func set_paused(set_value: bool) -> void:
+	_paused = set_value
+	if _paused: crank_loop_sound.stop()

@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://roblogg7o3fv" path="res://main/world/monster_manager/monster_manager.tscn" id="6_54tnd"]
 [ext_resource type="PackedScene" uid="uid://xvnybqw7ocxv" path="res://main/world/utils/dust_particles.tscn" id="7_1cwov"]
 [ext_resource type="PackedScene" uid="uid://cf2u4q6uej65i" path="res://main/utils/screen_transition_manager/screen_transition_manager.tscn" id="8_s4xge"]
-[ext_resource type="Script" uid="uid://dnysmema7yf3l" path="res://main/components/player_detector/player_detector_2d.gd" id="9_cqqpl"]
 
 [node name="World" type="Node2D" unique_id=387835026]
 script = ExtResource("1_3xpkk")
@@ -44,15 +43,3 @@ world_text_viewer = NodePath("../ScreenTransitionManager/WorldTextViewer")
 process_callback = 0
 script = ExtResource("3_276oa")
 metadata/_custom_type_script = "uid://bomnn6bsusg33"
-
-[node name="GameEndPlayerDetector" type="Area2D" parent="." unique_id=1882156773]
-position = Vector2(4752, 1520)
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("9_cqqpl")
-supplement_with_ray_cast = false
-metadata/_custom_type_script = "uid://dnysmema7yf3l"
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="GameEndPlayerDetector" unique_id=656376110]
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 72, -64, 72, -64, 56, -16, 56)
-metadata/_edit_lock_ = true

@@ -298,6 +298,9 @@ modifications/4 = SubResource("SkeletonModification2DCCDIK_urlqt")
 modifications/5 = SubResource("SkeletonModification2DCCDIK_d7dit")
 modifications/6 = SubResource("SkeletonModification2DCCDIK_2k5yw")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_povif"]
+light_mode = 1
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n80o0"]
 size = Vector2(18.5, 17)
 
@@ -492,23 +495,23 @@ flip_v = true
 
 [node name="Leg4" type="Sprite2D" parent="LegSprites" unique_id=1086397825]
 position = Vector2(11, -11)
-rotation = -0.7288437
-scale = Vector2(0.9999579, 0.9999579)
+rotation = -0.72882915
+scale = Vector2(0.9999526, 0.9999526)
 texture = SubResource("AtlasTexture_6ikvr")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg4" unique_id=602265069]
 show_behind_parent = true
-position = Vector2(17.999996, 2.3841858e-06)
-rotation = 2.2586584
-scale = Vector2(0.9999979, 0.9999979)
+position = Vector2(18.00017, -2.861023e-05)
+rotation = 2.2586586
+scale = Vector2(0.9999941, 0.9999941)
 texture = SubResource("AtlasTexture_j4oxn")
 offset = Vector2(7, 3)
 
 [node name="Leg5" type="Sprite2D" parent="LegSprites" unique_id=1694952489]
 position = Vector2(10, -3)
-rotation = -0.41896743
+rotation = -0.41896728
 scale = Vector2(0.99990314, 0.99990314)
 texture = SubResource("AtlasTexture_12e6v")
 offset = Vector2(10, 2)
@@ -516,9 +519,9 @@ metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg5" unique_id=550384303]
 show_behind_parent = true
-position = Vector2(18.000002, -6.914139e-06)
+position = Vector2(18.000006, -2.861023e-06)
 rotation = 1.5560846
-scale = Vector2(0.99938345, 0.99938345)
+scale = Vector2(0.9993832, 0.9993832)
 texture = SubResource("AtlasTexture_urlqt")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
@@ -684,19 +687,19 @@ bone_angle = 0.0
 [node name="Leg3" type="Bone2D" parent="Skeleton2D" unique_id=308369823]
 visible = false
 position = Vector2(-14, 11)
-rotation = -2.951885
-scale = Vector2(0.99989325, 0.99989325)
-rest = Transform2D(-0.9819546, -0.18855162, 0.18855162, -0.9819546, -14, 11)
+rotation = -2.9518867
+scale = Vector2(0.9998926, 0.9998926)
+rest = Transform2D(-0.9819542, -0.18854992, 0.18854992, -0.9819542, -14, 11)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg3" unique_id=1260377670]
 remote_path = NodePath("../../../LegSprites/Leg3")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg3" unique_id=2060766708]
-position = Vector2(11.999994, -9.536743e-07)
-rotation = -1.2158693
+position = Vector2(11.999989, 9.536743e-07)
+rotation = -1.2158663
 scale = Vector2(0.9999909, 0.9999909)
-rest = Transform2D(0.34751877, -0.9376633, 0.9376633, 0.34751877, 11.999994, -9.536743e-07)
+rest = Transform2D(0.34752157, -0.9376623, 0.9376623, 0.34752157, 11.999989, 9.536743e-07)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg3/LegSegment" unique_id=239669845]
@@ -740,19 +743,19 @@ bone_angle = 0.0
 [node name="Leg5" type="Bone2D" parent="Skeleton2D" unique_id=983285380]
 visible = false
 position = Vector2(10, -3)
-rotation = -0.41896743
+rotation = -0.41896728
 scale = Vector2(0.99990314, 0.99990314)
-rest = Transform2D(0.91342103, -0.406778, 0.406778, 0.91342103, 10, -3)
+rest = Transform2D(0.9134211, -0.40677786, 0.40677786, 0.9134211, 10, -3)
 metadata/_local_pose_override_enabled_ = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Leg5" unique_id=109134608]
 remote_path = NodePath("../../../LegSprites/Leg5")
 
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg5" unique_id=345811757]
-position = Vector2(18.000002, -6.914139e-06)
+position = Vector2(18.000006, -2.861023e-06)
 rotation = 1.5560846
-scale = Vector2(0.9993833, 0.9993833)
-rest = Transform2D(0.014702094, 0.9992753, -0.9992753, 0.014702094, 18.000002, -6.914139e-06)
+scale = Vector2(0.99938315, 0.99938315)
+rest = Transform2D(0.014702089, 0.999275, -0.999275, 0.014702089, 18.000006, -2.861023e-06)
 metadata/_edit_lock_ = true
 metadata/_local_pose_override_enabled_ = true
 
@@ -800,23 +803,66 @@ metadata/_edit_lock_ = true
 [node name="IKTarget0" type="Marker2D" parent="IKTargets" unique_id=1692094362]
 position = Vector2(-26, -9)
 
+[node name="IKTargetVisualizer0" type="Polygon2D" parent="IKTargets/IKTarget0" unique_id=1099880020]
+visible = false
+z_index = 10
+material = SubResource("CanvasItemMaterial_povif")
+position = Vector2(-1, 1)
+polygon = PackedVector2Array(0, -2, 2, -2, 2, 0, 0, 0)
+
 [node name="IKTarget1" type="Marker2D" parent="IKTargets" unique_id=94097961]
 position = Vector2(-26, 2)
+
+[node name="IKTargetVisualizer1" type="Polygon2D" parent="IKTargets/IKTarget1" unique_id=1857194221]
+visible = false
+z_index = 10
+material = SubResource("CanvasItemMaterial_povif")
+polygon = PackedVector2Array(0, -2, 2, -2, 2, 0, 0, 0)
 
 [node name="IKTarget2" type="Marker2D" parent="IKTargets" unique_id=2047947602]
 position = Vector2(-22, 12)
 
+[node name="IKTargetVisualizer2" type="Polygon2D" parent="IKTargets/IKTarget2" unique_id=1221910091]
+visible = false
+z_index = 10
+material = SubResource("CanvasItemMaterial_povif")
+polygon = PackedVector2Array(0, -2, 2, -2, 2, 0, 0, 0)
+
 [node name="IKTarget3" type="Marker2D" parent="IKTargets" unique_id=125807702]
 position = Vector2(-32, 19)
+
+[node name="IKTargetVisualizer3" type="Polygon2D" parent="IKTargets/IKTarget3" unique_id=1333075748]
+visible = false
+z_index = 10
+material = SubResource("CanvasItemMaterial_povif")
+polygon = PackedVector2Array(0, -2, 2, -2, 2, 0, 0, 0)
 
 [node name="IKTarget4" type="Marker2D" parent="IKTargets" unique_id=366028190]
 position = Vector2(25, -9)
 
+[node name="IKTargetVisualizer4" type="Polygon2D" parent="IKTargets/IKTarget4" unique_id=349728509]
+visible = false
+z_index = 10
+material = SubResource("CanvasItemMaterial_povif")
+polygon = PackedVector2Array(0, -2, 2, -2, 2, 0, 0, 0)
+
 [node name="IKTarget5" type="Marker2D" parent="IKTargets" unique_id=729314085]
 position = Vector2(34, 6)
 
+[node name="IKTargetVisualizer5" type="Polygon2D" parent="IKTargets/IKTarget5" unique_id=1885461369]
+visible = false
+z_index = 10
+material = SubResource("CanvasItemMaterial_povif")
+polygon = PackedVector2Array(0, -2, 2, -2, 2, 0, 0, 0)
+
 [node name="IKTarget6" type="Marker2D" parent="IKTargets" unique_id=239416805]
 position = Vector2(29, 19)
+
+[node name="IKTargetVisualizer6" type="Polygon2D" parent="IKTargets/IKTarget6" unique_id=796929557]
+visible = false
+z_index = 10
+material = SubResource("CanvasItemMaterial_povif")
+polygon = PackedVector2Array(0, -2, 2, -2, 2, 0, 0, 0)
 
 [node name="IKTargetBoundingBoxContainer" type="Node2D" parent="." unique_id=24978017]
 metadata/_edit_lock_ = true

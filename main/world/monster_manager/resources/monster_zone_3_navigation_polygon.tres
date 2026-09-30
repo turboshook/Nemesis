@@ -1,9 +1,9 @@
 [gd_resource type="NavigationPolygon" format=3 uid="uid://ba571ab17fgje"]
 
 [resource]
-vertices = PackedVector2Array(4124, 1492, 4124, 1612, 3876, 1612, 3876, 1540, 3540, 1492, 3820, 1540, 3540, 1636, 3820, 1636)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 0, 3, 5), PackedInt32Array(6, 4, 5, 7)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(4160, 1656, 4160, 1472, 3520, 1472, 3520, 1656)])
+vertices = PackedVector2Array(4460, 1492, 4460, 1636, 4444, 1636, 4180, 1492, 4444, 1716, 4364, 1716, 4348, 1700, 4308, 1636, 4412, 1780, 4412, 1772, 4444, 1772, 4444, 1796, 4348, 1796, 4364, 1780, 4308, 1700, 4180, 1636)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(2, 4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(8, 11, 12, 13), PackedInt32Array(13, 12, 6, 5), PackedInt32Array(6, 14, 7), PackedInt32Array(3, 2, 7), PackedInt32Array(3, 7, 15)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(4480, 1840, 4480, 1472, 4160, 1472, 4160, 1840)])
 parsed_geometry_type = 1
 source_geometry_mode = 1
 agent_radius = 20.0

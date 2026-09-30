@@ -16,7 +16,6 @@ const WORLD_DARKNESS_VALUES: Array[Color] = [
 @onready var monster_manager: MonsterManager = $MonsterManager
 @onready var player: Player = $Player
 @onready var world_camera: WorldCamera = $WorldCamera
-@onready var game_end_player_detector: PlayerDetector2D = $GameEndPlayerDetector
 
 var _player_respawn_data: Dictionary = {
 }
@@ -48,7 +47,7 @@ func _ready() -> void:
 		# SIGNALS #
 	room_manager.current_room_changed.connect(_on_current_room_changed)
 	SignalBus.player_reached_checkpoint.connect(_on_player_reached_checkpoint)
-	game_end_player_detector.body_entered.connect(_on_game_end_player_detector_body_entered)
+	SignalBus.game_end_reached.connect(_handle_game_end)
 	
 	AudioManager.play_bgm(0.0)
 	
@@ -90,9 +89,10 @@ func _on_player_died() -> void:
 	await get_tree().create_timer(1.0).timeout
 	screen_transition_manager.screen_fade_in(0.5)
 
-func _on_game_end_player_detector_body_entered(_body: Node2D) -> void:
+func _handle_game_end() -> void:
 	AudioManager.stop_bgm(0.0)
 	player.set_physics_process(false)
+	player.animations.stop()
 	monster_manager.monster.set_process(false)
 	monster_manager.monster.set_physics_process(false)
 	monster_manager.monster.continuous_animations.stop()

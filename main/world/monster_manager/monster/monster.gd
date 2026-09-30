@@ -29,6 +29,7 @@ const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 @onready var grab_ray_cast: RayCast2D = $Body/GrabLightPivot/GrabRayCast
 
 	# IK Utils #
+@onready var skeleton: Skeleton2D = $Skeleton2D
 @onready var ik_targets: Array[Node] = $IKTargets.get_children()
 @onready var ik_target_bounding_box_container: Node2D = $IKTargetBoundingBoxContainer
 
@@ -76,8 +77,9 @@ func _ready() -> void:
 		var marker: Marker2D = ik_targets[i]
 		marker.set_as_top_level(true)
 		ik_instance_dictionary["marker"] = marker
-		ik_instance_dictionary["marker_initial_position"] = marker.position
+		ik_instance_dictionary["marker_initial_offset"] = marker.position
 		ik_instance_dictionary["bounding_box"] = bounding_boxes[i]
+		ik_instance_dictionary["target_move_tween"] = null
 		_ik_data[i] = ik_instance_dictionary
 	_ik_data[0]["tween_time"] = 0.1
 	_ik_data[1]["tween_time"] = 0.05
@@ -88,6 +90,8 @@ func _ready() -> void:
 	_ik_data[6]["tween_time"] = 0.025
 	
 	SignalBus.vibration_created.connect(_on_vibration_detected)
+	
+	DevUtils.init_command("resetik", reset_ik)
 
 func _process(delta: float) -> void:
 	_update_ik_targets()
@@ -101,6 +105,13 @@ func _process(delta: float) -> void:
 	
 	state_name_label.text = finite_state_machine.current_state.name
 
+func _physics_process(delta: float) -> void:
+	
+	finite_state_machine.physics_process(delta)
+	
+	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME: return
+	_navigation_test_refresh_buffer = min(_navigation_test_refresh_buffer + delta, NAVIGATION_TEST_REFRESH_TIME)
+
 func _update_ik_targets() -> void:
 	for i: int in _ik_data.keys():
 		var ik_instance: Dictionary = _ik_data[i]
@@ -111,12 +122,8 @@ func _update_ik_targets() -> void:
 		if not global_boundary_rect.has_point(ik_instance.marker.global_position): 
 			var back_direction: Vector2 = global_position.direction_to(_previous_global_position)
 			var step_target: Vector2 = global_boundary_rect.get_center() - ((global_boundary_rect.size / 2.0) * back_direction)
-			create_tween().tween_property(ik_instance.marker, "global_position", step_target, ik_instance.tween_time)
-
-func _physics_process(delta: float) -> void:
-	finite_state_machine.physics_process(delta)
-	if _navigation_test_refresh_buffer == NAVIGATION_TEST_REFRESH_TIME: return
-	_navigation_test_refresh_buffer = min(_navigation_test_refresh_buffer + delta, NAVIGATION_TEST_REFRESH_TIME)
+			ik_instance.target_move_tween = create_tween()
+			ik_instance.target_move_tween.tween_property(ik_instance.marker, "global_position", step_target, ik_instance.tween_time)
 
 func set_patrol_positions(patrol_positions: Array[Vector2]) -> void:
 	_patrol_positions = patrol_positions
@@ -134,14 +141,27 @@ func can_see_player() -> bool:
 
 func set_paused(set_value: bool) -> void:
 	_paused = set_value
-	for i: int in range(ik_targets.size()):
-		var marker: Marker2D = ik_targets[i]
-		marker.position = _ik_data[i]["marker_initial_position"]
 	if not _paused: return 
 	finite_state_machine.change_state("Pause")
 
 func is_paused() -> bool:
 	return _paused
+
+func reset_ik() -> void:
+	for i: int in _ik_data.keys():
+		var ik_instance: Dictionary = _ik_data[i]
+		if not is_instance_valid(ik_instance.target_move_tween): continue
+		if ik_instance.target_move_tween.is_running(): 
+			ik_instance.target_move_tween.kill()
+	for i: int in range(ik_targets.size()):
+		var marker: Marker2D = ik_targets[i]
+		marker.position = global_position + _ik_data[i]["marker_initial_offset"]
+		marker.reset_physics_interpolation()
+		for leg: Bone2D in skeleton.get_children():
+			leg.apply_rest()
+			for child: Node2D in leg.get_children():
+				if not child is Bone2D: continue
+				child.apply_rest()
 
 func _on_vibration_detected(vibration_position: Vector2, vibration_priority: int) -> void:
 	if not zone_rect.has_point(vibration_position): return

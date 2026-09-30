@@ -59,8 +59,19 @@
 		}
 	},
 	"Player": {
+		"freecam": {
+			"explain_text": "Toggles freecam mode."
+		},
+		"invis": {
+			"explain_text": "Toggles player visibility to Nemesis."
+		},
 		"kill": {
 			"explain_text": "Forces the player into the Dead state."
+		}
+	},
+	"Nemesis": {
+		"resetik": {
+			"explain_text": "Force resets bone transforms and foot marker positions for all limbs."
 		}
 	}
 }

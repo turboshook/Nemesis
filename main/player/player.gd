@@ -31,6 +31,7 @@ const LIGHT_FLICKER_PERIOD: float = 3.0
 @onready var animations: AnimationPlayer = $AnimationPlayer
 @onready var light: PointLight2D = $PlayerLight
 @onready var audio_listener: AudioListener2D = $AudioListener2D
+@onready var camera_transform: RemoteTransform2D = $CameraTransform
 
 	# BODY #
 @onready var body: Node2D = $Body
@@ -55,12 +56,15 @@ const LIGHT_FLICKER_PERIOD: float = 3.0
 @onready var throw_charge_meter_fill: ColorRect = $ThrowChargeDisplay/ThrowChargeMeterFill
 
 var horizontal_input: float = 0.0
+var current_climb_surface: Area2D
+var current_interactable: InteractableArea2D
 var throw_charge_time: float = 0.0
+
 var _light_flicker_time: float = 0.0
 var _dead: bool = false
 
-var current_climb_surface: Area2D
-var current_interactable: InteractableArea2D
+	# DEBUG #
+var _freecam: bool = false
 
 @warning_ignore("unused_signal")
 signal died # this is emitted in FSMState Died enter()
@@ -74,13 +78,16 @@ func _ready() -> void:
 	interactable_area_detection.area_entered.connect(_on_interactable_area_entered)
 	interactable_area_detection.area_exited.connect(_on_interactable_area_exited)
 	
+	camera_transform.remote_path = world_camera.get_path()
+	
+	DevUtils.init_command("freecam", _dev_utils_freecam)
+	DevUtils.init_command("invis", _dev_utils_invis)
 	DevUtils.init_command("kill", set_dead.bind(true))
 	
 	DevUtils.init_metric("player_state", func(): return finite_state_machine.current_state.name)
 	DevUtils.init_metric("player_velocity", func(): return velocity)
 
 func _physics_process(delta: float) -> void:
-	finite_state_machine.physics_process(delta)
 	
 	_light_flicker_time += delta
 	var sine_value: float = sin(_light_flicker_time * TAU / LIGHT_FLICKER_PERIOD)
@@ -88,10 +95,14 @@ func _physics_process(delta: float) -> void:
 	light.scale = Vector2.ONE * target_scale
 	if _light_flicker_time >= LIGHT_FLICKER_PERIOD: _light_flicker_time -= LIGHT_FLICKER_PERIOD
 	
-	if is_instance_valid(world_camera):
-		world_camera.update_position(global_position)
+	if _freecam: return
+	
+	finite_state_machine.physics_process(delta)
 
 func _input(event: InputEvent) -> void:
+	
+	if _freecam: return
+	
 	finite_state_machine.input(event)
 	if event.is_action_pressed("menu"):
 		SignalBus.vibration_created.emit(global_position, 1)
@@ -222,3 +233,29 @@ func set_dead(set_value: bool) -> void:
 
 func is_dead() -> bool: 
 	return _dead
+
+func _dev_utils_freecam() -> String:
+	_freecam = !_freecam
+	world_camera.toggle_freecam()
+	if _freecam: 
+		camera_transform.remote_path = NodePath("")
+		return "ENABLED"
+	camera_transform.remote_path = world_camera.get_path()
+	return "DISABLED"
+
+func _dev_utils_invis() -> String:
+	_dead = !_dead
+	return "ENABLED" if _dead else "DISABLED"
+
+
+
+
+
+
+
+
+
+
+
+
+

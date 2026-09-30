@@ -24,8 +24,8 @@ func _ready() -> void:
 func _on_monster_zone_player_entered(entered_zone: MonsterZone) -> void:
 	
 	_current_zone = entered_zone
-	_current_zone.collision_shape.shape.size += Vector2(8.0, 8.0)
-	_current_zone.collision_shape.position -= Vector2(4.0, 4.0)
+	_current_zone.collision_shape.shape.size += Vector2(12.0, 12.0)
+	
 	var zone_data: Dictionary = _current_zone.get_zone_data()
 	
 	var selected_position: Vector2
@@ -48,24 +48,30 @@ func _on_monster_zone_player_entered(entered_zone: MonsterZone) -> void:
 	else: selected_position = zone_data.init_positions[0]
 	
 	# give zone-specific data to monster scene
-	monster.global_position = selected_position
 	monster.set_patrol_positions(zone_data.patrol_positions)
 	monster.zone_rect = zone_data.rect
+	monster.global_position = selected_position
 	monster.reset_physics_interpolation()
-	monster.set_paused(false)
+	monster.reset_ik()
 	
 	_start_audio_loop()
-	#if not nemesis_room_audio.is_playing(): _start_audio_loop()
+	
+	if not monster.is_paused():
+		monster.set_paused(true)
+	
+	await get_tree().physics_frame
+	monster.set_paused(false)
 
 @warning_ignore("unused_parameter")
 func _on_monster_zone_player_exited(exited_zone: MonsterZone) -> void:
 	
-	exited_zone.collision_shape.shape.size -= Vector2(8.0, 8.0)
-	exited_zone.collision_shape.position += Vector2(4.0, 4.0)
+	exited_zone.collision_shape.shape.size -= Vector2(12.0, 12.0)
 	
 	# return if the Player is in another zone 
 	for zone: MonsterZone in monster_zone_container.get_children():
-		if zone.get_overlapping_bodies().size() > 0: return
+		if zone.get_overlapping_bodies().size() > 0: 
+			monster.finite_state_machine.change_state("Idle")
+			return
 	
 	_current_zone = null
 	

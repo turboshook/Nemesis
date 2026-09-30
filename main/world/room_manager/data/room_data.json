@@ -303,7 +303,7 @@
 			"global_position": "Vector2(3520, 1656)",
 			"rect": "Rect2i(11, 9, 1, 1)",
 			"adjacent_rooms": [
-				"CoolOffRoom0",
+				"CoolOffRoom1",
 				"MonsterZone23",
 				"MonsterZone21"
 			]
@@ -319,37 +319,34 @@
 		},
 		"CoolOffRoom0": {
 			"scene_file_path": "res://main/world/room/cool_off_room_0.tscn",
-			"global_position": "Vector2(3840, 1656)",
-			"rect": "Rect2i(12, 9, 1, 1)",
-			"adjacent_rooms": [
-				"MonsterZone22",
-				"StressGate"
-			]
+			"global_position": "Vector2(3840, 1104)",
+			"rect": "Rect2i(12, 6, 1, 1)",
+			"adjacent_rooms": []
 		},
-		"StressGate": {
-			"scene_file_path": "res://main/world/room/stress_gate.tscn",
-			"global_position": "Vector2(3840, 1472)",
-			"rect": "Rect2i(12, 8, 1, 1)",
+		"StressJump": {
+			"scene_file_path": "res://main/world/room/stress_jump.tscn",
+			"global_position": "Vector2(4160, 1656)",
+			"rect": "Rect2i(13, 9, 1, 1)",
 			"adjacent_rooms": [
-				"CoolOffRoom1",
-				"CoolOffRoom0"
+				"FinalGate",
+				"CoolOffRoom1"
 			]
 		},
 		"CoolOffRoom1": {
 			"scene_file_path": "res://main/world/room/cool_off_room_1.tscn",
-			"global_position": "Vector2(4160, 1472)",
-			"rect": "Rect2i(13, 8, 1, 1)",
+			"global_position": "Vector2(3840, 1656)",
+			"rect": "Rect2i(12, 9, 1, 1)",
 			"adjacent_rooms": [
-				"FinalJump",
-				"StressGate"
+				"StressJump",
+				"MonsterZone22"
 			]
 		},
-		"FinalJump": {
-			"scene_file_path": "res://main/world/room/final_jump.tscn",
-			"global_position": "Vector2(4480, 1472)",
-			"rect": "Rect2i(14, 8, 1, 1)",
+		"FinalGate": {
+			"scene_file_path": "res://main/world/room/final_gate.tscn",
+			"global_position": "Vector2(4480, 1656)",
+			"rect": "Rect2i(14, 9, 1, 1)",
 			"adjacent_rooms": [
-				"CoolOffRoom1"
+				"StressJump"
 			]
 		}
 	}
