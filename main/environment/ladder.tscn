@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://ba7br88hrtbef"]
 
-[ext_resource type="Texture2D" uid="uid://bml5fuqt7e1p5" path="res://import/prototype/test_ladder_tile.png" id="1_m180l"]
+[ext_resource type="Script" uid="uid://csyadf0ir8o7b" path="res://main/environment/ladder.gd" id="1_24pce"]
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="2_24pce"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24pce"]
 size = Vector2(16, 8)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7qf8"]
+atlas = ExtResource("2_24pce")
+region = Rect2(104, 80, 16, 24)
+
 [node name="Ladder" type="Node2D" unique_id=275022745]
+script = ExtResource("1_24pce")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1771252418]
 position = Vector2(8, 4)
@@ -18,6 +24,7 @@ shape = SubResource("RectangleShape2D_24pce")
 metadata/_edit_lock_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=200277853]
-texture = ExtResource("1_m180l")
+texture = SubResource("AtlasTexture_i7qf8")
 offset = Vector2(8, 4)
+vframes = 3
 metadata/_edit_lock_ = true

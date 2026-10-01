@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dw3satuhpofp" path="res://main/environment/tiles/8x8_world_tile_map.tscn" id="11_sn8ec"]
 [ext_resource type="PackedScene" uid="uid://om8u2rnfvy3v" path="res://main/environment/tiles/16x16_world_background_tiles.tscn" id="14_lpftf"]
 
+
 [sub_resource type="Resource" id="Resource_1cwov"]
 script = ExtResource("2_4fs8x")
 light_level = 2

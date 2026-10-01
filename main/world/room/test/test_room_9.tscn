@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_t85p5"]
 [ext_resource type="Script" uid="uid://bkqgx3kcyhx8k" path="res://main/world/room_manager/utils/world_handler_data.gd" id="2_fkm1a"]
-[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/environment/screen_guide_background_tile.png" id="2_vim0s"]
-[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/environment/screen_guide.png" id="3_kegj1"]
+[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_vim0s"]
+[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_kegj1"]
 [ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="4_fkm1a"]
 [ext_resource type="PackedScene" uid="uid://ba7br88hrtbef" path="res://main/environment/ladder.tscn" id="5_vim0s"]
-[ext_resource type="PackedScene" uid="uid://dcdtcy7and0oj" path="res://main/prototype/squished.tscn" id="6_kegj1"]
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="7_foyq1"]
 
 [sub_resource type="Resource" id="Resource_e114p"]
@@ -78,9 +77,6 @@ position = Vector2(264, 64)
 
 [node name="Entities" type="Node2D" parent="." unique_id=171492009]
 metadata/_edit_lock_ = true
-
-[node name="Squished" parent="Entities" unique_id=1690996821 instance=ExtResource("6_kegj1")]
-position = Vector2(264, 80)
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=1838791885]
 metadata/_edit_lock_ = true

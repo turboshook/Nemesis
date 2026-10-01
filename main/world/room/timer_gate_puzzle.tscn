@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://400xc4mc0cwp" path="res://main/environment/interactables/switch/hold_switch/hold_switch.tscn" id="12_txm41"]
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="13_kawnd"]
 
+
 [sub_resource type="Resource" id="Resource_fqgf4"]
 script = ExtResource("2_7bq2d")
 light_level = 1

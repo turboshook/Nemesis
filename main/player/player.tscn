@@ -20,7 +20,6 @@
 [ext_resource type="Script" uid="uid://c3mibko1a4anm" path="res://main/player/states/interact.gd" id="13_ris7c"]
 [ext_resource type="Script" uid="uid://b2t6prrf14dch" path="res://main/player/states/interact_release.gd" id="15_2mjie"]
 [ext_resource type="AudioStream" uid="uid://bjp6r0c5x2lf5" path="res://import/audio/sfx/land_001.wav" id="15_eoovf"]
-[ext_resource type="Texture2D" uid="uid://b2yywoggtco6y" path="res://import/entity/human_body_spritesheet.png" id="17_8ifdq"]
 [ext_resource type="Script" uid="uid://b4vjrucoi3iu8" path="res://main/player/states/charge_throw_release.gd" id="17_ehs28"]
 [ext_resource type="Texture2D" uid="uid://bjnemrsjn2ig6" path="res://import/entity/human_back_arm_spritesheet.png" id="17_own1o"]
 [ext_resource type="Script" uid="uid://bih802klamgo7" path="res://main/player/states/dead.gd" id="18_upuc5"]
@@ -32,6 +31,9 @@
 [ext_resource type="AudioStream" uid="uid://b0gl2mfowrjir" path="res://import/audio/sfx/throw.wav" id="23_vwihn"]
 [ext_resource type="AudioStream" uid="uid://bdtspijqfph7d" path="res://import/audio/sfx/sneaking_loop.wav" id="24_uno4r"]
 [ext_resource type="AudioStream" uid="uid://cqmw4jvxsmnul" path="res://import/audio/sfx/land_002.wav" id="26_tq26i"]
+[ext_resource type="Texture2D" uid="uid://csrji6rguul67" path="res://import/entity/player_back_arm_spritesheet.png" id="29_q5yau"]
+[ext_resource type="Texture2D" uid="uid://cxy4wvf6essru" path="res://import/entity/player_body_spritesheet.png" id="31_ut1ja"]
+[ext_resource type="Texture2D" uid="uid://blvxs8i7hsu0s" path="res://import/entity/player_front_arm_spritesheet.png" id="32_bjhdf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(10, 22)
@@ -1394,7 +1396,7 @@ metadata/_edit_lock_ = true
 metadata/_edit_lock_ = true
 
 [node name="BackArmSprite" type="Sprite2D" parent="Body" unique_id=1611724711]
-texture = ExtResource("17_own1o")
+texture = ExtResource("29_q5yau")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
@@ -1410,14 +1412,14 @@ frame = 32
 metadata/_edit_lock_ = true
 
 [node name="BodySprite" type="Sprite2D" parent="Body" unique_id=2041108990]
-texture = ExtResource("17_8ifdq")
+texture = ExtResource("31_ut1ja")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
 metadata/_edit_lock_ = true
 
 [node name="FrontArmSprite" type="Sprite2D" parent="Body" unique_id=1985484314]
-texture = ExtResource("19_ebh7k")
+texture = ExtResource("32_bjhdf")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3

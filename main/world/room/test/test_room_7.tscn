@@ -1,12 +1,13 @@
 [gd_scene format=4 uid="uid://b7p6yx22x6fxt"]
 
 [ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_kgt5a"]
-[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/environment/screen_guide_background_tile.png" id="2_i4qx8"]
+[ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_i4qx8"]
 [ext_resource type="Script" uid="uid://bkqgx3kcyhx8k" path="res://main/world/room_manager/utils/world_handler_data.gd" id="2_tmd8q"]
-[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/environment/screen_guide.png" id="3_tmd8q"]
+[ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_tmd8q"]
 [ext_resource type="PackedScene" uid="uid://cnu1g4mwpambx" path="res://main/environment/tiles/test_wall_tile_map.tscn" id="4_53gr4"]
 [ext_resource type="PackedScene" uid="uid://ba7br88hrtbef" path="res://main/environment/ladder.tscn" id="5_i4qx8"]
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="7_53gr4"]
+
 
 [sub_resource type="Resource" id="Resource_3gi15"]
 script = ExtResource("2_tmd8q")
