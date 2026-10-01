@@ -9,7 +9,7 @@ func physics_process(delta: float) -> String:
 	if is_instance_valid(state_parent.world_text_viewer):
 		if state_parent.world_text_viewer.is_showing_text(): return ""
 	
-	state_parent.horizontal_input = Input.get_axis("input_left", "input_right")
+	state_parent.horizontal_input = sign(Input.get_axis("input_left", "input_right"))
 	state_parent.apply_move_friction(delta)
 	state_parent.move_and_slide()
 	if state_parent.horizontal_input != 0.0: return "Move"

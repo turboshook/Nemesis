@@ -109,9 +109,9 @@ func _input(event: InputEvent) -> void:
 	elif event.is_action_pressed("escape"):
 		SignalBus.vibration_created.emit(global_position, 2)
 
-func update_body_face(new_body_x_scale: float) -> void:
-	new_body_x_scale = roundf(clamp(new_body_x_scale, -1.0, 1.0))
-	if new_body_x_scale == 0.0: return
+func update_body_face() -> void:
+	if horizontal_input == 0.0: return
+	var new_body_x_scale: float = sign(horizontal_input)
 	if body.scale.x == new_body_x_scale: return
 	body.scale.x = new_body_x_scale
 	reset_physics_interpolation() # idk if this does anything for me here lol

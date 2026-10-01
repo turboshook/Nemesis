@@ -34,7 +34,6 @@ shader_parameter/abberation_enabled = true
 script = ExtResource("1_pjrb6")
 current_scene_container = NodePath("SubViewportContainer/SubViewport/CurrentSceneContainer")
 _main_scene_packed = ExtResource("2_c651c")
-_skip_intro = true
 _skip_main_menu = true
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=305457751]

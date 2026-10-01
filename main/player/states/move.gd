@@ -7,8 +7,8 @@ func enter() -> void:
 	state_parent.animations.play("Move")
 
 func physics_process(delta: float) -> String:
-	state_parent.horizontal_input = Input.get_axis("input_left", "input_right")
-	state_parent.update_body_face(state_parent.horizontal_input)
+	state_parent.horizontal_input = sign(Input.get_axis("input_left", "input_right"))
+	state_parent.update_body_face()
 	state_parent.apply_move_acceleration(delta)
 	state_parent.move_and_slide()
 	

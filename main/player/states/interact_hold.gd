@@ -4,7 +4,7 @@ func enter() -> void:
 	state_parent.animations.play("InteractHold")
 
 func physics_process(delta: float) -> String:
-	state_parent.horizontal_input = Input.get_axis("input_left", "input_right")
+	state_parent.horizontal_input = sign(Input.get_axis("input_left", "input_right"))
 	state_parent.apply_move_friction(delta)
 	state_parent.move_and_slide()
 	if state_parent.interactable_area_detection.get_overlapping_areas().size() == 0: return "Idle"

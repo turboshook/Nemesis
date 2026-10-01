@@ -3,6 +3,7 @@ class_name WorldTextViewer
 
 @onready var background: ColorRect = $Background
 @onready var label: Label = $Label
+@onready var text_sound: AudioStreamPlayer = $TextSound
 
 var _showing_text: bool = false
 
@@ -18,6 +19,7 @@ func show_text(text: String) -> void:
 	_showing_text = true
 	label.text = text
 	label.visible_ratio = 0.0
+	text_sound.play(0.4)
 	create_tween().tween_property(
 		background, "color:a", 0.5, 0.5
 	)

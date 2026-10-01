@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://btqtgecdb6jhi" path="res://import/ui/font/tinyrpg_fontkit03_v1_0/Tiny RPG - Forbidden Denizens.ttf" id="1_35tb7"]
 [ext_resource type="Script" uid="uid://chmbyphprk1r4" path="res://main/world/utils/world_text_viewer.gd" id="1_yr32d"]
+[ext_resource type="AudioStream" uid="uid://c3uscj0vd481p" path="res://import/audio/sfx/text_story.ogg" id="3_67c4p"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
 font = ExtResource("1_35tb7")
@@ -45,3 +46,8 @@ visible_characters = 0
 visible_characters_behavior = 1
 visible_ratio = 0.0
 metadata/_edit_lock_ = true
+
+[node name="TextSound" type="AudioStreamPlayer" parent="." unique_id=1076099629]
+stream = ExtResource("3_67c4p")
+volume_db = 18.0
+bus = &"SFX"

@@ -40,10 +40,6 @@ func _ready() -> void:
 	var room_pixel_rect: Rect2i = initial_room.get_visible_pixel_rect() 
 	world_camera.set_limits_from_pixel_rect(room_pixel_rect)
 	
-		# INIT HUD #
-	#player_health_display.initialize(player.health_component)
-	#player_treasure_display.initialize(player.treasure_manager)
-	
 		# SIGNALS #
 	room_manager.current_room_changed.connect(_on_current_room_changed)
 	SignalBus.player_reached_checkpoint.connect(_on_player_reached_checkpoint)
@@ -55,6 +51,9 @@ func _ready() -> void:
 	DevUtils.init_command("rooms", _dev_utils_get_room_keys)
 	DevUtils.init_command("currentroom", func(): return room_manager.get_current_room().name)
 	DevUtils.init_command("goto", _dev_utils_goto, [DevUtils.ArgTypes.STRING])
+	
+	screen_transition_manager.screen_fade_out(0.0)
+	screen_transition_manager.screen_fade_in(1.0)
 
 func _on_current_room_changed(new_room: Room) -> void:
 	var room_pixel_rect: Rect2i = new_room.get_visible_pixel_rect() 

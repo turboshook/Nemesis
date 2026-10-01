@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_8yxy1"]
 [ext_resource type="PackedScene" uid="uid://bnowimpxpmiep" path="res://main/environment/tiles/32x32_world_background_tiles.tscn" id="5_5utk8"]
 [ext_resource type="PackedScene" uid="uid://om8u2rnfvy3v" path="res://main/environment/tiles/16x16_world_background_tiles.tscn" id="6_0p81e"]
+[ext_resource type="AudioStream" uid="uid://cesegg13in6xt" path="res://import/audio/sfx/torches_lit.ogg" id="6_3axxw"]
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="7_sifh3"]
 [ext_resource type="PackedScene" uid="uid://dw3satuhpofp" path="res://main/environment/tiles/8x8_world_tile_map.tscn" id="7_udah0"]
 [ext_resource type="PackedScene" uid="uid://daejssgtqhj78" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.tscn" id="11_3axxw"]
@@ -15,6 +16,14 @@
 script = ExtResource("2_walup")
 light_level = 1
 metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
+
+[sub_resource type="Curve" id="Curve_3axxw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_3axxw"]
+offsets = PackedFloat32Array(0, 0.7522124)
+colors = PackedColorArray(0.8784314, 0.7882353, 0, 1, 0.8862745, 0.45882353, 0, 1)
 
 [node name="AltarRoom" type="Node2D" unique_id=1021141334]
 script = ExtResource("1_u8gce")
@@ -48,6 +57,10 @@ metadata/_edit_lock_ = true
 [node name="Utils" type="Node2D" parent="." unique_id=2054381576]
 metadata/_edit_lock_ = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Utils" unique_id=479278503]
+stream = ExtResource("6_3axxw")
+bus = &"SFX"
+
 [node name="Environment" type="Node2D" parent="." unique_id=1188937347]
 metadata/_edit_lock_ = true
 
@@ -71,6 +84,44 @@ position = Vector2(248, 72)
 
 [node name="ToggleSwitch" parent="Entities" unique_id=873700791 instance=ExtResource("11_3axxw")]
 position = Vector2(156, 112)
+
+[node name="FireParticles0" type="CPUParticles2D" parent="Entities" unique_id=1222406366]
+position = Vector2(72, 68)
+emitting = false
+amount = 16
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 3.0
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 16.0
+angle_min = 45.0
+angle_max = 45.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_3axxw")
+color_ramp = SubResource("Gradient_3axxw")
+
+[node name="FireParticles1" type="CPUParticles2D" parent="Entities" unique_id=521469361]
+position = Vector2(248, 68)
+emitting = false
+amount = 16
+lifetime = 3.0
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 3.0
+direction = Vector2(0, -1)
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 16.0
+angle_min = 45.0
+angle_max = 45.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_3axxw")
+color_ramp = SubResource("Gradient_3axxw")
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=1060264829]
 metadata/_edit_lock_ = true

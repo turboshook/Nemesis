@@ -15,7 +15,8 @@ func enter() -> void:
 	_aim_direction = Vector2.ZERO
 
 func physics_process(delta: float) -> String:
-	state_parent.update_body_face(Input.get_axis("input_left", "input_right"))
+	#state_parent.update_body_face(Input.get_axis("input_left", "input_right"))
+	state_parent.update_body_face()
 	state_parent.apply_move_friction(delta)
 	state_parent.apply_gravity(delta)
 	state_parent.move_and_slide()
