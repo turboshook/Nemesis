@@ -50,6 +50,8 @@ func _on_monster_zone_player_entered(entered_zone: MonsterZone) -> void:
 	# give zone-specific data to monster scene
 	monster.set_patrol_positions(zone_data.patrol_positions)
 	monster.zone_rect = zone_data.rect
+	monster.detected_vibration_position = monster.NO_VIBRATION_POSITION
+	monster.detected_vibration_priority = 0
 	monster.global_position = selected_position
 	monster.reset_physics_interpolation()
 	monster.reset_ik()

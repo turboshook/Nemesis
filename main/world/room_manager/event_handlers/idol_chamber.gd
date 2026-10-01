@@ -19,6 +19,14 @@ func _on_initialize() -> void:
 		Events.event_activated.connect(_on_event_activated)
 	else: statue_face.visible = false
 
+func _on_enter() -> void:
+	if not Events.is_event_activated("AltarLit"): return
+	if not AudioManager.statue_room_loop.is_playing(): return
+	await _room.create_tween().tween_property(
+		AudioManager.statue_room_loop, "volume_linear", 0.0, 0.5
+	).finished
+	AudioManager.statue_room_loop.stop()
+
 func _on_event_activated(event_key: String) -> void:
 	if event_key != "AltarLit": return
 	for torch: Node2D in torches:

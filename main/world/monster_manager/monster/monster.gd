@@ -34,10 +34,11 @@ const NO_VIBRATION_POSITION: Vector2 = Vector2(-INF, -INF)
 @onready var ik_target_bounding_box_container: Node2D = $IKTargetBoundingBoxContainer
 
 	# SFX #
-@onready var passive_loop: AudioStreamPlayer2D = $PassiveLoop
-@onready var chitter_loop: AudioStreamPlayer2D = $ChitterLoop
-@onready var legs_loop: AudioStreamPlayer2D = $LegsLoop
-@onready var chase_sting: AudioStreamPlayer2D = $ChaseSting
+@onready var passive_loop: AudioStreamPlayer2D = $SFX/PassiveLoop
+@onready var chitter_loop: AudioStreamPlayer2D = $SFX/ChitterLoop
+@onready var legs_loop: AudioStreamPlayer2D = $SFX/LegsLoop
+@onready var chase_sting: AudioStreamPlayer2D = $SFX/ChaseSting
+@onready var consume_sound: AudioStreamPlayer2D = $SFX/ConsumeSound
 
 	# TEST #
 @onready var state_name_label: Label = $StateNameLabel
@@ -55,6 +56,7 @@ var detected_vibration_priority: int = 0
 	# Process Control Variables #
 var _animate_buffer_time: float = 0.0
 var _target_animate_buffer_time: float = 0.0
+var stop_one_shot_animations: bool = false
 #var _light_flicker_time: float = 0.0
 
 	# MonsterManager Injections #
@@ -97,13 +99,14 @@ func _process(delta: float) -> void:
 	_update_ik_targets()
 	_previous_global_position = global_position
 	
+	state_name_label.text = finite_state_machine.current_state.name
+	
+	if stop_one_shot_animations: return
 	_animate_buffer_time += delta
 	if _animate_buffer_time >= _target_animate_buffer_time:
 		one_shot_animations.play("Mouth")
 		_target_animate_buffer_time = randf_range(1.0, 3.0)
 		_animate_buffer_time = 0.0
-	
-	state_name_label.text = finite_state_machine.current_state.name
 
 func _physics_process(delta: float) -> void:
 	

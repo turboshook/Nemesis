@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cysy4s858ldmw" path="res://main/world/room_manager/utils/room.gd" id="1_asnqb"]
 [ext_resource type="Texture2D" uid="uid://8t51mwru330a" path="res://import/utils/screen_guide_background_tile.png" id="2_3mwhi"]
 [ext_resource type="Script" uid="uid://bkqgx3kcyhx8k" path="res://main/world/room_manager/utils/world_handler_data.gd" id="2_wj0u4"]
+[ext_resource type="Script" uid="uid://ci5kwxdewpyvo" path="res://main/world/room_manager/event_handlers/entrance_hall.gd" id="3_1bslu"]
 [ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_77oho"]
 [ext_resource type="PackedScene" uid="uid://bnowimpxpmiep" path="res://main/environment/tiles/32x32_world_background_tiles.tscn" id="5_dguu2"]
 [ext_resource type="PackedScene" uid="uid://om8u2rnfvy3v" path="res://main/environment/tiles/16x16_world_background_tiles.tscn" id="6_3dac2"]
@@ -45,6 +46,7 @@ size = Vector2(8, 32)
 [node name="EntranceHall" type="Node2D" unique_id=1201887792]
 script = ExtResource("1_asnqb")
 world_handler_data = SubResource("Resource_og6ka")
+event_script = ExtResource("3_1bslu")
 metadata/_custom_type_script = "uid://cysy4s858ldmw"
 
 [node name="RoomGuide" type="Control" parent="." unique_id=1059231411]

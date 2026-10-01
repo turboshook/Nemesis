@@ -14,8 +14,7 @@ func physics_process(delta: float) -> String:
 	
 	_footstep_time += delta
 	if _footstep_time >= 0.3:
-		state_parent.footstep_sound.pitch_scale = randf_range(1.1, 1.3)
-		state_parent.footstep_sound.play()
+		state_parent.footstep_sound_pool.play()
 		_footstep_time -= 0.3
 	
 	if not state_parent.horizontal_input != 0.0: return "Idle"

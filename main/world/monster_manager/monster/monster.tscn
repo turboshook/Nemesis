@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://c2gipiwrfk7yg" path="res://import/audio/sfx/nemesis_legs_loop.ogg" id="13_12e6v"]
 [ext_resource type="AudioStream" uid="uid://uqgtmv2fg150" path="res://import/audio/sfx/nemesis_chitter_loop.ogg" id="14_iy5dw"]
 [ext_resource type="AudioStream" uid="uid://dg4vlski2r17h" path="res://import/audio/sfx/red_eye_stinger.wav" id="18_povif"]
+[ext_resource type="AudioStream" uid="uid://bw3s0h4ox5748" path="res://import/audio/sfx/nemesis_eating_1.ogg" id="19_aw5nb"]
 
 [sub_resource type="Animation" id="Animation_d7dit"]
 resource_name = "Mouth"
@@ -42,6 +43,36 @@ _data = {
 &"Mouth": SubResource("Animation_d7dit")
 }
 
+[sub_resource type="Animation" id="Animation_aw5nb"]
+resource_name = "Consume"
+length = 0.39999999999999997
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/TongueSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.14999998, 0.2, 0.24999994, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1, 0, 1, 2, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/MouthSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 1]
+}
+
 [sub_resource type="Animation" id="Animation_2k5yw"]
 resource_name = "Tongue"
 length = 0.8
@@ -62,6 +93,7 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wppmn"]
 _data = {
+&"Consume": SubResource("Animation_aw5nb"),
 &"Tongue": SubResource("Animation_2k5yw")
 }
 
@@ -495,17 +527,17 @@ flip_v = true
 
 [node name="Leg4" type="Sprite2D" parent="LegSprites" unique_id=1086397825]
 position = Vector2(11, -11)
-rotation = -0.72882915
-scale = Vector2(0.9999526, 0.9999526)
+rotation = -0.7288437
+scale = Vector2(0.9999579, 0.9999579)
 texture = SubResource("AtlasTexture_6ikvr")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
 
 [node name="LowerLeg" type="Sprite2D" parent="LegSprites/Leg4" unique_id=602265069]
 show_behind_parent = true
-position = Vector2(18.00017, -2.861023e-05)
-rotation = 2.2586586
-scale = Vector2(0.9999941, 0.9999941)
+position = Vector2(17.999996, 2.3841858e-06)
+rotation = 2.2586584
+scale = Vector2(0.9999979, 0.9999979)
 texture = SubResource("AtlasTexture_j4oxn")
 offset = Vector2(7, 3)
 
@@ -754,7 +786,7 @@ remote_path = NodePath("../../../LegSprites/Leg5")
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg5" unique_id=345811757]
 position = Vector2(18.000006, -2.861023e-06)
 rotation = 1.5560846
-scale = Vector2(0.99938315, 0.99938315)
+scale = Vector2(0.9993831, 0.9993831)
 rest = Transform2D(0.014702089, 0.999275, -0.999275, 0.014702089, 18.000006, -2.861023e-06)
 metadata/_edit_lock_ = true
 metadata/_local_pose_override_enabled_ = true
@@ -909,13 +941,15 @@ shape = SubResource("RectangleShape2D_d7dit")
 disabled = true
 metadata/_edit_lock_ = true
 
-[node name="PassiveLoop" type="AudioStreamPlayer2D" parent="." unique_id=274463029]
+[node name="SFX" type="Node2D" parent="." unique_id=304277476]
+
+[node name="PassiveLoop" type="AudioStreamPlayer2D" parent="SFX" unique_id=274463029]
 stream = ExtResource("12_iy5dw")
 max_distance = 640.0
 bus = &"Music"
 metadata/_edit_lock_ = true
 
-[node name="ChitterLoop" type="AudioStreamPlayer2D" parent="." unique_id=35898971]
+[node name="ChitterLoop" type="AudioStreamPlayer2D" parent="SFX" unique_id=35898971]
 stream = ExtResource("14_iy5dw")
 volume_db = 8.0
 max_distance = 320.0
@@ -923,17 +957,21 @@ attenuation = 0.6
 bus = &"SFX"
 metadata/_edit_lock_ = true
 
-[node name="LegsLoop" type="AudioStreamPlayer2D" parent="." unique_id=784623771]
+[node name="LegsLoop" type="AudioStreamPlayer2D" parent="SFX" unique_id=784623771]
 stream = ExtResource("13_12e6v")
 volume_db = 12.0
 max_distance = 320.0
 bus = &"SFX"
 metadata/_edit_lock_ = true
 
-[node name="ChaseSting" type="AudioStreamPlayer2D" parent="." unique_id=1497614032]
+[node name="ChaseSting" type="AudioStreamPlayer2D" parent="SFX" unique_id=1497614032]
 stream = ExtResource("18_povif")
 volume_db = 24.0
 bus = &"SFX"
+metadata/_edit_lock_ = true
+
+[node name="ConsumeSound" type="AudioStreamPlayer2D" parent="SFX" unique_id=836690974]
+stream = ExtResource("19_aw5nb")
 metadata/_edit_lock_ = true
 
 [node name="StateNameLabel" type="Label" parent="." unique_id=1794417617]

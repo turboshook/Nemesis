@@ -17,7 +17,6 @@
 [ext_resource type="Script" uid="uid://dawscgwdahwk8" path="res://main/player/states/hard_land.gd" id="11_d8v3v"]
 [ext_resource type="AudioStream" uid="uid://d6bh7j1yrgkf" path="res://import/audio/sfx/footstep_002.wav" id="12_r10t4"]
 [ext_resource type="AudioStream" uid="uid://ytnwg2pgv7k0" path="res://import/audio/sfx/land_wall_002.wav" id="13_7hvb5"]
-[ext_resource type="AudioStream" uid="uid://dr77sy5ule4aj" path="res://import/audio/sfx/jump_001a.wav" id="13_kgdvm"]
 [ext_resource type="Script" uid="uid://c3mibko1a4anm" path="res://main/player/states/interact.gd" id="13_ris7c"]
 [ext_resource type="Script" uid="uid://b2t6prrf14dch" path="res://main/player/states/interact_release.gd" id="15_2mjie"]
 [ext_resource type="AudioStream" uid="uid://bjp6r0c5x2lf5" path="res://import/audio/sfx/land_001.wav" id="15_eoovf"]
@@ -27,8 +26,12 @@
 [ext_resource type="Script" uid="uid://bih802klamgo7" path="res://main/player/states/dead.gd" id="18_upuc5"]
 [ext_resource type="Texture2D" uid="uid://c0q27sng3qdlo" path="res://import/environment/light/128x128 textures (41).png" id="19_d8v3v"]
 [ext_resource type="Texture2D" uid="uid://0aunyo7y3aim" path="res://import/entity/human_front_arm_spritesheet.png" id="19_ebh7k"]
+[ext_resource type="Script" uid="uid://b8lksse3ohtem" path="res://main/components/sound/node/sound_pool.gd" id="19_jtpgu"]
+[ext_resource type="Script" uid="uid://dxxxe0ggiv3th" path="res://main/components/sound/node/sound_queue.gd" id="20_tq26i"]
+[ext_resource type="AudioStream" uid="uid://72hq5xr3p2tg" path="res://import/audio/sfx/footstep_001.wav" id="21_tq26i"]
 [ext_resource type="AudioStream" uid="uid://b0gl2mfowrjir" path="res://import/audio/sfx/throw.wav" id="23_vwihn"]
 [ext_resource type="AudioStream" uid="uid://bdtspijqfph7d" path="res://import/audio/sfx/sneaking_loop.wav" id="24_uno4r"]
+[ext_resource type="AudioStream" uid="uid://cqmw4jvxsmnul" path="res://import/audio/sfx/land_002.wav" id="26_tq26i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(10, 22)
@@ -1296,23 +1299,63 @@ metadata/_custom_type_script = "uid://bjqmijn23yfk7"
 
 [node name="SFX" type="Node" parent="." unique_id=433680936]
 
-[node name="FootstepSound" type="AudioStreamPlayer" parent="SFX" unique_id=1719730639]
+[node name="FootstepSoundPool" type="Node" parent="SFX" unique_id=1995714572]
+script = ExtResource("19_jtpgu")
+metadata/_custom_type_script = "uid://b8lksse3ohtem"
+
+[node name="SoundQueue0" type="Node" parent="SFX/FootstepSoundPool" unique_id=1530002968]
+script = ExtResource("20_tq26i")
+_player_count = 2
+_random_pitch_scale_range = 0.3
+metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
+
+[node name="FootstepSound" type="AudioStreamPlayer" parent="SFX/FootstepSoundPool/SoundQueue0" unique_id=1719730639]
+stream = ExtResource("21_tq26i")
+volume_db = -14.0
+pitch_scale = 1.25
+bus = &"SFX"
+
+[node name="SoundQueue1" type="Node" parent="SFX/FootstepSoundPool" unique_id=1190610116]
+script = ExtResource("20_tq26i")
+_player_count = 2
+_random_pitch_scale_range = 0.3
+metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
+
+[node name="FootstepSound" type="AudioStreamPlayer" parent="SFX/FootstepSoundPool/SoundQueue1" unique_id=1892214898]
 stream = ExtResource("12_r10t4")
-volume_db = -20.0
+volume_db = -14.0
 pitch_scale = 1.25
 bus = &"SFX"
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="SFX" unique_id=505172327]
-stream = ExtResource("13_kgdvm")
-volume_db = -4.0
+stream = ExtResource("23_vwihn")
+volume_db = 2.0
 bus = &"SFX"
 
 [node name="LedgeGrabSound" type="AudioStreamPlayer" parent="SFX" unique_id=1268346100]
 stream = ExtResource("13_7hvb5")
 bus = &"SFX"
 
-[node name="LandSound" type="AudioStreamPlayer" parent="SFX" unique_id=821120439]
+[node name="LandSoundPool" type="Node" parent="SFX" unique_id=1243321740]
+script = ExtResource("19_jtpgu")
+metadata/_custom_type_script = "uid://b8lksse3ohtem"
+
+[node name="SoundQueue0" type="Node" parent="SFX/LandSoundPool" unique_id=557083280]
+script = ExtResource("20_tq26i")
+_random_pitch_scale_range = 0.1
+metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
+
+[node name="LandSound" type="AudioStreamPlayer" parent="SFX/LandSoundPool/SoundQueue0" unique_id=821120439]
 stream = ExtResource("15_eoovf")
+bus = &"SFX"
+
+[node name="SoundQueue1" type="Node" parent="SFX/LandSoundPool" unique_id=1745288429]
+script = ExtResource("20_tq26i")
+_random_pitch_scale_range = 0.1
+metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
+
+[node name="LandSound" type="AudioStreamPlayer" parent="SFX/LandSoundPool/SoundQueue1" unique_id=803242449]
+stream = ExtResource("26_tq26i")
 bus = &"SFX"
 
 [node name="ThrowSound" type="AudioStreamPlayer" parent="SFX" unique_id=1025288764]
@@ -1391,6 +1434,7 @@ metadata/_edit_lock_ = true
 
 [node name="LedgeDetection" type="Node2D" parent="Body" unique_id=296227244]
 position = Vector2(7, -16)
+metadata/_edit_lock_ = true
 
 [node name="FrontLedgeRayCast" type="RayCast2D" parent="Body/LedgeDetection" unique_id=727707997]
 position = Vector2(-4, 0)

@@ -19,8 +19,7 @@ func physics_process(delta: float) -> String:
 		if state_parent.character_body_pick_up_manager_2d.is_body_picked_up(): return ""
 		return "LedgeGrab"
 	if state_parent.is_on_floor(): 
-		state_parent.land_sound.pitch_scale = randf_range(0.9, 1.0)
-		state_parent.land_sound.play()
+		state_parent.land_sound_pool.play()
 		if _prev_velocity.y >= Global.PlayerConstants.HARD_LANDING_THRESHOLD:
 			return "HardLand"
 		else: return "Idle"

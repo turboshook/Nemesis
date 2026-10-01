@@ -2,6 +2,7 @@
 extends Node
 
 @onready var _bgm_stream_player: AudioStreamPlayer = $BGMStreamPlayer
+@onready var statue_room_loop: AudioStreamPlayer = $StatueRoomLoop
 var _sounds: Dictionary = {}
 
 func _ready() -> void:

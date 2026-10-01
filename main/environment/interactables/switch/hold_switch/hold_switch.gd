@@ -42,7 +42,7 @@ func update_energy(amount: float) -> void:
 	if _current_energy == 1.0:
 		highlight_sprite.modulate = ON_COLOR
 		switched_on.emit()
-	elif _current_energy == 0.0:
+	elif _current_energy == 0.0 and highlight_sprite.modulate == ON_COLOR:
 		highlight_sprite.modulate = OFF_COLOR
 		switched_off.emit()
 

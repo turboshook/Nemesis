@@ -2,7 +2,7 @@ extends FSMState
 
 func enter() -> void:
 	state_parent.velocity.y = Global.PlayerConstants.JUMP_VELOCITY
-	state_parent.jump_sound.pitch_scale = randf_range(0.9, 1.0)
+	state_parent.jump_sound.pitch_scale = randf_range(0.8, 1.0) 
 	state_parent.jump_sound.play()
 	state_parent.animations.play("Rise")
 

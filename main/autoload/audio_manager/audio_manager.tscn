@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://2qb2242uxury"]
 
 [ext_resource type="Script" uid="uid://jl5vrkbvx31o" path="res://main/autoload/audio_manager/audio_manager.gd" id="1_cshc2"]
-[ext_resource type="AudioStream" uid="uid://cvedl0umxsgeh" path="res://import/audio/bgm/ambience_loop.ogg" id="2_l6lus"]
+[ext_resource type="AudioStream" uid="uid://chyk5vhc3oetw" path="res://import/audio/bgm/ambient_louder.ogg" id="2_l6lus"]
+[ext_resource type="AudioStream" uid="uid://c27g5ymj44u4m" path="res://import/audio/bgm/statue_room.ogg" id="3_nu3sj"]
 
 [node name="AudioManager" type="Node" unique_id=2032131834]
 script = ExtResource("1_cshc2")
@@ -9,3 +10,6 @@ script = ExtResource("1_cshc2")
 [node name="BGMStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=908107898]
 stream = ExtResource("2_l6lus")
 bus = &"Music"
+
+[node name="StatueRoomLoop" type="AudioStreamPlayer" parent="." unique_id=1240755751]
+stream = ExtResource("3_nu3sj")

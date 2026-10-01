@@ -78,6 +78,7 @@ func _handle_room_data(room_data: WorldHandlerData) -> void:
 func _on_player_died() -> void:
 	await get_tree().create_timer(3.5).timeout
 	await screen_transition_manager.screen_fade_out(0.5).finished
+	await get_tree().create_timer(1.0).timeout
 	monster_manager.monster.set_paused(true)
 	room_manager.free_all_rooms()
 	await get_tree().physics_frame

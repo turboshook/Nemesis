@@ -19,10 +19,10 @@ const LIGHT_FLICKER_PERIOD: float = 3.0
 @onready var finite_state_machine: FiniteStateMachine = $FiniteStateMachine
 
 	# SFX #
-@onready var footstep_sound: AudioStreamPlayer = $SFX/FootstepSound
+@onready var footstep_sound_pool: SoundPool = $SFX/FootstepSoundPool
 @onready var jump_sound: AudioStreamPlayer = $SFX/JumpSound
 @onready var ledge_grab_sound: AudioStreamPlayer = $SFX/LedgeGrabSound
-@onready var land_sound: AudioStreamPlayer = $SFX/LandSound
+@onready var land_sound_pool: SoundPool = $SFX/LandSoundPool
 @onready var throw_sound: AudioStreamPlayer = $SFX/ThrowSound
 @onready var sneak_loop_sound: AudioStreamPlayer = $SFX/SneakLoopSound
 
