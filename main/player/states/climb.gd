@@ -41,3 +41,4 @@ func input(event: InputEvent) -> String:
 
 func exit() -> void:
 	state_parent.animations.set_speed_scale(1.0)
+	state_parent.sneak_loop_sound.stop()

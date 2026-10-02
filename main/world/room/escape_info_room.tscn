@@ -127,23 +127,20 @@ position = Vector2(27, 80)
 frame = 1
 
 [node name="WallWriting" parent="Entities" unique_id=1144389711 instance=ExtResource("14_6j6m7")]
-z_index = -2
 position = Vector2(200, 128)
 
 [node name="WallWriting2" parent="Entities" unique_id=779863883 instance=ExtResource("14_6j6m7")]
-z_index = -2
 position = Vector2(216, 136)
 frame = 1
 
 [node name="WallWriting3" parent="Entities" unique_id=1185719068 instance=ExtResource("14_6j6m7")]
-z_index = -2
 position = Vector2(208, 120)
 flip_h = true
 frame = 1
 
 [node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("15_7ccxj")]
 position = Vector2(200, 136)
-text = "our Lady is lost"
+text = "\"our Lady is lost\""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D" unique_id=879553168]
 shape = SubResource("RectangleShape2D_hsbjm")

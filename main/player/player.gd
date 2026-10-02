@@ -117,14 +117,8 @@ func _physics_process(delta: float) -> void:
 			_interaction_string_index = 0
 
 func _input(event: InputEvent) -> void:
-	
 	if _freecam: return
-	
 	finite_state_machine.input(event)
-	if event.is_action_pressed("menu"):
-		SignalBus.vibration_created.emit(global_position, 1)
-	elif event.is_action_pressed("escape"):
-		SignalBus.vibration_created.emit(global_position, 2)
 
 func update_body_face() -> void:
 	if horizontal_input == 0.0: return
