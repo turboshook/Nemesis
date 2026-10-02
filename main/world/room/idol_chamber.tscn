@@ -23,7 +23,10 @@ region = Rect2(176, 64, 112, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a7qcb"]
 atlas = ExtResource("5_a8xql")
-region = Rect2(88, 152, 40, 40)
+region = Rect2(128, 152, 40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(64, 16)
 
 [node name="IdolChamber" type="Node2D" unique_id=201407166]
 script = ExtResource("1_1f7eq")
@@ -119,6 +122,10 @@ text = "Our Lady
 Our Light
 
 Eminess"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D0" unique_id=110425339]
+position = Vector2(-24, 0)
+shape = SubResource("RectangleShape2D_hsbjm")
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=900791165]
 metadata/_edit_lock_ = true

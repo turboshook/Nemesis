@@ -1321,7 +1321,7 @@ metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
 
 [node name="FootstepSound" type="AudioStreamPlayer" parent="SFX/FootstepSoundPool/SoundQueue0" unique_id=1719730639]
 stream = ExtResource("21_tq26i")
-volume_db = -14.0
+volume_db = -18.0
 pitch_scale = 1.25
 bus = &"SFX"
 
@@ -1333,13 +1333,13 @@ metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
 
 [node name="FootstepSound" type="AudioStreamPlayer" parent="SFX/FootstepSoundPool/SoundQueue1" unique_id=1892214898]
 stream = ExtResource("12_r10t4")
-volume_db = -14.0
+volume_db = -18.0
 pitch_scale = 1.25
 bus = &"SFX"
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="SFX" unique_id=505172327]
 stream = ExtResource("23_vwihn")
-volume_db = 2.0
+volume_db = -4.0
 bus = &"SFX"
 
 [node name="LedgeGrabSound" type="AudioStreamPlayer" parent="SFX" unique_id=1268346100]
@@ -1375,7 +1375,7 @@ bus = &"SFX"
 
 [node name="SneakLoopSound" type="AudioStreamPlayer" parent="SFX" unique_id=503128662]
 stream = ExtResource("24_uno4r")
-volume_db = 4.0
+volume_db = 12.0
 bus = &"SFX"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]

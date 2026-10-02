@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="9_y56aa"]
 [ext_resource type="PackedScene" uid="uid://buyxphgrpkstm" path="res://main/environment/interactables/show_text/show_text_interactable_area_2d.tscn" id="10_1bslu"]
 [ext_resource type="Texture2D" uid="uid://ctuoynvt1jnqv" path="res://import/environment/light/doorway_light_texture.png" id="10_jesar"]
+[ext_resource type="PackedScene" uid="uid://dkbkgbnv8ynp2" path="res://main/environment/decorations/sister.tscn" id="13_062ki"]
+[ext_resource type="PackedScene" uid="uid://ko63j7gpcvi0" path="res://main/environment/decorations/fella.tscn" id="13_ofy4x"]
 
 [sub_resource type="Resource" id="Resource_og6ka"]
 script = ExtResource("2_wj0u4")
@@ -42,6 +44,17 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
 size = Vector2(8, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arlbp"]
+size = Vector2(24, 16)
+
+[sub_resource type="Curve" id="Curve_arlbp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.8969716, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_arlbp"]
+offsets = PackedFloat32Array(0, 0.63763064, 1)
+colors = PackedColorArray(0.52156866, 0.5764706, 0.627451, 1, 0.52156866, 0.5764706, 0.627451, 1, 0.52156866, 0.5764706, 0.627451, 0)
 
 [node name="EntranceHall" type="Node2D" unique_id=1201887792]
 script = ExtResource("1_asnqb")
@@ -120,12 +133,97 @@ shape = SubResource("RectangleShape2D_hsbjm")
 metadata/_edit_lock_ = true
 
 [node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("10_1bslu")]
-position = Vector2(16, 112)
+position = Vector2(232, 112)
 text = "\"Pilgrim,
 
 light the altar of Eminess,
 
 court her divine favor.\""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D" unique_id=285851673]
+position = Vector2(-8, 0)
+shape = SubResource("RectangleShape2D_arlbp")
+
+[node name="Sister0" parent="Entities" unique_id=180545056 instance=ExtResource("13_062ki")]
+position = Vector2(216, 104)
+
+[node name="SmokeParticles" type="CPUParticles2D" parent="Entities/Sister0" unique_id=2074279788]
+show_behind_parent = true
+position = Vector2(6, -5)
+amount = 12
+lifetime = 3.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(-0.5, -1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+angle_min = 45.0
+angle_max = 45.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_arlbp")
+color_ramp = SubResource("Gradient_arlbp")
+
+[node name="Sister1" parent="Entities" unique_id=1182481324 instance=ExtResource("13_062ki")]
+z_index = -1
+position = Vector2(200, 104)
+frame = 3
+
+[node name="Sister2" parent="Entities" unique_id=539829878 instance=ExtResource("13_062ki")]
+position = Vector2(190, 104)
+frame = 2
+
+[node name="Sister6" parent="Entities" unique_id=139955603 instance=ExtResource("13_062ki")]
+z_index = 1
+position = Vector2(160, 104)
+frame = 3
+
+[node name="Sister3" parent="Entities" unique_id=1284847557 instance=ExtResource("13_062ki")]
+position = Vector2(168, 104)
+frame = 1
+
+[node name="Sister4" parent="Entities" unique_id=832140232 instance=ExtResource("13_062ki")]
+z_index = 1
+position = Vector2(136, 104)
+frame = 2
+
+[node name="Fella0" parent="Entities" unique_id=239369116 instance=ExtResource("13_ofy4x")]
+z_index = 1
+position = Vector2(48, 104)
+
+[node name="Fella2" parent="Entities" unique_id=794669018 instance=ExtResource("13_ofy4x")]
+z_index = 1
+position = Vector2(80, 104)
+
+[node name="Fella3" parent="Entities" unique_id=1896029881 instance=ExtResource("13_ofy4x")]
+z_index = -1
+position = Vector2(94, 104)
+
+[node name="Fella4" parent="Entities" unique_id=1909229175 instance=ExtResource("13_ofy4x")]
+z_index = -1
+position = Vector2(128, 104)
+
+[node name="Fella8" parent="Entities" unique_id=1976127376 instance=ExtResource("13_ofy4x")]
+z_index = -1
+position = Vector2(115, 104)
+
+[node name="Fella6" parent="Entities" unique_id=867011056 instance=ExtResource("13_ofy4x")]
+z_index = 1
+position = Vector2(176, 104)
+
+[node name="Fella7" parent="Entities" unique_id=865543617 instance=ExtResource("13_ofy4x")]
+z_index = -1
+position = Vector2(192, 104)
+
+[node name="Fella5" parent="Entities" unique_id=1111650121 instance=ExtResource("13_ofy4x")]
+z_index = -1
+position = Vector2(152, 104)
+
+[node name="Fella1" parent="Entities" unique_id=642106404 instance=ExtResource("13_ofy4x")]
+z_index = -1
+position = Vector2(59, 104)
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=2090018997]
 metadata/_edit_lock_ = true

@@ -2,15 +2,9 @@
 
 [ext_resource type="Script" uid="uid://cn3yt4al7sums" path="res://main/environment/interactables/show_text/show_text_interactable_area_2d.gd" id="1_k15ar"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
-size = Vector2(16, 16)
-
 [node name="ShowTextInteractableArea2D" type="Area2D" unique_id=2022996122]
 collision_layer = 536870912
 collision_mask = 0
 script = ExtResource("1_k15ar")
 metadata/_custom_type_script = "uid://dyu7r6bym27r8"
 metadata/show_text = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1585579397]
-shape = SubResource("RectangleShape2D_hsbjm")

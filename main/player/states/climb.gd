@@ -25,9 +25,12 @@ func physics_process(_delta: float) -> String:
 		if state_parent.animations.current_animation != "Climb" and !state_parent.animations.is_playing():
 			state_parent.animations.play("Climb")
 			state_parent.animations.set_speed_scale(0.0)
+			state_parent.sneak_loop_sound.stop()
 	else: return ""
 	if climb_input != _prev_input and state_parent.animations.current_animation == "Climb":
 		state_parent.animations.set_speed_scale(climb_input)
+		if not state_parent.sneak_loop_sound.is_playing():
+			state_parent.sneak_loop_sound.play()
 	_prev_input = climb_input
 	
 	return ""

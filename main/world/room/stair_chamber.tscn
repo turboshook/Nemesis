@@ -10,11 +10,17 @@
 [ext_resource type="PackedScene" uid="uid://bnowimpxpmiep" path="res://main/environment/tiles/32x32_world_background_tiles.tscn" id="8_4c38a"]
 [ext_resource type="PackedScene" uid="uid://om8u2rnfvy3v" path="res://main/environment/tiles/16x16_world_background_tiles.tscn" id="9_lh85j"]
 [ext_resource type="PackedScene" uid="uid://dw3satuhpofp" path="res://main/environment/tiles/8x8_world_tile_map.tscn" id="10_e30a5"]
+[ext_resource type="PackedScene" uid="uid://ko63j7gpcvi0" path="res://main/environment/decorations/fella.tscn" id="11_e30a5"]
+[ext_resource type="PackedScene" uid="uid://cgukpuhdah6t0" path="res://main/environment/decorations/wall_writing.tscn" id="12_mvsv0"]
+[ext_resource type="PackedScene" uid="uid://buyxphgrpkstm" path="res://main/environment/interactables/show_text/show_text_interactable_area_2d.tscn" id="13_0qune"]
 
 [sub_resource type="Resource" id="Resource_e114p"]
 script = ExtResource("2_ttm1i")
 light_level = 2
 metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(32, 16)
 
 [node name="StairChamber" type="Node2D" unique_id=1356905514]
 script = ExtResource("1_ka8qm")
@@ -85,6 +91,36 @@ position = Vector2(128, 152)
 
 [node name="WallTorch3" parent="Entities" unique_id=1316490203 instance=ExtResource("7_awje5")]
 position = Vector2(40, 96)
+
+[node name="Fella0" parent="Entities" unique_id=239369116 instance=ExtResource("11_e30a5")]
+position = Vector2(117, 152)
+frame = 1
+
+[node name="Fella1" parent="Entities" unique_id=1162599059 instance=ExtResource("11_e30a5")]
+position = Vector2(288, 64)
+flip_h = true
+frame = 1
+
+[node name="Fella2" parent="Entities" unique_id=982182914 instance=ExtResource("11_e30a5")]
+position = Vector2(264, 64)
+frame = 2
+
+[node name="WallWriting0" parent="Entities" unique_id=1144389711 instance=ExtResource("12_mvsv0")]
+position = Vector2(272, 56)
+
+[node name="WallWriting1" parent="Entities" unique_id=723262942 instance=ExtResource("12_mvsv0")]
+position = Vector2(280, 64)
+frame = 1
+
+[node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("13_0qune")]
+position = Vector2(272, 72)
+text = "\"not pilgrim\"
+
+\"not true\""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D" unique_id=1401741853]
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=1838791885]
 metadata/_edit_lock_ = true

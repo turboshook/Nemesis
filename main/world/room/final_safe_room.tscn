@@ -11,11 +11,17 @@
 [ext_resource type="PackedScene" uid="uid://bnowimpxpmiep" path="res://main/environment/tiles/32x32_world_background_tiles.tscn" id="8_o1iua"]
 [ext_resource type="PackedScene" uid="uid://om8u2rnfvy3v" path="res://main/environment/tiles/16x16_world_background_tiles.tscn" id="9_2l8l0"]
 [ext_resource type="PackedScene" uid="uid://dw3satuhpofp" path="res://main/environment/tiles/8x8_world_tile_map.tscn" id="11_8opu4"]
+[ext_resource type="PackedScene" uid="uid://ko63j7gpcvi0" path="res://main/environment/decorations/fella.tscn" id="11_fua8l"]
+[ext_resource type="PackedScene" uid="uid://cgukpuhdah6t0" path="res://main/environment/decorations/wall_writing.tscn" id="12_lwd8n"]
+[ext_resource type="PackedScene" uid="uid://buyxphgrpkstm" path="res://main/environment/interactables/show_text/show_text_interactable_area_2d.tscn" id="13_oj1it"]
 
 [sub_resource type="Resource" id="Resource_k66ct"]
 script = ExtResource("2_1iona")
 light_level = 2
 metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(16, 16)
 
 [node name="FinalSafeRoom" type="Node2D" unique_id=1283597850]
 script = ExtResource("1_3ttjg")
@@ -101,6 +107,21 @@ position = Vector2(280, 104)
 
 [node name="WallTorch2" parent="Entities" unique_id=444428190 instance=ExtResource("8_02m6q")]
 position = Vector2(176, 104)
+
+[node name="Fella" parent="Entities" unique_id=239369116 instance=ExtResource("11_fua8l")]
+position = Vector2(155, 112)
+frame = 1
+
+[node name="WallWriting0" parent="Entities" unique_id=1144389711 instance=ExtResource("12_lwd8n")]
+position = Vector2(162, 110)
+
+[node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("13_oj1it")]
+position = Vector2(164, 120)
+text = "\"why?\""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D" unique_id=1670612516]
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=274619521]
 metadata/_edit_lock_ = true

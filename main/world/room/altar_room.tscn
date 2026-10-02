@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dw3satuhpofp" path="res://main/environment/tiles/8x8_world_tile_map.tscn" id="7_udah0"]
 [ext_resource type="PackedScene" uid="uid://daejssgtqhj78" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.tscn" id="11_3axxw"]
 [ext_resource type="PackedScene" uid="uid://buyxphgrpkstm" path="res://main/environment/interactables/show_text/show_text_interactable_area_2d.tscn" id="12_y12ij"]
+[ext_resource type="PackedScene" uid="uid://ko63j7gpcvi0" path="res://main/environment/decorations/fella.tscn" id="13_pj2ve"]
 
 [sub_resource type="Resource" id="Resource_walup"]
 script = ExtResource("2_walup")
@@ -25,6 +26,9 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_3axxw"]
 offsets = PackedFloat32Array(0, 0.7522124)
 colors = PackedColorArray(0.8784314, 0.7882353, 0, 1, 0.8862745, 0.45882353, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(48, 34)
 
 [node name="AltarRoom" type="Node2D" unique_id=1021141334]
 script = ExtResource("1_u8gce")
@@ -125,8 +129,27 @@ scale_amount_curve = SubResource("Curve_3axxw")
 color_ramp = SubResource("Gradient_3axxw")
 
 [node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("12_y12ij")]
-position = Vector2(288, 152)
-text = "Our Lady is Lost"
+position = Vector2(280, 144)
+text = "Dead
+
+long ago"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D" unique_id=1595482543]
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
+
+[node name="Fella0" parent="Entities" unique_id=239369116 instance=ExtResource("13_pj2ve")]
+position = Vector2(301, 144)
+flip_h = true
+frame = 1
+
+[node name="Fella1" parent="Entities" unique_id=1812581859 instance=ExtResource("13_pj2ve")]
+position = Vector2(259, 128)
+frame = 1
+
+[node name="Fella2" parent="Entities" unique_id=278360388 instance=ExtResource("13_pj2ve")]
+position = Vector2(285, 144)
+frame = 2
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=1060264829]
 metadata/_edit_lock_ = true

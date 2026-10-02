@@ -35,7 +35,7 @@ metadata/_custom_type_script = "uid://cl7cd73bbbynn"
 _player_reference = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=160720079 node_paths=PackedStringArray("world_camera", "world_text_viewer") instance=ExtResource("2_76wn5")]
-position = Vector2(160, 120)
+position = Vector2(24, 120)
 world_camera = NodePath("../WorldCamera")
 world_text_viewer = NodePath("../ScreenTransitionManager/WorldTextViewer")
 

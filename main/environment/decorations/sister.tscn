@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dkbkgbnv8ynp2"]
+
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="1_cw4hw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltbir"]
+atlas = ExtResource("1_cw4hw")
+region = Rect2(0, 160, 64, 32)
+
+[node name="Sister" type="Sprite2D" unique_id=180545056]
+texture = SubResource("AtlasTexture_ltbir")
+hframes = 4

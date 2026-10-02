@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cgukpuhdah6t0"]
+
+[ext_resource type="Texture2D" uid="uid://d26wad85mrjpp" path="res://import/texture/nemesis_atlas_texture.png" id="1_0wnq8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbm7y"]
+atlas = ExtResource("1_0wnq8")
+region = Rect2(120, 80, 16, 24)
+
+[node name="WallWriting" type="Sprite2D" unique_id=1144389711]
+z_index = -2
+texture = SubResource("AtlasTexture_wbm7y")
+vframes = 3

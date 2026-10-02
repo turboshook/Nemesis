@@ -12,11 +12,17 @@
 [ext_resource type="PackedScene" uid="uid://om8u2rnfvy3v" path="res://main/environment/tiles/16x16_world_background_tiles.tscn" id="9_dg2qa"]
 [ext_resource type="PackedScene" uid="uid://dw3satuhpofp" path="res://main/environment/tiles/8x8_world_tile_map.tscn" id="10_v3unm"]
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="13_k5bam"]
+[ext_resource type="PackedScene" uid="uid://ko63j7gpcvi0" path="res://main/environment/decorations/fella.tscn" id="13_s4dor"]
+[ext_resource type="PackedScene" uid="uid://cgukpuhdah6t0" path="res://main/environment/decorations/wall_writing.tscn" id="14_s4dor"]
+[ext_resource type="PackedScene" uid="uid://buyxphgrpkstm" path="res://main/environment/interactables/show_text/show_text_interactable_area_2d.tscn" id="15_4cbhw"]
 
 [sub_resource type="Resource" id="Resource_1i80w"]
 script = ExtResource("2_f0i7k")
 light_level = 1
 metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(32, 16)
 
 [node name="BacktrackHelper" type="Node2D" unique_id=1780749751]
 script = ExtResource("1_pn2hp")
@@ -114,6 +120,66 @@ position = Vector2(104, 32)
 
 [node name="WallTorch2" parent="Entities" unique_id=2068654517 instance=ExtResource("13_k5bam")]
 position = Vector2(256, 72)
+
+[node name="Fella0" parent="Entities" unique_id=239369116 instance=ExtResource("13_s4dor")]
+position = Vector2(272, 144)
+flip_h = true
+frame = 2
+
+[node name="Fella1" parent="Entities" unique_id=1600950702 instance=ExtResource("13_s4dor")]
+position = Vector2(232, 72)
+frame = 2
+
+[node name="Fella2" parent="Entities" unique_id=612011039 instance=ExtResource("13_s4dor")]
+position = Vector2(272, 72)
+flip_h = true
+frame = 1
+
+[node name="Fella3" parent="Entities" unique_id=486047101 instance=ExtResource("13_s4dor")]
+position = Vector2(19, 32)
+frame = 1
+
+[node name="WallWriting0" parent="Entities" unique_id=1144389711 instance=ExtResource("14_s4dor")]
+position = Vector2(261, 138)
+frame = 1
+
+[node name="WallWriting1" parent="Entities" unique_id=44357109 instance=ExtResource("14_s4dor")]
+position = Vector2(264, 144)
+flip_h = true
+
+[node name="WallWriting2" parent="Entities" unique_id=46243651 instance=ExtResource("14_s4dor")]
+position = Vector2(224, 65)
+flip_v = true
+
+[node name="WallWriting3" parent="Entities" unique_id=1479006922 instance=ExtResource("14_s4dor")]
+position = Vector2(228, 72)
+frame = 1
+
+[node name="WallWriting4" parent="Entities" unique_id=558108181 instance=ExtResource("14_s4dor")]
+position = Vector2(224, 78)
+flip_h = true
+
+[node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("15_4cbhw")]
+position = Vector2(264, 152)
+text = "\"there is a light further on\"
+
+\"no strength to climb\""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D" unique_id=1255261832]
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
+
+[node name="ShowTextInteractableArea2D2" parent="Entities" unique_id=2056869725 instance=ExtResource("15_4cbhw")]
+position = Vector2(232, 80)
+text = "\"she listens\"
+
+\"watches\"
+
+\"hide\""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D2" unique_id=568895075]
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=255899144]
 metadata/_edit_lock_ = true

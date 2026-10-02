@@ -12,11 +12,17 @@
 [ext_resource type="PackedScene" uid="uid://om8u2rnfvy3v" path="res://main/environment/tiles/16x16_world_background_tiles.tscn" id="9_nb5on"]
 [ext_resource type="PackedScene" uid="uid://dw3satuhpofp" path="res://main/environment/tiles/8x8_world_tile_map.tscn" id="10_xvrdp"]
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="12_xvrdp"]
+[ext_resource type="PackedScene" uid="uid://ko63j7gpcvi0" path="res://main/environment/decorations/fella.tscn" id="13_ctkdy"]
+[ext_resource type="PackedScene" uid="uid://cgukpuhdah6t0" path="res://main/environment/decorations/wall_writing.tscn" id="14_6j6m7"]
+[ext_resource type="PackedScene" uid="uid://buyxphgrpkstm" path="res://main/environment/interactables/show_text/show_text_interactable_area_2d.tscn" id="15_7ccxj"]
 
 [sub_resource type="Resource" id="Resource_sgvk2"]
 script = ExtResource("2_bgg3m")
 light_level = 2
 metadata/_custom_type_script = "uid://bkqgx3kcyhx8k"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsbjm"]
+size = Vector2(32, 16)
 
 [node name="EscapeInfoRoom" type="Node2D" unique_id=1692200448]
 script = ExtResource("1_77rxm")
@@ -110,6 +116,38 @@ position = Vector2(256, 120)
 
 [node name="WallTorch3" parent="Entities" unique_id=1337410279 instance=ExtResource("12_xvrdp")]
 position = Vector2(40, 80)
+
+[node name="Fella0" parent="Entities" unique_id=239369116 instance=ExtResource("13_ctkdy")]
+position = Vector2(208, 128)
+flip_h = true
+frame = 1
+
+[node name="Fella1" parent="Entities" unique_id=149419025 instance=ExtResource("13_ctkdy")]
+position = Vector2(27, 80)
+frame = 1
+
+[node name="WallWriting" parent="Entities" unique_id=1144389711 instance=ExtResource("14_6j6m7")]
+z_index = -2
+position = Vector2(200, 128)
+
+[node name="WallWriting2" parent="Entities" unique_id=779863883 instance=ExtResource("14_6j6m7")]
+z_index = -2
+position = Vector2(216, 136)
+frame = 1
+
+[node name="WallWriting3" parent="Entities" unique_id=1185719068 instance=ExtResource("14_6j6m7")]
+z_index = -2
+position = Vector2(208, 120)
+flip_h = true
+frame = 1
+
+[node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("15_7ccxj")]
+position = Vector2(200, 136)
+text = "our Lady is lost"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ShowTextInteractableArea2D" unique_id=879553168]
+shape = SubResource("RectangleShape2D_hsbjm")
+metadata/_edit_lock_ = true
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=1437792122]
 metadata/_edit_lock_ = true
