@@ -16,7 +16,6 @@
 [ext_resource type="Script" uid="uid://bcdq5g3ns3vsb" path="res://main/components/character_body_pick_up/character_body_pick_up_manager_2d.gd" id="8_iy4cy"]
 [ext_resource type="Script" uid="uid://dawscgwdahwk8" path="res://main/player/states/hard_land.gd" id="11_d8v3v"]
 [ext_resource type="AudioStream" uid="uid://d6bh7j1yrgkf" path="res://import/audio/sfx/footstep_002.wav" id="12_r10t4"]
-[ext_resource type="AudioStream" uid="uid://ytnwg2pgv7k0" path="res://import/audio/sfx/land_wall_002.wav" id="13_7hvb5"]
 [ext_resource type="Script" uid="uid://c3mibko1a4anm" path="res://main/player/states/interact.gd" id="13_ris7c"]
 [ext_resource type="Script" uid="uid://b2t6prrf14dch" path="res://main/player/states/interact_release.gd" id="15_2mjie"]
 [ext_resource type="AudioStream" uid="uid://bjp6r0c5x2lf5" path="res://import/audio/sfx/land_001.wav" id="15_eoovf"]
@@ -30,10 +29,13 @@
 [ext_resource type="AudioStream" uid="uid://72hq5xr3p2tg" path="res://import/audio/sfx/footstep_001.wav" id="21_tq26i"]
 [ext_resource type="AudioStream" uid="uid://b0gl2mfowrjir" path="res://import/audio/sfx/throw.wav" id="23_vwihn"]
 [ext_resource type="AudioStream" uid="uid://bdtspijqfph7d" path="res://import/audio/sfx/sneaking_loop.wav" id="24_uno4r"]
+[ext_resource type="AudioStream" uid="uid://bqd72khcrdc57" path="res://import/audio/sfx/ledge_land_002.wav" id="24_ut1ja"]
 [ext_resource type="AudioStream" uid="uid://cqmw4jvxsmnul" path="res://import/audio/sfx/land_002.wav" id="26_tq26i"]
 [ext_resource type="Texture2D" uid="uid://csrji6rguul67" path="res://import/entity/player_back_arm_spritesheet.png" id="29_q5yau"]
 [ext_resource type="Texture2D" uid="uid://cxy4wvf6essru" path="res://import/entity/player_body_spritesheet.png" id="31_ut1ja"]
 [ext_resource type="Texture2D" uid="uid://blvxs8i7hsu0s" path="res://import/entity/player_front_arm_spritesheet.png" id="32_bjhdf"]
+[ext_resource type="FontFile" uid="uid://btqtgecdb6jhi" path="res://import/ui/font/tinyrpg_fontkit03_v1_0/Tiny RPG - Forbidden Denizens.ttf" id="35_bjhdf"]
+[ext_resource type="Shader" uid="uid://qegq04myo8tt" path="res://main/shaders/canvas_item/rgb_invert.gdshader" id="35_r4h5b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a8keb"]
 size = Vector2(10, 22)
@@ -1224,6 +1226,12 @@ size = Vector2(16, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xcylc"]
 size = Vector2(4, 12)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dibya"]
+shader = ExtResource("35_r4h5b")
+
+[sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
+font = ExtResource("35_bjhdf")
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gkpck"]
 light_mode = 1
 
@@ -1308,7 +1316,7 @@ metadata/_custom_type_script = "uid://b8lksse3ohtem"
 [node name="SoundQueue0" type="Node" parent="SFX/FootstepSoundPool" unique_id=1530002968]
 script = ExtResource("20_tq26i")
 _player_count = 2
-_random_pitch_scale_range = 0.3
+_random_pitch_scale_range = 0.2
 metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
 
 [node name="FootstepSound" type="AudioStreamPlayer" parent="SFX/FootstepSoundPool/SoundQueue0" unique_id=1719730639]
@@ -1320,7 +1328,7 @@ bus = &"SFX"
 [node name="SoundQueue1" type="Node" parent="SFX/FootstepSoundPool" unique_id=1190610116]
 script = ExtResource("20_tq26i")
 _player_count = 2
-_random_pitch_scale_range = 0.3
+_random_pitch_scale_range = 0.2
 metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
 
 [node name="FootstepSound" type="AudioStreamPlayer" parent="SFX/FootstepSoundPool/SoundQueue1" unique_id=1892214898]
@@ -1335,8 +1343,7 @@ volume_db = 2.0
 bus = &"SFX"
 
 [node name="LedgeGrabSound" type="AudioStreamPlayer" parent="SFX" unique_id=1268346100]
-stream = ExtResource("13_7hvb5")
-volume_db = -4.0
+stream = ExtResource("24_ut1ja")
 bus = &"SFX"
 
 [node name="LandSoundPool" type="Node" parent="SFX" unique_id=1243321740]
@@ -1372,6 +1379,7 @@ volume_db = 4.0
 bus = &"SFX"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562024012]
+visible = false
 position = Vector2(0, -11)
 shape = SubResource("RectangleShape2D_a8keb")
 metadata/_edit_lock_ = true
@@ -1379,6 +1387,7 @@ metadata/_edit_lock_ = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=12417462]
 root_node = NodePath("../Body")
 libraries/ = SubResource("AnimationLibrary_lm6da")
+autoplay = &"Idle"
 
 [node name="PlayerLight" type="PointLight2D" parent="." unique_id=775163808]
 position = Vector2(0, -8)
@@ -1401,7 +1410,6 @@ texture = ExtResource("29_q5yau")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 21
 metadata/_edit_lock_ = true
 
 [node name="BackArmCarrySprite" type="Sprite2D" parent="Body" unique_id=332054208]
@@ -1418,7 +1426,6 @@ texture = ExtResource("31_ut1ja")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 21
 metadata/_edit_lock_ = true
 
 [node name="FrontArmSprite" type="Sprite2D" parent="Body" unique_id=1985484314]
@@ -1426,7 +1433,6 @@ texture = ExtResource("32_bjhdf")
 offset = Vector2(0, -12)
 hframes = 15
 vframes = 3
-frame = 21
 metadata/_edit_lock_ = true
 
 [node name="FrontArmCarrySprite" type="Sprite2D" parent="Body" unique_id=629761692]
@@ -1439,6 +1445,7 @@ frame = 32
 metadata/_edit_lock_ = true
 
 [node name="LedgeDetection" type="Node2D" parent="Body" unique_id=296227244]
+visible = false
 position = Vector2(7, -16)
 metadata/_edit_lock_ = true
 
@@ -1458,6 +1465,7 @@ target_position = Vector2(4, 0)
 metadata/_edit_lock_ = true
 
 [node name="CharacterBodyPickUpManager2D" type="Node2D" parent="Body" unique_id=2135995580 node_paths=PackedStringArray("pick_up_detection_area", "held_body_anchor")]
+visible = false
 script = ExtResource("8_iy4cy")
 pick_up_detection_area = NodePath("PickUpDetectionArea")
 held_body_anchor = NodePath("HeldBodyAnchor")
@@ -1474,7 +1482,7 @@ shape = SubResource("RectangleShape2D_hsbjm")
 metadata/_edit_lock_ = true
 
 [node name="HeldBodyAnchor" type="Marker2D" parent="Body/CharacterBodyPickUpManager2D" unique_id=1732492694]
-position = Vector2(8, -12)
+position = Vector2(6, -12)
 metadata/_edit_lock_ = true
 
 [node name="InteractableAreaDetection" type="Area2D" parent="Body" unique_id=573786481]
@@ -1503,6 +1511,7 @@ target_position = Vector2(0, -12)
 metadata/_edit_lock_ = true
 
 [node name="PlatformDetection" type="Node2D" parent="." unique_id=162467589]
+visible = false
 metadata/_edit_lock_ = true
 
 [node name="PlatformRayCastLeft" type="RayCast2D" parent="PlatformDetection" unique_id=1658970210]
@@ -1522,6 +1531,18 @@ metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbSurfaceDetection" unique_id=1629859061]
 shape = SubResource("RectangleShape2D_xcylc")
+metadata/_edit_lock_ = true
+
+[node name="InteractableIndicator" type="Label" parent="." unique_id=527576371]
+visible = false
+material = SubResource("ShaderMaterial_dibya")
+offset_left = -16.0
+offset_top = -41.0
+offset_right = 16.0
+offset_bottom = -24.0
+label_settings = SubResource("LabelSettings_hsbjm")
+horizontal_alignment = 1
+vertical_alignment = 1
 metadata/_edit_lock_ = true
 
 [node name="ThrowChargeDisplay" type="Control" parent="." unique_id=1041178394]

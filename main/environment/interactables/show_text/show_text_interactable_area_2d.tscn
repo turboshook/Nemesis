@@ -10,6 +10,7 @@ collision_layer = 536870912
 collision_mask = 0
 script = ExtResource("1_k15ar")
 metadata/_custom_type_script = "uid://dyu7r6bym27r8"
+metadata/show_text = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1585579397]
 shape = SubResource("RectangleShape2D_hsbjm")

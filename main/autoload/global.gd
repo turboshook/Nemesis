@@ -21,3 +21,5 @@ class PlayerConstants:
 enum EventKeys {
 	ALTAR_LIT
 }
+
+const INTERACTION_STRING: String = "ourladyislost"

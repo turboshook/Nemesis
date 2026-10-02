@@ -7,10 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://4xra2voybw24" path="res://import/utils/screen_guide.png" id="3_8yxy1"]
 [ext_resource type="PackedScene" uid="uid://bnowimpxpmiep" path="res://main/environment/tiles/32x32_world_background_tiles.tscn" id="5_5utk8"]
 [ext_resource type="PackedScene" uid="uid://om8u2rnfvy3v" path="res://main/environment/tiles/16x16_world_background_tiles.tscn" id="6_0p81e"]
-[ext_resource type="AudioStream" uid="uid://cesegg13in6xt" path="res://import/audio/sfx/torches_lit.ogg" id="6_3axxw"]
+[ext_resource type="AudioStream" uid="uid://ywyr5hp5kclo" path="res://import/audio/sfx/torches_lit_alt.ogg" id="6_3axxw"]
 [ext_resource type="PackedScene" uid="uid://dnwfe40fskstb" path="res://main/environment/decorations/wall_torch.tscn" id="7_sifh3"]
 [ext_resource type="PackedScene" uid="uid://dw3satuhpofp" path="res://main/environment/tiles/8x8_world_tile_map.tscn" id="7_udah0"]
 [ext_resource type="PackedScene" uid="uid://daejssgtqhj78" path="res://main/environment/interactables/switch/toggle_switch/toggle_switch.tscn" id="11_3axxw"]
+[ext_resource type="PackedScene" uid="uid://buyxphgrpkstm" path="res://main/environment/interactables/show_text/show_text_interactable_area_2d.tscn" id="12_y12ij"]
 
 [sub_resource type="Resource" id="Resource_walup"]
 script = ExtResource("2_walup")
@@ -122,6 +123,10 @@ angle_max = 45.0
 scale_amount_max = 4.0
 scale_amount_curve = SubResource("Curve_3axxw")
 color_ramp = SubResource("Gradient_3axxw")
+
+[node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("12_y12ij")]
+position = Vector2(288, 152)
+text = "Our Lady is Lost"
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=1060264829]
 metadata/_edit_lock_ = true

@@ -12,6 +12,7 @@ spacing_glyph = -2
 [sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
 font = SubResource("FontVariation_3axxw")
 font_size = 8
+font_color = Color(0.52156866, 0.5764706, 0.627451, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_exy1v"]
 shader = ExtResource("3_i1e7p")
@@ -39,24 +40,26 @@ metadata/_edit_lock_ = true
 [node name="ByLine" type="Label" parent="." unique_id=1362833939]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 8.0
+offset_top = 152.0
 offset_right = 232.0
-offset_bottom = 27.0
-text = "a game by turboshook 
-and sound designer"
+offset_bottom = 171.0
+text = "a game by turboshook
+and GhostSignalsAudio"
 label_settings = SubResource("LabelSettings_hsbjm")
 visible_characters_behavior = 1
+metadata/_edit_lock_ = true
 
 [node name="Version" type="Label" parent="." unique_id=1475999508]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 168.0
+offset_top = 163.0
 offset_right = 312.0
-offset_bottom = 176.0
+offset_bottom = 171.0
 text = "0.0.0"
 label_settings = SubResource("LabelSettings_hsbjm")
 horizontal_alignment = 2
 visible_characters_behavior = 1
+metadata/_edit_lock_ = true
 
 [node name="ScreenFade" type="ColorRect" parent="." unique_id=491655789]
 layout_mode = 1

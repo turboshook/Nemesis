@@ -50,6 +50,9 @@ const LIGHT_FLICKER_PERIOD: float = 3.0
 @onready var platform_ray_cast_left: RayCast2D = $PlatformDetection/PlatformRayCastLeft
 @onready var platform_ray_cast_right: RayCast2D = $PlatformDetection/PlatformRayCastRight
 @onready var climb_surface_detection: Area2D = $ClimbSurfaceDetection
+@onready var interactable_indicator: Label = $InteractableIndicator
+var _interactable_indicator_update_frame: int = 0
+var _interaction_string_index: int = 0
 
 	# UTILS #
 @onready var throw_charge_display: Control = $ThrowChargeDisplay
@@ -98,6 +101,20 @@ func _physics_process(delta: float) -> void:
 	if _freecam: return
 	
 	finite_state_machine.physics_process(delta)
+	
+	if interactable_indicator.visible:
+		_interactable_indicator_update_frame += 1
+		if _interactable_indicator_update_frame % 2 == 0:
+			interactable_indicator.position = Vector2(-16.0, -41.0) + Vector2(randf() * 2.0, randf() * 2.0)
+		if _interactable_indicator_update_frame < 6: return
+		var is_capital: bool = [true, false].pick_random()
+		var random_char: String = Global.INTERACTION_STRING[_interaction_string_index]
+		if is_capital: random_char = random_char.to_upper()
+		interactable_indicator.text = random_char
+		_interactable_indicator_update_frame = 0
+		_interaction_string_index += 1
+		if _interaction_string_index == Global.INTERACTION_STRING.length():
+			_interaction_string_index = 0
 
 func _input(event: InputEvent) -> void:
 	
@@ -200,11 +217,12 @@ func _on_climb_surface_detection_area_exited(_area: Area2D) -> void:
 
 func _on_interactable_area_entered(_area: Area2D) -> void:
 	current_interactable = interactable_area_detection.get_overlapping_areas()[0]
+	interactable_indicator.visible = current_interactable.has_meta("show_text")
 
 func _on_interactable_area_exited(_area: Area2D) -> void:
 	if interactable_area_detection.get_overlapping_areas().size() == 0:
-		# TODO potentially force stop holdable InteractionArea2Ds here?
 		current_interactable = null
+		interactable_indicator.visible = false
 	else: current_interactable = interactable_area_detection.get_overlapping_areas()[0]
 
 func attempt_interact() -> void:

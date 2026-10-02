@@ -49,5 +49,5 @@ metadata/_edit_lock_ = true
 
 [node name="TextSound" type="AudioStreamPlayer" parent="." unique_id=1076099629]
 stream = ExtResource("3_67c4p")
-volume_db = 18.0
+volume_db = 4.0
 bus = &"SFX"

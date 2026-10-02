@@ -116,16 +116,16 @@ position = Vector2(0, 120)
 position = Vector2(-4, -16)
 shape = SubResource("RectangleShape2D_hsbjm")
 
-[node name="ShowTextInteractableArea2D" parent="Environment" unique_id=2022996122 instance=ExtResource("10_1bslu")]
+[node name="Entities" type="Node2D" parent="." unique_id=1559408929]
+metadata/_edit_lock_ = true
+
+[node name="ShowTextInteractableArea2D" parent="Entities" unique_id=2022996122 instance=ExtResource("10_1bslu")]
 position = Vector2(16, 112)
 text = "\"Pilgrim,
 
 light the altar of Eminess,
 
 court her divine favor.\""
-
-[node name="Entities" type="Node2D" parent="." unique_id=1559408929]
-metadata/_edit_lock_ = true
 
 [node name="InstanceContainer" type="Node2D" parent="." unique_id=2090018997]
 metadata/_edit_lock_ = true

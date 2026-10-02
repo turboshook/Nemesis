@@ -7,7 +7,9 @@ func physics_process(delta: float) -> String:
 	
 	# do nothing if text viewer is active
 	if is_instance_valid(state_parent.world_text_viewer):
-		if state_parent.world_text_viewer.is_showing_text(): return ""
+		if state_parent.world_text_viewer.is_showing_text(): 
+			state_parent.interactable_indicator.visible = false
+			return ""
 	
 	state_parent.horizontal_input = sign(Input.get_axis("input_left", "input_right"))
 	state_parent.apply_move_friction(delta)
