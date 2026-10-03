@@ -9,7 +9,7 @@ position = Vector2(3352, 1704)
 position = Vector2(3296, 1936)
 
 [node name="Marker2D3" type="Marker2D" parent="." unique_id=669095625]
-position = Vector2(3616, 1904)
+position = Vector2(3628, 1992)
 
 [node name="Marker2D4" type="Marker2D" parent="." unique_id=1819667271]
 position = Vector2(3616, 1704)

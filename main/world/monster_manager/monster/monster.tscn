@@ -45,7 +45,7 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_aw5nb"]
 resource_name = "Consume"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.05
 tracks/0/type = "value"
@@ -553,7 +553,7 @@ metadata/_edit_lock_ = true
 show_behind_parent = true
 position = Vector2(18.000006, -2.861023e-06)
 rotation = 1.5560846
-scale = Vector2(0.9993832, 0.9993832)
+scale = Vector2(0.99938303, 0.99938303)
 texture = SubResource("AtlasTexture_urlqt")
 offset = Vector2(10, 2)
 metadata/_edit_lock_ = true
@@ -786,7 +786,7 @@ remote_path = NodePath("../../../LegSprites/Leg5")
 [node name="LegSegment" type="Bone2D" parent="Skeleton2D/Leg5" unique_id=345811757]
 position = Vector2(18.000006, -2.861023e-06)
 rotation = 1.5560846
-scale = Vector2(0.9993831, 0.9993831)
+scale = Vector2(0.99938303, 0.99938303)
 rest = Transform2D(0.014702089, 0.999275, -0.999275, 0.014702089, 18.000006, -2.861023e-06)
 metadata/_edit_lock_ = true
 metadata/_local_pose_override_enabled_ = true
@@ -951,7 +951,7 @@ metadata/_edit_lock_ = true
 
 [node name="ChitterLoop" type="AudioStreamPlayer2D" parent="SFX" unique_id=35898971]
 stream = ExtResource("14_iy5dw")
-volume_db = 8.0
+volume_db = 12.0
 max_distance = 320.0
 attenuation = 0.6
 bus = &"SFX"
