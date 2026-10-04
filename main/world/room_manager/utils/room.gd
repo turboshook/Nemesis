@@ -113,8 +113,8 @@ func initialize() -> void:
 	collision_shape.position = room_pixel_size/2.0
 	var collision_rectangle: RectangleShape2D = RectangleShape2D.new()
 	collision_rectangle.size = Vector2(
-		room_pixel_size.x - 16.0,
-		room_pixel_size.y - 24.0
+		room_pixel_size.x - 10.0,
+		room_pixel_size.y - 12.0
 	)
 	collision_shape.shape = collision_rectangle
 	_player_detector.set_collision_layer_value(1, false)
