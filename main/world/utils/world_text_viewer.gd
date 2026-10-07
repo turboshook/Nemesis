@@ -17,7 +17,7 @@ func _input(event: InputEvent) -> void:
 func show_text(text: String) -> void:
 	if label.self_modulate.a != 1.0: return
 	_showing_text = true
-	label.text = text
+	label.text = text.replace("\r", "")
 	label.visible_ratio = 0.0
 	text_sound.play(0.4)
 	create_tween().tween_property(

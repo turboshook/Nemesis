@@ -10,10 +10,10 @@ var _stream_player_index: int = 0
 
 func _ready() -> void:
 	if get_child_count() == 0:
-		push_warning("No child AudioStreamPlayer2D found, this SoundQueue will not function.")
+		push_warning("No child AudioStreamPlayer2D found, this SoundQueue2D will not function.")
 		return
 	elif not get_child(0) is AudioStreamPlayer2D:
-		push_warning("Child node is not instance of AudioStreamPlayer2D, this SoundQueue will not function.")
+		push_warning("Child node is not instance of AudioStreamPlayer2D, this SoundQueue2D will not function.")
 		return
 	if Engine.is_editor_hint(): return
 	

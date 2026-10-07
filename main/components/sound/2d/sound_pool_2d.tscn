@@ -2,5 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bfayx0ph0e7h4" path="res://main/components/sound/2d/sound_pool_2d.gd" id="1_1onn6"]
 
+
 [node name="SoundPool2D" type="Node2D" unique_id=1324279299]
 script = ExtResource("1_1onn6")

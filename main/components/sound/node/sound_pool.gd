@@ -15,7 +15,7 @@ func _ready() -> void:
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings: PackedStringArray = []
 	if get_child_count() == 0: 
-		warnings.append("No child SoundQueues found, this SoundPool will not function.")
+		warnings.append("No child SoundQueue found, this SoundPool will not function.")
 	elif not get_child(0) is SoundQueue: 
 		warnings.append("Child at index 0 is not instance of SoundQueue, this SoundPool will not function.")
 	elif get_child_count() == 1: 

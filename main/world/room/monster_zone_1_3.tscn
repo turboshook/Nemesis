@@ -75,7 +75,7 @@ position = Vector2(208, 56)
 _energy_decay_time = 5.0
 
 [node name="WallTorch" parent="Entities" unique_id=709042941 instance=ExtResource("10_7i5x1")]
-position = Vector2(240, 120)
+position = Vector2(160, 120)
 
 [node name="WallTorch2" parent="Entities" unique_id=491526897 instance=ExtResource("10_7i5x1")]
 position = Vector2(32, 128)

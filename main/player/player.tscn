@@ -1357,6 +1357,7 @@ metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
 
 [node name="LandSound" type="AudioStreamPlayer" parent="SFX/LandSoundPool/SoundQueue0" unique_id=821120439]
 stream = ExtResource("15_eoovf")
+volume_db = -4.0
 bus = &"SFX"
 
 [node name="SoundQueue1" type="Node" parent="SFX/LandSoundPool" unique_id=1745288429]
@@ -1366,6 +1367,7 @@ metadata/_custom_type_script = "uid://dxxxe0ggiv3th"
 
 [node name="LandSound" type="AudioStreamPlayer" parent="SFX/LandSoundPool/SoundQueue1" unique_id=803242449]
 stream = ExtResource("26_tq26i")
+volume_db = -4.0
 bus = &"SFX"
 
 [node name="ThrowSound" type="AudioStreamPlayer" parent="SFX" unique_id=1025288764]

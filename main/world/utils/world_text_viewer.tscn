@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://chmbyphprk1r4" path="res://main/world/utils/world_text_viewer.gd" id="1_yr32d"]
 [ext_resource type="AudioStream" uid="uid://c3uscj0vd481p" path="res://import/audio/sfx/text_story.ogg" id="3_67c4p"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_hsbjm"]
+[sub_resource type="LabelSettings" id="LabelSettings_3cg52"]
 font = ExtResource("1_35tb7")
 
 [node name="WorldTextViewer" type="Control" unique_id=1143025889]
@@ -38,7 +38,7 @@ offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "This is some test text!"
-label_settings = SubResource("LabelSettings_hsbjm")
+label_settings = SubResource("LabelSettings_3cg52")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
