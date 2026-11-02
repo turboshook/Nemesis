@@ -22,6 +22,7 @@ func physics_process(delta: float) -> String:
 	return ""
 
 func input(event: InputEvent) -> String:
+	if not state_parent.is_physics_processing(): return ""
 	if event.is_action_pressed("input_down"): return "Crouch"
 	if event.is_action_pressed("input_up") and state_parent.can_climb(): return "Climb"
 	if event.is_action_pressed("action_0"): return "Jump"
