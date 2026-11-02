@@ -3,5 +3,11 @@
 [node name="TestZone1InitMarkers" type="Node2D" unique_id=1526541746]
 metadata/_edit_lock_ = true
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=890635436]
-position = Vector2(440, 432)
+[node name="Marker2D0" type="Marker2D" parent="." unique_id=890635436]
+position = Vector2(408, 424)
+
+[node name="Marker2D1" type="Marker2D" parent="." unique_id=2094948437]
+position = Vector2(536, 456)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=1449779869]
+position = Vector2(448, 480)

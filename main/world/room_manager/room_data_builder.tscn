@@ -118,6 +118,7 @@ navigation_polygon = ExtResource("19_xjhg0")
 
 [node name="TestRoom0" parent="." unique_id=907306703 groups=["navigation_polygon_source_geometry_group"] instance=ExtResource("2_hyvy6")]
 position = Vector2(320, 368)
+metadata/_edit_lock_ = true
 
 [node name="TestRoom1" parent="." unique_id=563069866 instance=ExtResource("3_t4se1")]
 position = Vector2(640, 368)
